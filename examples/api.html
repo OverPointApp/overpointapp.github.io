@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="ko" href="api.ko.html">
+<title>OverPointDeck API example</title>
+<!--
+  A deck whose markup follows none of OverPoint's conventions. It tells OverPoint
+  everything through window.OverPointDeck instead (see the user guide, "OverPointDeck").
+-->
+<style>
+html,body{height:100%;margin:0;background:#101632;color:#fff;font-family:-apple-system,sans-serif;overflow:hidden}
+.pg{display:none;height:100%;flex-direction:column;justify-content:center;padding:0 10vw}
+h1{font-size:8vw;margin:0 0 3vw}
+p{font-size:3.4vw;margin:.4em 0;opacity:.2;transition:opacity .3s}
+p.lit{opacity:1}
+#pos{position:fixed;right:3vw;bottom:3vh;font:500 2vw ui-monospace,Menlo,monospace;opacity:.6}
+</style>
+</head>
+<body>
+<div id="pos"></div>
+<script>
+const pages = [
+  { title: 'One', lines: ['first point', 'second point'], notes: 'Notes for page one.' },
+  { title: 'Two', lines: [], notes: 'Page two has no build steps.' },
+  { title: 'Three', lines: ['a', 'b', 'c'], notes: 'Three build steps here.' },
+  { title: 'Four', lines: ['only one'], notes: '' },
+  { title: 'Five', lines: [], notes: 'The end.' },
+];
+const els = pages.map(p => {
+  const el = document.createElement('div');
+  el.className = 'pg';
+  el.innerHTML = `<h1>${p.title}</h1>` + p.lines.map(l => `<p>${l}</p>`).join('');
+  document.body.append(el);
+  return el;
+});
+let page = 0, step = 0;
+function show() {
+  els.forEach((el, i) => {
+    el.style.display = i === page ? 'flex' : 'none';
+    el.querySelectorAll('p').forEach((p, k) => p.classList.toggle('lit', i === page && k < step));
+  });
+  document.getElementById('pos').textContent = `${page + 1}.${step}`;
+}
+function next() {
+  if (step < pages[page].lines.length) step++;
+  else if (page < pages.length - 1) { page++; step = 0; }
+  show();
+}
+function prev() {
+  if (step > 0) step--;
+  else if (page > 0) { page--; step = pages[page].lines.length; }
+  show();
+}
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
+  else if (e.key === 'ArrowLeft') prev();
+});
+
+window.OverPointDeck = {
+  count: () => pages.length,
+  state: () => ({ index: page, step, steps: pages[page].lines.length }),
+  goto: (index, s = 0) => { page = Math.max(0, Math.min(pages.length - 1, index)); step = Math.max(0, Math.min(pages[page].lines.length, s)); show(); },
+  next, prev,
+  title: index => pages[index].title,
+  notes: index => pages[index].notes,
+};
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-overpoint-version="1.0">
+<head>
+  <meta charset="utf-8">
+  <link rel="alternate" hreflang="ko" href="starter.ko.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 20-minute meeting</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: grid; place-items: center; background: #101729;
+           font-family: -apple-system, system-ui, sans-serif; }
+    main { position: relative; width: min(100vw, 177.77778vh); aspect-ratio: 16 / 9;
+           font-size: min(1vw, 1.77778vh); background: #f7f5ee; color: #162544; }
+    .slide { position: absolute; inset: 0; padding: 6em 7em; overflow: hidden; display: none; }
+    .slide.is-active { display: block; }
+    .notes, [hidden] { display: none !important; }
+    .cover { background: #162544; color: #f7f5ee; }
+    .label { font-size: 1.7em; font-weight: 700; color: #2355cd; }
+    .cover .label { color: #ffb082; }
+    h1, h2 { margin: .65em 0 .45em; line-height: 1.15; letter-spacing: -.05em; }
+    h1 { font-size: 7.2em; }
+    h2 { font-size: 4.8em; }
+    p { font-size: 2.25em; line-height: 1.5; margin: .6em 0; }
+    .dial { position: absolute; right: 8em; top: 12em; width: 32em; height: 32em;
+            border-radius: 50%; background: conic-gradient(#ffb082 25%, #7296ff 25%); }
+    .dial::after { content: ""; position: absolute; inset: 5em; border-radius: 50%; background: #162544; }
+    .part { padding-top: .6em; border-top: 1px solid #c9ced6; }
+    .part b { display: inline-block; width: 6.5em; color: #2355cd; }
+    #page { position: absolute; bottom: 1.8em; right: 4em; font-size: 1.5em;
+            color: #8193b1; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+<main>
+  <!-- Keep slides in presentation order, each with an id of its own. Start with exactly one is-active slide. -->
+  <section class="slide cover is-active" id="cover" data-title="The 20-minute meeting" data-section="Opening">
+    <div class="label">Team experiment</div>
+    <h1>The 20-minute<br>meeting</h1>
+    <p>One question, one decision.</p>
+    <div class="dial" aria-hidden="true"></div>
+    <aside class="notes" hidden>Ask the team to recall a decision they put off at the last meeting.</aside>
+  </section>
+
+  <section class="slide" id="time-plan" data-section="Agenda" data-steps="2" data-step="0">
+    <div class="label">Time plan</div>
+    <h2>How should we use 20 minutes?</h2>
+    <p>Read the brief in advance. Use the meeting to decide.</p>
+    <p class="part" data-at="1" hidden><b>First 5 min</b>Write down the question in one sentence.</p>
+    <p class="part" data-at="2" hidden><b>Next 15 min</b>Compare options, name an owner and set a deadline.</p>
+    <aside class="notes" hidden>
+      <p>Ask the team how they would divide the time.<br>Wait for an answer before revealing the first step.</p>
+      <p>At the second step, ask someone to own the decision.</p>
+    </aside>
+  </section>
+
+  <section class="slide" id="next-meeting" data-section="Closing">
+    <div class="label">Next meeting</div>
+    <h2>Pick one question.</h2>
+    <p>Write it in the meeting invitation so everyone can prepare.</p>
+  </section>
+
+  <div id="page"></div>
+</main>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const steps = i => Number(slides[i].dataset.steps || 0);
+  let index = 0, step = 0;
+
+  function show(i, k = 0) {
+    index = Math.max(0, Math.min(i, slides.length - 1));
+    step = Math.max(0, Math.min(k, steps(index)));
+    slides.forEach((s, j) => s.classList.toggle('is-active', j === index));
+    const current = slides[index];
+    current.dataset.step = String(step);
+    current.querySelectorAll('[data-at]').forEach(el => {
+      el.hidden = Number(el.dataset.at) > step;
+    });
+    document.getElementById('page').textContent = (index + 1) + ' / ' + slides.length;
+    const hash = '#' + (index + 1);
+    if (location.hash !== hash) {
+      try { history.replaceState(null, '', hash); }
+      catch { location.hash = hash; }
+    }
+  }
+
+  function next() {
+    if (step < steps(index)) show(index, step + 1);
+    else if (index < slides.length - 1) show(index + 1);
+  }
+  function prev() {
+    if (step > 0) show(index, step - 1);
+    else if (index > 0) show(index - 1, steps(index - 1));
+  }
+
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) next();
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) prev();
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1, steps(slides.length - 1));
+    else return;
+    e.preventDefault();
+  });
+
+  // "#2" is the second slide. "#time-plan" is the slide with that id.
+  function readHash() {
+    const name = location.hash.slice(1), page = Number(name);
+    const byId = slides.findIndex(s => s.id && s.id === name);
+    show(byId >= 0 ? byId : Number.isInteger(page) && page >= 1 && page <= slides.length ? page - 1 : 0);
+  }
+  addEventListener('hashchange', readHash);
+  readHash();
+</script>
+</body>
+</html>

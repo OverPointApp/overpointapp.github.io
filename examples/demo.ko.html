@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" hreflang="en" href="demo.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverPoint 데모</title>
+<!--
+  OverPoint용 발표 자료의 최소 예시입니다. 한 파일로 동작하며 브라우저에서도 그대로 열립니다.
+  OverPoint가 읽는 약속은 네 가지뿐입니다.
+    1. 슬라이드는 class="slide", 지금 보이는 슬라이드에는 is-active
+    2. 단계가 있으면 data-steps="단계 수", 현재 단계는 data-step (스크립트가 갱신)
+    3. 발표 메모는 슬라이드 안의 <aside class="notes">
+    4. → ← 키로 넘기고, 주소의 #번호가 슬라이드 번호
+-->
+<style>
+:root{--ink:#101A3A;--ink2:#4A5675;--line:#DCE3F0;--blue:#2F6BE0;--violet:#6A4CE2;--bg:#F4F7FC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0A1230;overflow:hidden}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:var(--ink);word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:110px 140px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.slide.is-active{opacity:1;visibility:visible;transition:opacity .35s ease}
+.notes{display:none}
+h1{font-size:92px;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:68px;letter-spacing:-.02em;margin-bottom:56px}
+p,li{font-size:40px;line-height:1.5;color:var(--ink2)}
+ul{list-style:none}
+li{padding:14px 0 14px 52px;position:relative}
+li::before{content:"";position:absolute;left:8px;top:38px;width:16px;height:16px;border-radius:5px;background:var(--blue)}
+code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius:10px;padding:2px 14px;color:var(--ink)}
+.kicker{font-size:30px;font-weight:600;color:var(--violet);margin-bottom:22px}
+.cover{background:linear-gradient(135deg,#1C3FAE,#3B34C4);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.cover p{color:rgba(255,255,255,.82);margin-top:36px}
+.cover .kicker{color:#BFD3FF}
+/* 단계: data-at 이상이면 보입니다 */
+[data-at]{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
+[data-at].on{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:44px 48px}
+.card h3{font-size:44px;margin-bottom:16px}
+.card p{font-size:34px}
+.bars{display:flex;align-items:flex-end;gap:36px;height:440px;margin-top:20px;padding:0 10px;border-bottom:3px solid var(--line)}
+.bar{flex:1;background:linear-gradient(180deg,#5B8DF7,#2F6BE0);border-radius:16px 16px 0 0;position:relative;transition:height .25s ease;cursor:pointer}
+.bar:hover,.bar.hot{background:linear-gradient(180deg,#8B6CF5,#6A4CE2)}
+.bar span{position:absolute;left:0;right:0;top:-56px;text-align:center;font-size:36px;font-weight:600;color:var(--ink)}
+.control{display:flex;align-items:center;gap:28px;margin-top:44px;font-size:34px;color:var(--ink2)}
+.control input{width:520px;height:40px}
+.control button{font-family:inherit;font-weight:600;font-size:32px;padding:14px 34px;border-radius:16px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+#tip{position:absolute;z-index:5;background:var(--ink);color:#fff;font-size:30px;padding:12px 22px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
+#num{position:absolute;right:48px;bottom:36px;font:500 28px ui-monospace,Menlo,monospace;color:#8A94AD;z-index:4}
+.cover ~ #num{color:#8A94AD}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide cover is-active" data-title="표지">
+  <div class="kicker">OverPoint 데모</div>
+  <h1>HTML로 만든 발표 자료,<br>발표자 화면과 함께</h1>
+  <p>→ 키로 넘기세요. 청중 화면과 발표자 화면이 함께 움직입니다.</p>
+  <aside class="notes">이 메모는 발표자 화면에만 보입니다. 외부 디스플레이를 연결하고 ⌘↩ 를 누르면 청중에게는 슬라이드만 전체 화면으로 나갑니다.</aside>
+</section>
+
+<section class="slide" data-title="화면 두 개" data-steps="2">
+  <div class="kicker">구성</div>
+  <h2>화면 두 개, 자료 하나</h2>
+  <div class="cards">
+    <div class="card" data-at="1"><h3>청중 화면</h3><p>외부 디스플레이에 슬라이드만 전체 화면으로 표시합니다.</p></div>
+    <div class="card" data-at="2"><h3>발표자 화면</h3><p>현재 슬라이드, 다음 슬라이드, 발표 메모, 타이머를 한눈에 봅니다.</p></div>
+  </div>
+  <aside class="notes">
+    <p>단계가 두 개인 슬라이드입니다. 오른쪽 위 '다음' 미리보기는 항상 한 단계 앞을 보여 줍니다.</p>
+    <ul><li>첫 번째 →: 청중 화면 카드</li><li>두 번째 →: 발표자 화면 카드</li></ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="상호작용도 그대로" id="live">
+  <div class="kicker">상호작용</div>
+  <h2>움직이는 자료도 그대로 전달됩니다</h2>
+  <div class="bars" id="bars"></div>
+  <div class="control">
+    <span>배율</span><input type="range" id="scale" min="20" max="100" value="60">
+    <button id="shuffle">값 바꾸기</button>
+    <span id="count">0번 바꿈</span>
+  </div>
+  <aside class="notes">발표자 화면에서 막대에 마우스를 올리거나, 슬라이더를 움직이거나, 버튼을 눌러 보세요. 청중 화면에서도 똑같이 일어납니다.</aside>
+</section>
+
+<section class="slide" data-title="자료를 만드는 약속">
+  <div class="kicker">만드는 법</div>
+  <h2>OverPoint가 읽는 약속 네 가지</h2>
+  <ul>
+    <li>슬라이드는 <code>class="slide"</code>, 보이는 슬라이드에 <code>is-active</code></li>
+    <li>단계 수는 <code>data-steps</code>, 현재 단계는 <code>data-step</code></li>
+    <li>발표 메모는 <code>&lt;aside class="notes"&gt;</code></li>
+    <li>→ ← 키로 이동하고 주소의 <code>#번호</code>가 슬라이드 번호</li>
+  </ul>
+  <aside class="notes">이 파일(Examples/demo.ko.html)을 그대로 틀로 써도 됩니다. 다른 구조의 자료라면 window.OverPointDeck 을 구현하면 됩니다. README.ko.md에 설명이 있습니다.</aside>
+</section>
+
+<section class="slide cover" data-title="끝">
+  <div class="kicker">끝</div>
+  <h1>감사합니다</h1>
+  <p>⌘↩ 로 발표를 끝냅니다.</p>
+  <aside class="notes">마지막 슬라이드입니다. 다음 미리보기에는 '마지막 슬라이드입니다'라고 표시됩니다.</aside>
+</section>
+
+<div id="tip"></div>
+<div id="num"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage'), slides = $$('.slide');
+let cur = 0;
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%,-50%) scale(${k})`;
+}
+addEventListener('resize', fit); fit();
+const toStage = e => { const r = stage.getBoundingClientRect(), k = r.width / 1920; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
+
+/* 이동: 슬라이드와 단계 */
+const stepsOf = s => +(s.dataset.steps || 0);
+function setStep(s, k) {
+  s.dataset.step = k;
+  $$('[data-at]', s).forEach(e => e.classList.toggle('on', k >= +e.dataset.at));
+}
+function go(i, k = 0) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove('is-active');
+  cur = i;
+  slides[cur].classList.add('is-active');
+  setStep(slides[cur], k);
+  $('#num').textContent = `${cur + 1} / ${slides.length}`;
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (_) {}
+}
+function next() { const s = slides[cur], k = +(s.dataset.step || 0); if (k < stepsOf(s)) setStep(s, k + 1); else if (cur < slides.length - 1) go(cur + 1); }
+function prev() { const s = slides[cur], k = +(s.dataset.step || 0); if (k > 0) setStep(s, k - 1); else if (cur > 0) go(cur - 1, stepsOf(slides[cur - 1])); }
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' && e.key.startsWith('Arrow')) return;
+  if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+});
+addEventListener('hashchange', () => { const i = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (i !== cur) go(i); });
+
+/* 상호작용 슬라이드: 막대, 슬라이더, 버튼, 툴팁 */
+const names = ['월', '화', '수', '목', '금', '토'];
+let values = [42, 68, 55, 80, 61, 37], changes = 0, seed = 7;
+const bars = $('#bars'), tip = $('#tip'), scale = $('#scale');
+names.forEach((n, i) => { const b = document.createElement('div'); b.className = 'bar'; b.dataset.i = i; b.append(document.createElement('span')); bars.append(b); });
+function render() {
+  $$('.bar', bars).forEach((b, i) => { const v = Math.round(values[i] * scale.value / 60); b.style.height = Math.min(100, v) + '%'; b.firstChild.textContent = v; });
+  $('#count').textContent = `${changes}번 바꿈`;
+}
+scale.addEventListener('input', render);
+$('#shuffle').addEventListener('click', e => {
+  // 난수 대신 정해진 수열: 두 화면에서 같은 값이 나와야 합니다
+  values = values.map(() => 25 + (seed = (seed * 37 + 11) % 61));
+  changes++; render(); e.currentTarget.blur();
+});
+bars.addEventListener('pointermove', e => {
+  const b = e.target.closest('.bar'); if (!b) return tip.classList.remove('show');
+  const p = toStage(e);
+  tip.textContent = `${names[b.dataset.i]}요일: ${b.firstChild.textContent}`;
+  tip.style.left = p.x + 24 + 'px'; tip.style.top = p.y - 70 + 'px'; tip.classList.add('show');
+  $$('.bar', bars).forEach(x => x.classList.toggle('hot', x === b));
+});
+bars.addEventListener('pointerleave', () => { tip.classList.remove('show'); $$('.bar', bars).forEach(x => x.classList.remove('hot')); });
+render();
+
+
+go(Math.max(1, Math.min(slides.length, parseInt(location.hash.slice(1), 10) || 1)) - 1);
+})();
+</script>
+</body>
+</html>
