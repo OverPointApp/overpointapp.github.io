@@ -1,5 +1,4 @@
 """Publish consented feedback without revealing GitHub credentials to the form or its server."""
-import hashlib
 import json
 import os
 import re
@@ -20,7 +19,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def request(url, token, data=None, method=None):
+def request(url, token, data=None):
     headers = {
         "Accept": "application/json",
         "Content-Type": "application/json",
@@ -28,7 +27,7 @@ def request(url, token, data=None, method=None):
         "User-Agent": "OverPoint-Feedback",
     }
     body = None if data is None else json.dumps(data).encode()
-    req = Request(url, data=body, method=method, headers=headers)
+    req = Request(url, data=body, headers=headers)
     try:
         with build_opener(NoRedirect).open(req, timeout=15) as response:
             return json.load(response)
@@ -88,12 +87,6 @@ def publish(token, items, acknowledge):
             result = request(ISSUES, token, issue)
         if not isinstance(result.get("number"), int) or result.get("user", {}).get("login") != "github-actions[bot]":
             raise RuntimeError("Issue creation could not be verified")
-        # One authorized production submission, limited to its exact contents.
-        test = hashlib.sha256(json.dumps(item["report"], sort_keys=True).encode()).hexdigest()
-        if item["id"] == "bbacc00d-d151-45ee-b5da-340dd1920fdb" and test == "af07c86cf16c358a043fac9d56ec83caa6c0ec337bbb8abd5e925d3f848d45ed":
-            closed = request(ISSUES + "/" + str(result["number"]), token, {"state": "closed"}, "PATCH")
-            if closed["state"] != "closed":
-                raise RuntimeError("Could not verify closure")
         acknowledge(item["id"])
         print(f"Confirmed issue #{result['number']}")
         time.sleep(1)
