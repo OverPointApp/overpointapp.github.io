@@ -25,7 +25,7 @@ Each page shows its own [standalone OPHTML deck](docs/ophtml.md) in a single sli
 | Français | [/fr/](fr/index.html) | [Sample.fr.html](examples/Sample.fr.html) |
 | Deutsch | [/de/](de/index.html) | [Sample.de.html](examples/Sample.de.html) |
 
-On pages without an introduction film, the demo button jumps to the coffee price slider.
+Each home page shows the introduction video first. The demo button pauses the video and opens the deck in the page’s language. Press the same button to resume the video. Link to `#demo` to open the deck directly.
 
 ## Editing
 
@@ -35,7 +35,7 @@ On pages without an introduction film, the demo button jumps to the coffee price
 - The user guide and the OPHTML format sources are in `docs/`, across all six languages (`en`, `ko`, `ja`, `zh-Hans`, `fr`, `de`), with the pictures they use. Edit the languages together, then run `python3 scripts/build-docs.py` to regenerate the web pages under `guide/`, `ophtml/`, `html-format/`, `releases/`, and `<lang>/`. Run `python3 scripts/build-docs.py --check` to verify that generated pages and internal links are up to date.
 - Maintain the six `Sample*.html` files in the app’s `Examples/` directory. Copy them into `examples/` when updating the demo between releases. Keep the slide IDs, step counts and `OverPointDeck` methods consistent across languages.
 - Social previews in `assets/sample-<language>.jpg` are 1200 × 675 captures of each cover with reduced motion enabled.
-- Only the Korean page has the introduction film, because its captions are in Korean. Both desktop and mobile use the 16:9 `assets/film-ko.mp4` and its cover `assets/film-ko.jpg`. It shares the same width as the slide-show demo and stands in for it until a visitor presses the demo button, which then switches to playing the film again; the demo frame loads only when opened.
+- The Korean page uses `assets/film-ko.mp4` and `assets/film-ko.jpg`. All other languages share `assets/film-en.mp4` and `assets/film-en.jpg`. Desktop and mobile use the same 16:9 videos. The player loads the video on demand, and the demo frame loads when opened.
 
 ## Before publishing
 

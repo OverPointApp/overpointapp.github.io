@@ -62,12 +62,22 @@
         <p class="summary">Zeig deine Ideen so, wie du sie dir vorstellst. Ganz ohne starre Vorlagen. <span>Erstelle Folien im Dialog mit der KI, feile selbst an den Details und präsentiere sie direkt.</span></p>
         <div class="actions">
           <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>Für Mac laden</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>Demo testen</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="Video ansehen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><span>Demo testen</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 oder neuer</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Interaktive Folienansicht">
+      <section class="film" id="film" aria-label="OverPoint im Überblick">
+        <div class="player">
+          <video controls playsinline preload="none" poster="../assets/film-en.jpg" width="1920" height="1080" aria-label="Einminütiges Video mit englischem Text und Musik, ohne gesprochenen Kommentar.">
+            <source src="../assets/film-en.mp4" type="video/mp4">
+            <a href="../assets/film-en.mp4">Video herunterladen</a>
+          </video>
+          <button type="button" aria-label="Video auf Englisch abspielen" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="Interaktive Folienansicht" hidden>
         <div class="console" tabindex="0" role="group" aria-label="Mit den Pfeiltasten nach links und rechts durch die Schritte navigieren">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -75,7 +85,7 @@
             <a class="tool open" href="../examples/Sample.de.html" target="_blank" rel="noopener" title="Folien in einem neuen Tab öffnen" aria-label="Folien in einem neuen Tab öffnen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
           <div class="stage">
-            <iframe src="../examples/Sample.de.html" title="Folienansicht. Mit den Pfeiltasten navigieren." id="current"></iframe>
+            <iframe loading="lazy" src="../examples/Sample.de.html" title="Folienansicht. Mit den Pfeiltasten navigieren." id="current"></iframe>
             <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">

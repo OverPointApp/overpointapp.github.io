@@ -62,12 +62,22 @@
         <p class="summary">摆脱模板的束缚，呈现你脑海中的画面。<span>与 AI 对话创作，亲手打磨细节，直接演示。</span></p>
         <div class="actions">
           <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>下载 Mac 版</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>体验演示</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="观看介绍视频"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><span>体验演示</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 或更高版本</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="体验幻灯片放映">
+      <section class="film" id="film" aria-label="OverPoint 介绍视频">
+        <div class="player">
+          <video controls playsinline preload="none" poster="../assets/film-en.jpg" width="1920" height="1080" aria-label="一分钟介绍视频，配有英文字幕和音乐，无旁白。">
+            <source src="../assets/film-en.mp4" type="video/mp4">
+            <a href="../assets/film-en.mp4">下载视频</a>
+          </video>
+          <button type="button" aria-label="播放英文介绍视频" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="体验幻灯片放映" hidden>
         <div class="console" tabindex="0" role="group" aria-label="用左右方向键切换步骤">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -75,7 +85,7 @@
             <a class="tool open" href="../examples/Sample.zh-Hans.html" target="_blank" rel="noopener" title="在新标签页中打开幻灯片" aria-label="在新标签页中打开幻灯片"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
           <div class="stage">
-            <iframe src="../examples/Sample.zh-Hans.html" title="幻灯片放映。使用方向键切换步骤。" id="current"></iframe>
+            <iframe loading="lazy" src="../examples/Sample.zh-Hans.html" title="幻灯片放映。使用方向键切换步骤。" id="current"></iframe>
             <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">

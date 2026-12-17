@@ -62,12 +62,22 @@
         <p class="summary">型にとらわれず、思い描いたままを表現。<span>AIと対話しながらつくり、自分の手で仕上げて、そのまま発表。</span></p>
         <div class="actions">
           <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>Mac版をダウンロード</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>デモを試す</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="紹介動画を見る"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><span>デモを試す</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13以降</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="スライドショーを体験">
+      <section class="film" id="film" aria-label="OverPoint の紹介動画">
+        <div class="player">
+          <video controls playsinline preload="none" poster="../assets/film-en.jpg" width="1920" height="1080" aria-label="1分間の紹介動画です。英語の字幕と音楽が流れます。ナレーションはありません。">
+            <source src="../assets/film-en.mp4" type="video/mp4">
+            <a href="../assets/film-en.mp4">動画をダウンロード</a>
+          </video>
+          <button type="button" aria-label="紹介動画を再生（英語）" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="スライドショーを体験" hidden>
         <div class="console" tabindex="0" role="group" aria-label="左右の矢印キーで前後のステップに移動">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -75,7 +85,7 @@
             <a class="tool open" href="../examples/Sample.ja.html" target="_blank" rel="noopener" title="新しいタブでスライドを開く" aria-label="新しいタブでスライドを開く"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
           <div class="stage">
-            <iframe src="../examples/Sample.ja.html" title="スライドショー。矢印キーで移動できます。" id="current"></iframe>
+            <iframe loading="lazy" src="../examples/Sample.ja.html" title="スライドショー。矢印キーで移動できます。" id="current"></iframe>
             <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">

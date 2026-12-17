@@ -62,12 +62,22 @@
         <p class="summary">Sortez du cadre et donnez forme à vos idées telles que vous les imaginez. <span>Créez vos diapos en dialoguant avec l’IA, puis peaufinez-les et présentez-les dans OverPoint.</span></p>
         <div class="actions">
           <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>Télécharger pour Mac</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>Essayer la démo</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="Voir la vidéo"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><span>Essayer la démo</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 ou ultérieur</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Aperçu du diaporama">
+      <section class="film" id="film" aria-label="Présentation d’OverPoint">
+        <div class="player">
+          <video controls playsinline preload="none" poster="../assets/film-en.jpg" width="1920" height="1080" aria-label="Vidéo d’une minute avec du texte en anglais et de la musique, sans voix off.">
+            <source src="../assets/film-en.mp4" type="video/mp4">
+            <a href="../assets/film-en.mp4">Télécharger la vidéo</a>
+          </video>
+          <button type="button" aria-label="Lire la vidéo en anglais" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="Aperçu du diaporama" hidden>
         <div class="console" tabindex="0" role="group" aria-label="Utilisez les flèches gauche et droite pour changer d’étape">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -75,7 +85,7 @@
             <a class="tool open" href="../examples/Sample.fr.html" target="_blank" rel="noopener" title="Ouvrir les diapositives dans un nouvel onglet" aria-label="Ouvrir les diapositives dans un nouvel onglet"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
           <div class="stage">
-            <iframe src="../examples/Sample.fr.html" title="Diaporama. Utilisez les flèches pour avancer ou reculer." id="current"></iframe>
+            <iframe loading="lazy" src="../examples/Sample.fr.html" title="Diaporama. Utilisez les flèches pour avancer ou reculer." id="current"></iframe>
             <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">

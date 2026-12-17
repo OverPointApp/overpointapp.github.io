@@ -80,12 +80,22 @@
         <p class="summary">Go beyond templates. Create exactly what you have in mind. <span>Chat with AI to build your slides, then refine and present them in one place.</span></p>
         <div class="actions">
           <a class="button primary" href="./downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#apple"></use></svg>Download for Mac</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#play"></use></svg>Try live demo</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="Watch video"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#play"></use></svg><span>Try live demo</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 or later</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Interactive slide show preview">
+      <section class="film" id="film" aria-label="Introduction to OverPoint">
+        <div class="player">
+          <video controls playsinline preload="none" poster="./assets/film-en.jpg" width="1920" height="1080" aria-label="One-minute introduction with music and on-screen text in English. No narration.">
+            <source src="./assets/film-en.mp4" type="video/mp4">
+            <a href="./assets/film-en.mp4">Download video</a>
+          </video>
+          <button type="button" aria-label="Play video" hidden><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="Interactive slide show preview" hidden>
         <div class="console" tabindex="0" role="group" aria-label="Use the left and right arrow keys to move through the steps">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -93,7 +103,7 @@
             <a class="tool open" href="./examples/Sample.en.html" target="_blank" rel="noopener" title="Open slides in a new tab" aria-label="Open slides in a new tab"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#expand"></use></svg></a>
           </div>
           <div class="stage">
-            <iframe src="./examples/Sample.en.html" title="Slide show. Use arrow keys to navigate." id="current"></iframe>
+            <iframe loading="lazy" src="./examples/Sample.en.html" title="Slide show. Use arrow keys to navigate." id="current"></iframe>
             <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
