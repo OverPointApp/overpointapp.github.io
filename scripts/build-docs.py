@@ -24,6 +24,7 @@ GH_BLOB_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/blob/ma
 GH_TREE_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/tree/main/"
 GH_REPO = "https://github.com/OverPointApp/overpointapp.github.io"
 GH_ISSUES = GH_REPO + "/issues"
+CONTACT_EMAIL = "overpoint@overpoint.app"
 
 CODE_LANG_NAMES = {
     "js": "JavaScript",
@@ -203,7 +204,9 @@ def resolve_link(raw_url, source_dir, out_dir, lang):
                 site_path = map_repo_path(site_path, lang)
             return rel_url(out_dir, site_path, frag), False
 
-    if parsed.scheme in ("http", "https", "mailto"):
+    if parsed.scheme == "mailto":
+        return url, False
+    if parsed.scheme in ("http", "https"):
         return url, True
 
     # Relative path resolved against the Markdown file's directory in the repo.
@@ -845,6 +848,7 @@ def render_page(
       <a href="{escape(format_href, quote=True)}">{escape(s["html_format_short"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
       <a href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}</a>
+      <a href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
 </body>
