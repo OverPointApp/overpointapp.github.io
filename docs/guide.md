@@ -210,7 +210,9 @@ Copy the starter deck to make an editable presentation. Each example is a self-c
 | Starter deck with speaker notes and two reveals | [starter.html](../examples/starter.html) | [starter.ko.html](../examples/starter.ko.html) |
 | Interactive chart, slider, and button | [demo.html](../examples/demo.html) | [demo.ko.html](../examples/demo.ko.html) |
 | Custom navigation with the JavaScript API | [api.html](../examples/api.html) | [api.ko.html](../examples/api.ko.html) |
-| Twelve-slide OverPoint tour with real-time 3D scenes, step animations, and a live price simulation | — | [Sample.html](../examples/Sample.html) |
+| Twelve-slide OverPoint tour with real-time 3D scenes, step animations, and a live price simulation | [Sample.en.html](../examples/Sample.en.html) | [Sample.html](../examples/Sample.html) |
+
+The tour is also available in [Japanese](../examples/Sample.ja.html), [Simplified Chinese](../examples/Sample.zh-Hans.html), [French](../examples/Sample.fr.html) and [German](../examples/Sample.de.html).
 
 The [OverPoint HTML slide format (draft 1.0)](html-format.md) covers speaker notes, navigation, editing, compatibility, and a preflight checklist.
 

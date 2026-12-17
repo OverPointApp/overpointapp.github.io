@@ -2,7 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const ko = document.documentElement.lang === 'ko';
+const languages = $('.language');
 
 // Navigation and the gallery work independently of the live preview.
 const menu = $('.hamburger');
@@ -13,8 +13,16 @@ function toggleMenu(open) {
 menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', e => {
   if (!menu.contains(e.target)) toggleMenu(false);
+  if (!languages.contains(e.target)) languages.open = false;
+});
+document.addEventListener('focusin', e => {
+  if (!languages.contains(e.target)) languages.open = false;
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && languages.open) {
+    languages.open = false;
+    languages.querySelector('summary').focus();
+  }
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     toggleMenu(false);
     menu.focus();
@@ -179,48 +187,48 @@ const example = $('.open').href;
 
 function setupPresenter() {
   const deck = current.contentDocument;
-  const second = preview.contentDocument;
+  const presenter = current.contentWindow.OverPointDeck;
+  const audience = preview.contentWindow.OverPointDeck;
   const slides = [...deck.querySelectorAll('.slide')];
+  const priceSlide = slides.findIndex(slide => slide.id === 'whatif');
   const nextMode = $('.next-mode');
   const mirrorMode = $('.mirror-mode');
   const back = $('.back');
   const forward = $('.forward');
   const ink = setupInk(surface);
-  const controls = [...deck.querySelectorAll('input')];
-  let index = -1;
+  let lastIndex = -1;
   let mirror = false;
 
-  function sync() {
-    const end = index === slides.length - 1;
-    $('.end').hidden = mirror || !end;
-    preview.contentWindow.showSlide(mirror ? index : index + 1);
-    if (mirror) {
-      for (const control of controls) {
-        const copy = second.getElementById(control.id);
-        copy.value = control.value;
-        copy.dispatchEvent(new Event('input'));
-      }
-    }
-    ink.paint();
+  // Copy the camera, the tower controls and the coffee price in slide coordinates.
+  function syncView() {
+    if (mirror) audience.setView(presenter.getView());
   }
 
   function refresh() {
-    const next = slides.findIndex(slide => slide.classList.contains('is-active'));
-    if (index !== next) ink.reset();
-    index = next;
-    const position = (index + 1) + ' / ' + slides.length;
-    $('.count').textContent = $('.pages').textContent = position;
-    $('.notes').textContent = slides[index].querySelector('.notes').textContent;
-    $('.notes').scrollTop = 0;
-    $('.open').href = example + '#' + (index + 1);
-    back.disabled = index === 0;
-    forward.disabled = index === slides.length - 1;
-    hint.textContent = defaultHint;
-    if (index === 1) {
-      if (mirror) hint.textContent = ko ? '슬라이더를 움직여 청중 화면도 함께 바뀌는지 보세요.' : 'Drag the slider to see the audience’s chart change with yours.';
-      else hint.textContent = ko ? '청중 화면을 선택한 뒤 슬라이더를 움직여 보세요.' : 'Select Audience, then drag the slider on the slide.';
+    const {index, step, steps} = presenter.state();
+    const end = index === slides.length - 1 && step === steps;
+    if (index !== lastIndex) {
+      ink.reset();
+      const paragraphs = slides[index].querySelectorAll('.notes p');
+      $('.notes').textContent = [...paragraphs].map(p => p.textContent).join('\n');
+      $('.notes').scrollTop = 0;
+      const position = (index + 1) + ' / ' + slides.length;
+      $('.count').textContent = $('.pages').textContent = position;
+      $('.open').href = example + '#' + (index + 1);
+      lastIndex = index;
     }
-    sync();
+    back.disabled = index === 0 && step === 0;
+    forward.disabled = end;
+    $('.end').hidden = mirror || !end;
+    hint.textContent = index === priceSlide ? hint.dataset.price : defaultHint;
+    if (mirror) {
+      audience.goto(index, step);
+      syncView();
+    } else if (!end) {
+      if (step < steps) audience.goto(index, step + 1);
+      else audience.goto(index + 1, 0);
+    }
+    ink.paint();
   }
 
   function setMode(value) {
@@ -228,38 +236,57 @@ function setupPresenter() {
     mirrorMode.setAttribute('aria-pressed', String(mirror));
     nextMode.setAttribute('aria-pressed', String(!mirror));
     surface.classList.toggle('mirroring', mirror);
+    audience.setPreview(!mirror);
     refresh();
   }
-  function show(i) { current.contentWindow.showSlide(i); }
 
   function startDemo(e) {
     e?.preventDefault();
     ink.reset();
-    show(1);
     setMode(true);
+    presenter.goto(priceSlide);
     surface.focus({preventScroll: true});
     $('#demo').scrollIntoView({block: 'center'});
   }
 
   nextMode.addEventListener('click', () => setMode(false));
   mirrorMode.addEventListener('click', () => setMode(true));
-  forward.addEventListener('click', () => show(index + 1));
-  back.addEventListener('click', () => show(index - 1));
+  forward.addEventListener('click', presenter.next);
+  back.addEventListener('click', presenter.prev);
   tryDemo.addEventListener('click', startDemo);
   deck.addEventListener('slidechange', refresh);
-  deck.addEventListener('input', () => {
-    if (mirror) sync();
+  function interact() {
+    if (mirror) syncView();
     else setMode(true);
+  }
+  deck.addEventListener('input', interact);
+  deck.addEventListener('pricechange', syncView);
+  deck.addEventListener('wheel', e => {
+    if (e.target.closest('[data-scrub]')) interact();
+  }, {passive: true});
+  current.contentWindow.addEventListener('pointermove', e => {
+    if (e.buttons === 1) interact();
+    else syncView();
   });
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+    deck.addEventListener(event, syncView);
+  }
   surface.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') show(index + 1);
-    else if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') presenter.next();
+    else if (e.key === 'ArrowLeft') presenter.prev();
     else if (e.key === 'Escape') ink.stop();
     else return;
     e.preventDefault();
   });
-  refresh();
+
+  // Stop drawing the 3D scenes while the visitor is reading the rest of the page.
+  new IntersectionObserver(([entry]) => {
+    for (const frame of [current, preview]) {
+      frame.contentDocument.documentElement.toggleAttribute('data-paused', !entry.isIntersecting);
+    }
+  }).observe(surface);
+  setMode(false);
   if (location.hash === '#demo') startDemo();
 }
 
@@ -272,5 +299,6 @@ function ready(frame) {
   });
 }
 Promise.all([ready(current), ready(preview)]).then(() => {
-  if (typeof current.contentWindow.showSlide === 'function' && typeof preview.contentWindow.showSlide === 'function') setupPresenter();
+  if (current.contentDocument && preview.contentDocument &&
+      current.contentWindow.OverPointDeck && preview.contentWindow.OverPointDeck) setupPresenter();
 });

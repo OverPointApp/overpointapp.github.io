@@ -211,7 +211,9 @@ Keynote, Pages, Numbers, 이전 형식의 `.ppt` 파일은 PDF나 `.pptx`로 내
 | 발표 메모와 두 단계의 표시 효과가 있는 시작용 자료 | [starter.ko.html](../examples/starter.ko.html) | [starter.html](../examples/starter.html) |
 | 차트, 슬라이더, 버튼을 조작하는 상호작용 예제 | [demo.ko.html](../examples/demo.ko.html) | [demo.html](../examples/demo.html) |
 | JavaScript API로 직접 구현한 슬라이드 이동 | [api.ko.html](../examples/api.ko.html) | [api.html](../examples/api.html) |
-| 실시간 3D 장면과 단계별 애니메이션, 커피값 계산으로 오버포인트를 소개하는 12쪽 자료 | [Sample.html](../examples/Sample.html) | — |
+| 실시간 3D 장면과 단계별 애니메이션, 커피값 계산으로 오버포인트를 소개하는 12쪽 자료 | [Sample.html](../examples/Sample.html) | [Sample.en.html](../examples/Sample.en.html) |
+
+같은 발표 자료를 다른 언어로도 볼 수 있습니다. [日本語](../examples/Sample.ja.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html)
 
 [OverPoint HTML 슬라이드 규격 초안 1.0](html-format.ko.md)에 발표 메모, 탐색, 편집, 호환성, 발표 전 점검표가 있습니다.
 
