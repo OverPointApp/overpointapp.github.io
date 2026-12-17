@@ -59,6 +59,8 @@ h1 em span { color: #ff7021 }
 :lang(ko) h1 { line-height: 1.15; font-size: clamp(49px, 5.62vw, 82px); letter-spacing: -.049em; word-spacing: .032em; font-weight: 715 }
 :lang(ko) h1 em { font: inherit; margin: 0; padding: 0; letter-spacing: inherit }
 .summary { font-size: clamp(18px, 1.48vw, 21px); line-height: 1.48; letter-spacing: -.014em; color: var(--body); margin: 19px auto 0; text-wrap: balance }
+.summary span { display: block }
+html:is(:lang(ja), :lang(zh)) .summary { word-break: keep-all }
 :lang(ko) .summary { letter-spacing: -.023em; line-height: 1.58; font-size: clamp(17px, 1.42vw, 20px) }
 .actions { display: flex; justify-content: center; gap: 13px; margin: 29px auto 0 }
 .button {
@@ -91,8 +93,10 @@ h1 em span { color: #ff7021 }
 html:is(:lang(ja), :lang(zh)) h1 { line-height: 1.22; font-weight: 700 }
 html:is(:lang(ja), :lang(zh)) h1 em { font: inherit; letter-spacing: inherit; padding: 0 }
 html:is(:lang(ja), :lang(zh)) :is(.summary, details p, .notes) { line-height: 1.65 }
-html:lang(de) h1 { font-size: clamp(41px, 5.45vw, 79px) }
-html:lang(fr) h1 { font-size: clamp(44px, 5.95vw, 85px) }
+@media (min-width: 731px) {
+  html:is(:lang(en), :lang(ja)) .intro h1 { font-size: min(5.85vw, 76px) }
+  html:is(:lang(de), :lang(fr)) .intro h1 { font-size: min(5.1vw, 66px) }
+}
 
 /* Browser demo and introduction film share the same width so switching feels seamless. */
 .film, .showcase { position: relative; margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 530px) * 16 / 9)); scroll-margin-top: 4vh }
@@ -240,13 +244,13 @@ footer .icon { margin-right: 3px }
   .menu-open nav { display: block }
   nav a { min-height: 48px }
   .intro { padding-block: 42px 40px }
-  h1, :lang(ko) h1 { font-size: clamp(35px,9.9vw,58px) }
+  h1, :lang(ko) h1 { font-size: clamp(31px,9.9vw,58px) }
   html:lang(de) h1 { font-size: clamp(28px, 8.8vw, 53px) }
   html:lang(fr) h1 { font-size: clamp(31px, 9.3vw, 56px) }
   h1 em, :lang(ko) h1 em { display: block; margin-inline: auto; width: fit-content; padding: .04em .08em .07em 0 }
   :lang(ko) h1 em { padding: 0 }
   .summary, :lang(ko) .summary { max-width: 490px; width: 96%; line-height: 1.56; margin-top: 16px; font-size: 16px }
-  .summary br { display: none }
+  html:is(:lang(en), :lang(fr), :lang(de)) .summary span { display: inline }
 
   .actions { gap: 10px; margin-top: 23px; flex-wrap: wrap }
   .button { min-height: 49px; padding-inline: 19px; font-size: 15px; gap: 7px }
