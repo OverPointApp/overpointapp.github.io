@@ -1,6 +1,6 @@
 # OverPoint ユーザーガイド
 
-[English](guide.md) · [한국어](guide.ko.md) · **日本語** · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML仕様](ophtml.ja.md)
+[English](guide.md) · [한국어](guide.ko.md) · **日本語** · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML仕様](ophtml.ja.md) · [不具合の報告・ご提案](https://overpoint.app/ja/support/)
 
 MacでAIと一緒にプレゼン資料を作成し、自分の手でスライドを仕上げて、発表者ビューでそのまま発表する方法を案内します。
 

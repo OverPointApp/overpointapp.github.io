@@ -1,0 +1,99 @@
+/* Feedback uses the same navigation and type as the documentation. */
+.support {
+  background: radial-gradient(ellipse at 4% 43%, #e2f0ff, transparent 55%),
+    linear-gradient(155deg, #fbfdff, #f0f4ff 55%, #fff);
+  padding-block: clamp(36px, 5vw, 74px);
+}
+.support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 82px);
+  max-width: 1080px;
+}
+.support-intro { padding-top: clamp(24px, 4.5vw, 66px) }
+.support-intro h1 { font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.18; text-wrap: balance }
+.support-intro p { margin: 18px 0; font-size: 1.125rem; color: var(--body); line-height: 1.6; text-wrap: pretty }
+.support-intro a, .support-email a { color: var(--blue); font-weight: 560 }
+.support-intro a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px }
+.support a:hover { text-decoration: underline; text-underline-offset: 3px }
+.support-panel {
+  background: white;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 48px #1933650c, 0 2px 5px #19336506;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+#feedback { display: grid; gap: 20px }
+#feedback fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+#feedback legend { padding: 0 }
+#feedback legend, #feedback label { font-size: .9375rem; font-weight: 600 }
+#feedback small { color: var(--muted); font-size: .875rem; font-weight: 400 }
+.feedback-kinds, .support-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.feedback-kinds { margin-top: 7px }
+.feedback-kinds label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  border: 1px solid #cdd5e3;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#feedback .feedback-kinds label { padding: 10px 14px }
+#feedback input:is([type="radio"], [type="checkbox"]) {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.feedback-kinds label:has(input:checked) { background: #f0f5ff; border-color: var(--blue); color: #114ac6 }
+.support-versions label { display: flex; align-items: baseline; gap: 0 4px; flex-wrap: wrap }
+.support-versions input { align-self: flex-end }
+#feedback input[type="text"], #feedback textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  border: 1px solid #cdd5e3;
+  border-radius: 10px;
+  background: white;
+}
+#feedback textarea { resize: vertical; min-height: 120px }
+#feedback ::placeholder { color: #68738a; opacity: 1 }
+#feedback :is(input, textarea):focus-visible { outline: 3px solid #1557eb3d; outline-offset: 1px; border-color: var(--blue) }
+#feedback .support-privacy label { display: flex; gap: 10px; cursor: pointer; font-weight: 500 }
+#feedback .support-privacy input[type="checkbox"] { margin-top: 3px }
+.support-privacy p, .support-email { color: var(--muted); font-size: .875rem }
+.support-privacy p { margin: 4px 0 0 27px }
+.support-email { margin-top: 20px; text-align: center }
+.support-email a { display: inline-block; margin-left: .2em }
+.support-panel .button { min-height: 48px }
+.support-notice { text-align: center; color: #a62624; font-size: .9375rem }
+.support-notice:empty { display: none }
+#feedback:has(button:disabled) .support-notice { color: var(--muted) }
+#received { padding-block: 36px; text-align: center }
+#received p { font-size: 1.125rem; margin-bottom: 24px }
+@media (max-width: 850px) {
+  .support-layout { grid-template-columns: minmax(0, 1fr); max-width: 600px; gap: 18px }
+  .support-intro { padding-top: 0 }
+  .support-intro p { font-size: 1rem; margin: 10px 0 4px }
+}
+@media (max-width: 540px) {
+  .support { padding-block: 24px }
+  .support-layout { width: 92% }
+  .support-intro { padding-inline: 4px }
+  .support-panel { padding: 20px 16px; border-radius: 16px }
+  .support-versions, .feedback-kinds { gap: 8px }
+  #feedback .feedback-kinds label { padding: 8px; gap: 6px; font-size: .875rem }
+  .support-versions, .support:not(:lang(ko), :lang(zh)) .feedback-kinds { grid-template-columns: 1fr }
+}

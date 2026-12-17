@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不具合の報告・ご提案 — OverPoint</title>
+  <meta name="description" content="OverPointを使っていて困ったことや、改善してほしい点をお聞かせください。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/ja/support/">
+  <meta property="og:title" content="不具合の報告・ご提案 — OverPoint">
+  <meta property="og:description" content="OverPointを使っていて困ったことや、改善してほしい点をお聞かせください。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-ja.jpg">
+  <link rel="alternate" hreflang="en" href="../../support/">
+  <link rel="alternate" hreflang="ko" href="../../ko/support/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="../../zh-Hans/support/">
+  <link rel="alternate" hreflang="fr" href="../../fr/support/">
+  <link rel="alternate" hreflang="de" href="../../de/support/">
+  <link rel="alternate" hreflang="x-default" href="../../support/">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+  <link rel="stylesheet" href="../../assets/support.css">
+  <script src="../../assets/support.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="メインメニュー">
+        <a href="../#features">AIとつくる</a>
+        <a href="../guide/">ユーザーガイド</a>
+        <a href="../releases/0.2.2/">リリースノート</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="言語 · 日本語"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>日本語</summary>
+        <div>
+          <a href="../../support/" hreflang="en" lang="en">English</a>
+          <a href="../../ko/support/" hreflang="ko" lang="ko">한국어</a>
+          <a href="./" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../../zh-Hans/support/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../fr/support/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../de/support/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="support">
+      <div class="wrap support-layout">
+        <div class="support-intro">
+          <h1>不具合の報告・ご提案</h1>
+          <p>OverPointを使っていて困ったことや、改善してほしい点をお聞かせください。</p>
+          <a href="../guide/"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#notes"></use></svg>ユーザーガイド</a>
+        </div>
+        <section class="support-panel" aria-label="不具合の報告・ご提案">
+          <p id="form-fallback">フォームを使うにはJavaScriptを有効にするか、下記の宛先に直接メールをお送りください。</p>
+          <form id="feedback" method="post" autocomplete="off" hidden>
+            <fieldset>
+              <legend>ご意見の種類</legend>
+              <div class="feedback-kinds">
+                <label><input type="radio" name="kind" value="problem" checked><span>不具合の報告</span></label>
+                <label><input type="radio" name="kind" value="idea"><span>機能の提案</span></label>
+              </div>
+            </fieldset>
+            <label>件名
+              <input name="subject" type="text" maxlength="120" required data-problem="どのような問題が起きましたか？" data-idea="どのような機能がほしいですか？">
+            </label>
+            <label>詳細
+              <textarea name="details" rows="5" maxlength="4000" required data-problem="操作手順、期待した結果、実際に起きたことをお書きください。" data-idea="どのような場面で使いたいか、何が便利になるかをお書きください。"></textarea>
+            </label>
+            <div class="support-versions">
+              <label>OverPointのバージョン <small>(任意)</small>
+                <input name="version" type="text" maxlength="32" spellcheck="false">
+              </label>
+              <label>macOSのバージョン <small>(任意)</small>
+                <input name="system" type="text" maxlength="32" spellcheck="false">
+              </label>
+            </div>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden>
+            <div class="support-privacy">
+              <label><input type="checkbox" name="consent" required aria-describedby="privacy">入力した内容がGitHubの公開Issueとして掲載されることに同意します。</label>
+              <p id="privacy">個人情報、APIキー、機密資料の内容は記入しないでください。</p>
+            </div>
+            <button class="button primary" type="submit">送信する</button>
+            <p class="support-notice" role="status" data-missing="件名と詳細を入力してください。" data-progress="送信中…" data-retry="受付を確認できませんでした。もう一度お試しいただくか、下記の宛先にメールをお送りください。" data-invalid="入力内容をご確認ください。" data-sensitive="メールアドレスや秘密鍵を削除してから送信してください。" data-busy="送信が集中しています。しばらくしてからもう一度お試しいただくか、下記の宛先にメールをお送りください。"></p>
+          </form>
+          <div id="received" hidden>
+            <p tabindex="-1">ご意見を受け付けました。公開Issueとして掲載されるまで、しばらくかかる場合があります。</p>
+            <button type="button" class="button secondary">別の意見を送る</button>
+          </div>
+          <p class="support-email">非公開のお問い合わせはメールでお送りください。 <a href="mailto:overpoint@overpoint.app">overpoint@overpoint.app</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">ユーザーガイド</a>
+      <a href="../releases/">リリースノート</a>
+      <a href="./">不具合の報告・ご提案</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>お問い合わせ</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Guide d’utilisation d’OverPoint
 
-[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · **Français** · [Deutsch](guide.de.md) · [Format OPHTML](ophtml.fr.md)
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · **Français** · [Deutsch](guide.de.md) · [Format OPHTML](ophtml.fr.md) · [Problèmes et suggestions](https://overpoint.app/fr/support/)
 
 Découvrez comment créer des présentations avec l’IA, peaufiner vos diapositives à la main et les présenter avec la Vue Présentateur sur votre Mac.
 

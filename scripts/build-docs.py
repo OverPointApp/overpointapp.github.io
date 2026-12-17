@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds static web pages for OverPoint documentation and release notes.
+"""Builds static web pages for OverPoint documentation, feedback and release notes.
 
 Reads the localized Markdown sources in docs/ and releases/ across six
 languages (en, ko, ja, zh-Hans, fr, de) and writes styled, self-contained HTML
-pages under guide/, ophtml/, releases/, and <lang>/{guide,ophtml,releases}/,
+pages under guide/, ophtml/, support/, releases/ and each language directory,
 plus redirect pages at html-format/ and ko/html-format/. Needs only the Python
 standard library.
 
@@ -25,8 +25,7 @@ SITE_ORIGIN = "https://overpoint.app"
 LEGACY_ORIGINS = ("https://overpoint.app", "https://overpointapp.github.io")
 GH_BLOB_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/blob/main/"
 GH_TREE_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/tree/main/"
-GH_REPO = "https://github.com/OverPointApp/overpointapp.github.io"
-GH_ISSUES = GH_REPO + "/issues"
+SUPPORT = json.loads((ROOT / "scripts/support.json").read_text(encoding="utf-8"))
 CONTACT_EMAIL = "overpoint@overpoint.app"
 
 CODE_LANG_NAMES = {
@@ -70,7 +69,6 @@ STRINGS = {
         "lang_label": "Language · English",
         "og_image": "assets/sample-en.jpg",
         "menu": "Menu",
-        "report_issue": "Report an issue",
         "contact": "Contact",
         "enlarge": "Enlarge screenshot",
         "close": "Close",
@@ -106,7 +104,6 @@ STRINGS = {
         "lang_label": "언어 · 한국어",
         "og_image": "assets/sample-ko.jpg",
         "menu": "메뉴",
-        "report_issue": "문제 신고",
         "contact": "문의",
         "enlarge": "스크린샷 확대",
         "close": "닫기",
@@ -142,7 +139,6 @@ STRINGS = {
         "lang_label": "言語 · 日本語",
         "og_image": "assets/sample-ja.jpg",
         "menu": "メニュー",
-        "report_issue": "問題を報告",
         "contact": "お問い合わせ",
         "enlarge": "スクリーンショットを拡大",
         "close": "閉じる",
@@ -178,7 +174,6 @@ STRINGS = {
         "lang_label": "语言 · 简体中文",
         "og_image": "assets/sample-zh-Hans.jpg",
         "menu": "菜单",
-        "report_issue": "报告问题",
         "contact": "联系",
         "enlarge": "放大截图",
         "close": "关闭",
@@ -214,7 +209,6 @@ STRINGS = {
         "lang_label": "Langue · Français",
         "og_image": "assets/sample-fr.jpg",
         "menu": "Menu",
-        "report_issue": "Signaler un problème",
         "contact": "Contact",
         "enlarge": "Agrandir la capture",
         "close": "Fermer",
@@ -250,7 +244,6 @@ STRINGS = {
         "lang_label": "Sprache · Deutsch",
         "og_image": "assets/sample-de.jpg",
         "menu": "Menü",
-        "report_issue": "Problem melden",
         "contact": "Kontakt",
         "enlarge": "Bildschirmfoto vergrößern",
         "close": "Schließen",
@@ -805,6 +798,64 @@ def parse_markdown(md_text, source_dir, out_dir, lang):
     }
 
 
+def render_support(lang, out_dir):
+    t = {k: escape(v) for k, v in SUPPORT[lang].items()}
+    guide = rel_url(out_dir, f"{lang_prefix(lang)}guide/")
+    icons = rel_url(out_dir, "assets/icons.svg")
+    messages = " ".join(
+        f'data-{key}="{t[key]}"'
+        for key in ("missing", "progress", "retry", "invalid", "sensitive", "busy")
+    )
+
+    return f"""    <div class="support">
+      <div class="wrap support-layout">
+        <div class="support-intro">
+          <h1>{t['title']}</h1>
+          <p>{t['intro']}</p>
+          <a href="{guide}"><svg aria-hidden="true" class="icon"><use href="{icons}#notes"></use></svg>{escape(STRINGS[lang]['guide'])}</a>
+        </div>
+        <section class="support-panel" aria-label="{t['link']}">
+          <p id="form-fallback">{t['nojs']}</p>
+          <form id="feedback" method="post" autocomplete="off" hidden>
+            <fieldset>
+              <legend>{t['type']}</legend>
+              <div class="feedback-kinds">
+                <label><input type="radio" name="kind" value="problem" checked><span>{t['problem']}</span></label>
+                <label><input type="radio" name="kind" value="idea"><span>{t['idea']}</span></label>
+              </div>
+            </fieldset>
+            <label>{t['subject']}
+              <input name="subject" type="text" maxlength="120" required data-problem="{t['problemTitle']}" data-idea="{t['ideaTitle']}">
+            </label>
+            <label>{t['details']}
+              <textarea name="details" rows="5" maxlength="4000" required data-problem="{t['problemHint']}" data-idea="{t['ideaHint']}"></textarea>
+            </label>
+            <div class="support-versions">
+              <label>{t['version']} <small>({t['optional']})</small>
+                <input name="version" type="text" maxlength="32" spellcheck="false">
+              </label>
+              <label>{t['system']} <small>({t['optional']})</small>
+                <input name="system" type="text" maxlength="32" spellcheck="false">
+              </label>
+            </div>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden>
+            <div class="support-privacy">
+              <label><input type="checkbox" name="consent" required aria-describedby="privacy">{t['consent']}</label>
+              <p id="privacy">{t['privacy']}</p>
+            </div>
+            <button class="button primary" type="submit">{t['send']}</button>
+            <p class="support-notice" role="status" {messages}></p>
+          </form>
+          <div id="received" hidden>
+            <p tabindex="-1">{t['received']}</p>
+            <button type="button" class="button secondary">{t['another']}</button>
+          </div>
+          <p class="support-email">{t['private']} <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
+        </section>
+      </div>
+    </div>"""
+
+
 def render_page(
     *,
     lang,
@@ -833,6 +884,7 @@ def render_page(
 
     home_href = rel_url(out_dir, home_target) + ("?lang=en" if lang == "en" else "")
     features_href = rel_url(out_dir, home_target) + ("?lang=en#features" if lang == "en" else "#features")
+    support_href = rel_url(out_dir, f"{prefix}support/")
     guide_href = rel_url(out_dir, guide_target)
     format_href = rel_url(out_dir, format_target)
     releases_href = rel_url(out_dir, releases_index_target)
@@ -931,48 +983,15 @@ def render_page(
             "  </dialog>"
         )
 
-    return f"""<!doctype html>
-<html lang="{lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(page_title, quote=False)}</title>
-  <meta name="description" content="{escape(description, quote=True)}">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="{escape(canonical, quote=True)}">
-  <meta property="og:title" content="{escape(page_title, quote=True)}">
-  <meta property="og:description" content="{escape(description, quote=True)}">
-  <meta property="og:type" content="article">
-  <meta property="og:image" content="{SITE_ORIGIN}/{s["og_image"]}">
-{hreflang_links}
-  <link rel="icon" href="{escape(favicon, quote=True)}">
-  <link rel="apple-touch-icon" href="{escape(apple_icon, quote=True)}">
-  <link rel="stylesheet" href="{escape(site_css, quote=True)}">
-  <link rel="stylesheet" href="{escape(docs_css, quote=True)}">
-  <script src="{escape(docs_js, quote=True)}" defer></script>
-</head>
-<body class="doc-page">
-  <a class="skip" href="#main">{escape(s["skip"], quote=False)}</a>
-  <div class="topbar-bar">
-    <header class="topbar wrap" id="top">
-      <a href="{escape(home_href, quote=True)}" class="wordmark"><img src="{escape(apple_icon, quote=True)}" width="48" height="48" alt="">OverPoint</a>
-      <nav id="nav" aria-label="{escape(s["nav_label"], quote=True)}">
-        <a href="{escape(features_href, quote=True)}">{escape(s["features"], quote=False)}</a>
-        <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
-        <a href="{escape(latest_release_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
-      </nav>
-      <details class="language">
-        <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
-        <div>
-{lang_menu_items}
-        </div>
-      </details>
-      <button class="hamburger" type="button" aria-label="{escape(s["menu"], quote=True)}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="{icons}#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="{icons}#close"></use></svg></button>
-    </header>
-  </div>
-
-  <main id="main">
-    <section class="doc-banner">
+    support_assets = ""
+    if active_section == "support":
+        support_assets = (
+            f'\n  <link rel="stylesheet" href="{rel_url(out_dir, "assets/support.css")}">'
+            f'\n  <script src="{rel_url(out_dir, "assets/support.js")}" defer></script>'
+        )
+        main_content = article_html
+    else:
+        main_content = f"""    <section class="doc-banner">
       <div class="wrap">
         <div class="doc-crumbs">{crumbs_html}</div>
         <h1>{escape(h1_title, quote=False)}</h1>{lead_block}{actions_block}
@@ -1003,7 +1022,50 @@ def render_page(
 {article_html}
         </div>{pager_html}
       </article>
-    </div>
+    </div>"""
+
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(page_title, quote=False)}</title>
+  <meta name="description" content="{escape(description, quote=True)}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{escape(canonical, quote=True)}">
+  <meta property="og:title" content="{escape(page_title, quote=True)}">
+  <meta property="og:description" content="{escape(description, quote=True)}">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{SITE_ORIGIN}/{s["og_image"]}">
+{hreflang_links}
+  <link rel="icon" href="{escape(favicon, quote=True)}">
+  <link rel="apple-touch-icon" href="{escape(apple_icon, quote=True)}">
+  <link rel="stylesheet" href="{escape(site_css, quote=True)}">
+  <link rel="stylesheet" href="{escape(docs_css, quote=True)}">
+  <script src="{escape(docs_js, quote=True)}" defer></script>{support_assets}
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">{escape(s["skip"], quote=False)}</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="{escape(home_href, quote=True)}" class="wordmark"><img src="{escape(apple_icon, quote=True)}" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="{escape(s["nav_label"], quote=True)}">
+        <a href="{escape(features_href, quote=True)}">{escape(s["features"], quote=False)}</a>
+        <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
+        <a href="{escape(latest_release_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
+        <div>
+{lang_menu_items}
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="{escape(s["menu"], quote=True)}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="{icons}#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="{icons}#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+{main_content}
   </main>
 
   <div class="doc-footer-bar">
@@ -1011,7 +1073,7 @@ def render_page(
       <a class="wordmark" href="{escape(home_href, quote=True)}"><img src="{escape(apple_icon, quote=True)}" alt="" width="34" height="34">OverPoint</a>
       <a href="{escape(guide_href, quote=True)}">{escape(s["guide"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
-      <a class="external" href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}<svg aria-hidden="true" class="icon"><use href="{icons}#external"></use></svg></a>
+      <a href="{support_href}">{escape(SUPPORT[lang]["link"])}</a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
@@ -1058,6 +1120,25 @@ def build_all():
         s = STRINGS[lang]
         prefix = lang_prefix(lang)
         suffix = lang_suffix(lang)
+
+        support_dir = f"{prefix}support"
+        copy = SUPPORT[lang]
+        outputs[pathlib.Path(support_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=support_dir,
+            page_title=f'{copy["title"]} — OverPoint',
+            h1_title=copy["title"],
+            description=copy["intro"],
+            active_section="support",
+            page_subpath="support/",
+            crumbs=[(s["home"], prefix), (copy["title"], None)],
+            lead_html="",
+            banner_actions_html="",
+            toc=[],
+            article_html=render_support(lang, support_dir),
+            pager=None,
+            latest_version=latest,
+        )
 
         # 1. User guide
         guide_src = ROOT / "docs" / f"guide{suffix}"
@@ -1296,6 +1377,9 @@ def validate_site(generated_paths):
         rel_page = path.relative_to(ROOT)
         page_dir = path.parent
         for tag, attr, raw in inspector.refs:
+            if raw.startswith("https://github.com/OverPointApp/overpointapp.github.io/issues"):
+                errors.append(f"{rel_page}: use the local support page for feedback")
+                continue
             if GH_BLOB_PREFIX in raw or GH_TREE_PREFIX in raw:
                 errors.append(f"{rel_page}: still links to GitHub source view: {raw}")
                 continue

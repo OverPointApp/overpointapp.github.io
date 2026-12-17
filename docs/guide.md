@@ -1,6 +1,6 @@
 # OverPoint user guide
 
-**English** · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML format](ophtml.md)
+**English** · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML format](ophtml.md) · [Issues and suggestions](https://overpoint.app/support/)
 
 Learn how to create presentations with AI, refine slides by hand, and present with Presenter View on your Mac.
 

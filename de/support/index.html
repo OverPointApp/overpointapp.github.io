@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback geben — OverPoint</title>
+  <meta name="description" content="Was hat in OverPoint nicht funktioniert? Was können wir verbessern?">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/de/support/">
+  <meta property="og:title" content="Feedback geben — OverPoint">
+  <meta property="og:description" content="Was hat in OverPoint nicht funktioniert? Was können wir verbessern?">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-de.jpg">
+  <link rel="alternate" hreflang="en" href="../../support/">
+  <link rel="alternate" hreflang="ko" href="../../ko/support/">
+  <link rel="alternate" hreflang="ja" href="../../ja/support/">
+  <link rel="alternate" hreflang="zh-Hans" href="../../zh-Hans/support/">
+  <link rel="alternate" hreflang="fr" href="../../fr/support/">
+  <link rel="alternate" hreflang="de" href="./">
+  <link rel="alternate" hreflang="x-default" href="../../support/">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+  <link rel="stylesheet" href="../../assets/support.css">
+  <script src="../../assets/support.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="../#features">Mit KI gestalten</a>
+        <a href="../guide/">Anleitung</a>
+        <a href="../releases/0.2.2/">Versionshinweise</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Sprache · Deutsch"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>Deutsch</summary>
+        <div>
+          <a href="../../support/" hreflang="en" lang="en">English</a>
+          <a href="../../ko/support/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../ja/support/" hreflang="ja" lang="ja">日本語</a>
+          <a href="../../zh-Hans/support/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../fr/support/" hreflang="fr" lang="fr">Français</a>
+          <a href="./" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="support">
+      <div class="wrap support-layout">
+        <div class="support-intro">
+          <h1>Feedback geben</h1>
+          <p>Was hat in OverPoint nicht funktioniert? Was können wir verbessern?</p>
+          <a href="../guide/"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#notes"></use></svg>Anleitung</a>
+        </div>
+        <section class="support-panel" aria-label="Probleme und Vorschläge">
+          <p id="form-fallback">Aktiviere JavaScript für das Formular oder schreib uns direkt an die unten stehende Adresse.</p>
+          <form id="feedback" method="post" autocomplete="off" hidden>
+            <fieldset>
+              <legend>Art des Feedbacks</legend>
+              <div class="feedback-kinds">
+                <label><input type="radio" name="kind" value="problem" checked><span>Problem melden</span></label>
+                <label><input type="radio" name="kind" value="idea"><span>Idee vorschlagen</span></label>
+              </div>
+            </fieldset>
+            <label>Betreff
+              <input name="subject" type="text" maxlength="120" required data-problem="Was ist schiefgegangen?" data-idea="Welche Funktion wünschst du dir?">
+            </label>
+            <label>Beschreibung
+              <textarea name="details" rows="5" maxlength="4000" required data-problem="Was hast du gemacht? Was hast du erwartet und was ist stattdessen passiert?" data-idea="Was möchtest du erreichen? Wie würde dir die Änderung dabei helfen?"></textarea>
+            </label>
+            <div class="support-versions">
+              <label>OverPoint-Version <small>(optional)</small>
+                <input name="version" type="text" maxlength="32" spellcheck="false">
+              </label>
+              <label>macOS-Version <small>(optional)</small>
+                <input name="system" type="text" maxlength="32" spellcheck="false">
+              </label>
+            </div>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden>
+            <div class="support-privacy">
+              <label><input type="checkbox" name="consent" required aria-describedby="privacy">Ich bin damit einverstanden, dass mein Feedback als öffentliches Issue auf GitHub erscheint.</label>
+              <p id="privacy">Bitte lass persönliche Daten, API-Schlüssel und vertrauliche Folieninhalte weg.</p>
+            </div>
+            <button class="button primary" type="submit">Feedback senden</button>
+            <p class="support-notice" role="status" data-missing="Gib einen Betreff und eine Beschreibung ein." data-progress="Wird gesendet…" data-retry="Wir konnten den Eingang nicht bestätigen. Versuch es erneut oder schreib uns an die Adresse unten." data-invalid="Bitte überprüfe deine Angaben." data-sensitive="Entferne vor dem Senden E-Mail-Adressen und geheime Schlüssel." data-busy="Zu viele Anfragen. Versuch es später noch einmal oder schreib uns an die Adresse unten."></p>
+          </form>
+          <div id="received" hidden>
+            <p tabindex="-1">Danke für dein Feedback. Es kann etwas dauern, bis es als öffentliches Issue erscheint.</p>
+            <button type="button" class="button secondary">Weiteres Feedback senden</button>
+          </div>
+          <p class="support-email">Du möchtest uns vertraulich schreiben? <a href="mailto:overpoint@overpoint.app">overpoint@overpoint.app</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">Anleitung</a>
+      <a href="../releases/">Versionshinweise</a>
+      <a href="./">Probleme und Vorschläge</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>Kontakt</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

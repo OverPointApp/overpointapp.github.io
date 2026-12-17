@@ -192,10 +192,9 @@ html:has(dialog[open]) { overflow: hidden }
 .closing img { margin: 0 auto 13px }
 .closing p { color: var(--muted); font-size: 16px; margin-top: 14px; letter-spacing: -.015em }
 .closing .button { margin-top: 28px }
-footer { display: flex; align-items: center; gap: 30px; min-height: 112px; font-size: 14px; font-weight: 520; color: #475167 }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; min-height: 112px; font-size: 14px; font-weight: 520; color: #475167 }
 footer .wordmark { color: var(--ink); font-size: 18px; gap: 6px }
 footer .icon { margin-right: 3px }
-footer .external .icon { width: 13px; height: 13px; stroke-width: 2; color: #788293; margin-right: 0 }
 footer .contact { position: relative; padding-left: 26px; gap: 6px }
 footer .contact::before { content: ""; position: absolute; left: 0; height: 16px; width: 1px; background: #dce0e7 }
 footer .contact .icon { margin-right: 0; width: 16px; height: 16px; color: #788293 }

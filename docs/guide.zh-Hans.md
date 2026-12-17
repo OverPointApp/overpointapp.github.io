@@ -1,6 +1,6 @@
 # OverPoint 使用指南
 
-[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · **简体中文** · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML 规范](ophtml.zh-Hans.md)
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · **简体中文** · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML 规范](ophtml.zh-Hans.md) · [问题反馈与建议](https://overpoint.app/zh-Hans/support/)
 
 了解如何在 Mac 上与 AI 一起创作演示文稿、亲手打磨幻灯片，并使用演讲者视图从容演示。
 

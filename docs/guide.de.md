@@ -1,6 +1,6 @@
 # OverPoint-Anleitung
 
-[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · **Deutsch** · [OPHTML-Format](ophtml.de.md)
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · **Deutsch** · [OPHTML-Format](ophtml.de.md) · [Probleme und Vorschläge](https://overpoint.app/de/support/)
 
 Erfahre, wie du auf deinem Mac Präsentationen mit KI erstellst, Folien von Hand verfeinerst und mit der Referentenansicht vorträgst.
 

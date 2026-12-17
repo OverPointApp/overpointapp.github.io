@@ -1,6 +1,6 @@
 # OverPoint 사용 설명서
 
-[English](guide.md) · **한국어** · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML 규격](ophtml.ko.md)
+[English](guide.md) · **한국어** · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML 규격](ophtml.ko.md) · [문제 신고 및 제안](https://overpoint.app/ko/support/)
 
 Mac에서 AI와 함께 프레젠테이션을 만들고, 직접 다듬고, 발표자 화면으로 발표하는 방법을 안내합니다.
 

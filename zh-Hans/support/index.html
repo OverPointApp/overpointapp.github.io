@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>问题反馈与建议 — OverPoint</title>
+  <meta name="description" content="使用 OverPoint 时遇到了什么问题？欢迎告诉我们，也可以提出改进建议。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/zh-Hans/support/">
+  <meta property="og:title" content="问题反馈与建议 — OverPoint">
+  <meta property="og:description" content="使用 OverPoint 时遇到了什么问题？欢迎告诉我们，也可以提出改进建议。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-zh-Hans.jpg">
+  <link rel="alternate" hreflang="en" href="../../support/">
+  <link rel="alternate" hreflang="ko" href="../../ko/support/">
+  <link rel="alternate" hreflang="ja" href="../../ja/support/">
+  <link rel="alternate" hreflang="zh-Hans" href="./">
+  <link rel="alternate" hreflang="fr" href="../../fr/support/">
+  <link rel="alternate" hreflang="de" href="../../de/support/">
+  <link rel="alternate" hreflang="x-default" href="../../support/">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+  <link rel="stylesheet" href="../../assets/support.css">
+  <script src="../../assets/support.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="../#features">与 AI 共创</a>
+        <a href="../guide/">使用指南</a>
+        <a href="../releases/0.2.2/">发行说明</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="语言 · 简体中文"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>简体中文</summary>
+        <div>
+          <a href="../../support/" hreflang="en" lang="en">English</a>
+          <a href="../../ko/support/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../ja/support/" hreflang="ja" lang="ja">日本語</a>
+          <a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../../fr/support/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../de/support/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="support">
+      <div class="wrap support-layout">
+        <div class="support-intro">
+          <h1>问题反馈与建议</h1>
+          <p>使用 OverPoint 时遇到了什么问题？欢迎告诉我们，也可以提出改进建议。</p>
+          <a href="../guide/"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#notes"></use></svg>使用指南</a>
+        </div>
+        <section class="support-panel" aria-label="问题反馈与建议">
+          <p id="form-fallback">请启用 JavaScript 以使用此表单，或直接向下方的邮箱发送邮件。</p>
+          <form id="feedback" method="post" autocomplete="off" hidden>
+            <fieldset>
+              <legend>反馈类型</legend>
+              <div class="feedback-kinds">
+                <label><input type="radio" name="kind" value="problem" checked><span>反馈问题</span></label>
+                <label><input type="radio" name="kind" value="idea"><span>功能建议</span></label>
+              </div>
+            </fieldset>
+            <label>标题
+              <input name="subject" type="text" maxlength="120" required data-problem="遇到了什么问题？" data-idea="希望增加或改进什么功能？">
+            </label>
+            <label>详细说明
+              <textarea name="details" rows="5" maxlength="4000" required data-problem="请描述操作步骤、预期结果和实际情况。" data-idea="你想完成什么任务？这项改进会带来哪些帮助？"></textarea>
+            </label>
+            <div class="support-versions">
+              <label>OverPoint 版本 <small>(选填)</small>
+                <input name="version" type="text" maxlength="32" spellcheck="false">
+              </label>
+              <label>macOS 版本 <small>(选填)</small>
+                <input name="system" type="text" maxlength="32" spellcheck="false">
+              </label>
+            </div>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden>
+            <div class="support-privacy">
+              <label><input type="checkbox" name="consent" required aria-describedby="privacy">我同意将填写的内容作为公开 Issue 发布到 GitHub。</label>
+              <p id="privacy">请勿填写个人信息、API 密钥或机密演示文稿的内容。</p>
+            </div>
+            <button class="button primary" type="submit">提交反馈</button>
+            <p class="support-notice" role="status" data-missing="请填写标题和详细说明。" data-progress="正在提交…" data-retry="无法确认是否已收到反馈。请重试，或发邮件至下方地址。" data-invalid="请检查填写的内容。" data-sensitive="请删除电子邮箱地址和密钥后再提交。" data-busy="提交过于频繁。请稍后再试，或发邮件至下方地址。"></p>
+          </form>
+          <div id="received" hidden>
+            <p tabindex="-1">已收到你的反馈。发布为公开 Issue 可能需要一些时间。</p>
+            <button type="button" class="button secondary">继续反馈</button>
+          </div>
+          <p class="support-email">如需私下联系，请发送邮件。 <a href="mailto:overpoint@overpoint.app">overpoint@overpoint.app</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">使用指南</a>
+      <a href="../releases/">发行说明</a>
+      <a href="./">问题反馈与建议</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>联系</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>
