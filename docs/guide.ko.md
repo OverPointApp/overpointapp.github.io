@@ -38,7 +38,7 @@ macOS가 앱이 손상되었거나 Mac에 해를 끼칠 수 있다고 경고하�
 
 OverPoint는 자동 업데이트를 지원합니다. WebPoint에는 이 기능이 없으므로 [DMG로 OverPoint를 한 번 직접 설치](#dmg로-설치하기)해야 합니다.
 
-**OverPoint → 설정**(⌘,)에서 **OverPoint 자동 업데이트**를 켭니다. 기본값은 꺼짐입니다. 켜는 즉시 [overpoint.app](https://overpoint.app/ko/)을 확인하고, 이후 앱이 실행 중일 때 매시간, 6시간마다, 매일(기본값), 매주 중 선택한 주기로 확인합니다. 발표 중에 확인할 시간이 되면 발표가 끝날 때까지 기다립니다.
+자동 업데이트는 기본으로 켜져 있습니다. OverPoint를 처음 열 때 [overpoint.app](https://overpoint.app/ko/)을 확인하고, 이후 앱이 실행 중일 때 매일 확인합니다. **OverPoint → 설정**(⌘,)에서 주기를 매시간, 6시간마다, 매주로 바꾸거나 **OverPoint 자동 업데이트**를 끌 수 있습니다. 발표 중에 확인할 시간이 되면 발표가 끝날 때까지 기다립니다.
 
 OverPoint는 `https://overpoint.app/downloads/`에서만 업데이트를 받습니다. DMG의 크기와 SHA-256이 같은 곳의 `latest.json`에 적힌 값과 일치하는지 확인한 뒤 앱 구성, 버전, 서명, 호환성을 검사합니다. Developer ID로 서명된 앱은 같은 개발자 팀이 서명한 업데이트만 설치합니다.
 
