@@ -24,10 +24,6 @@ OverPoint는 Swift와 WebKit으로 만든 네이티브 앱입니다. 별도의 �
 2. DMG를 열고 **OverPoint**를 디스크 이미지 창 안의 **응용 프로그램** 폴더로 끌어다 놓습니다.
 3. 복사가 끝나면 Finder에서 디스크 이미지를 꺼냅니다.
 
-### WebPoint를 쓰고 있었다면
-
-OverPoint는 0.1.1 버전까지 WebPoint라는 이름이었습니다. OverPoint를 처음 열기 전에 WebPoint를 종료하세요. 그러면 OverPoint가 WebPoint의 설정과 백업을 복사해 옵니다. 그다음에는 `WebPoint.app`을 휴지통으로 옮겨도 됩니다. WebPoint로 만든 자료도 전과 같이 열고 편집할 수 있습니다.
-
 ### OverPoint 처음 실행하기
 
 Finder의 **응용 프로그램** 폴더에서 **OverPoint**를 두 번 클릭합니다. overpoint.app에서 받은 앱과 DMG는 Developer ID로 서명되었으며 Apple 공증을 받았습니다.
@@ -35,8 +31,6 @@ Finder의 **응용 프로그램** 폴더에서 **OverPoint**를 두 번 클릭�
 macOS가 앱이 손상되었거나 Mac에 해를 끼칠 수 있다고 경고하면 실행을 중단하고 [Apple의 앱 보안 안내](https://support.apple.com/ko-kr/102445)를 확인하세요.
 
 ### OverPoint 업데이트하기
-
-OverPoint는 자동 업데이트를 지원합니다. WebPoint에는 이 기능이 없으므로 [DMG로 OverPoint를 한 번 직접 설치](#dmg로-설치하기)해야 합니다.
 
 자동 업데이트는 기본으로 켜져 있습니다. OverPoint를 처음 열 때 [overpoint.app](https://overpoint.app/ko/)을 확인하고, 이후 앱이 실행 중일 때 매일 확인합니다. **OverPoint → 설정**(⌘,)에서 주기를 매시간, 6시간마다, 매주로 바꾸거나 **OverPoint 자동 업데이트**를 끌 수 있습니다. 발표 중에 확인할 시간이 되면 발표가 끝날 때까지 기다립니다.
 

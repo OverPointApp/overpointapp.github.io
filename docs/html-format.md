@@ -198,13 +198,8 @@ OverPoint can also recognize several other conventions. The following table list
 | Notes | `OverPointDeck.notes(i)` → nonempty `data-notes` on the slide → note elements inside the slide. Recognized selectors include `.notes`, `.speaker-notes`, `.speakernotes`, `[data-speaker-notes]` and `[role="note"]`. |
 | Steps | When `data-step` is absent, OverPoint counts `.fragment.visible` to estimate the current step. If `data-steps` is also absent, it counts `.fragment` for the total. |
 | Format version | `data-overpoint-version` on `<html>`. Any value is accepted. |
-| Earlier names | `data-webpoint`, `data-webpoint-id`, `data-webpoint-version` and `WebPointDeck` are read like the names that begin with `data-overpoint` and `OverPointDeck`. |
 
 **If notes appear but cannot be edited**, check whether the deck defines `OverPointDeck.notes(i)`. That function supplies notes for display and disables direct note editing. OverPoint can also read several separate note elements together but cannot choose where to save an edit. To enable direct editing, consolidate the text into one `<aside class="notes" hidden>` per slide and remove competing `data-notes` attributes and the `notes(i)` function. OverPoint also declines to save a note when the note on screen differs from the one in the file at that slide. This can happen when a script rewrites the notes or reorders slides that have no `id` to tell them apart.
-
-### Decks made with WebPoint
-
-OverPoint was called WebPoint up to version 0.1.1, and the names in this format began with `data-webpoint` and `WebPointDeck`. Decks that use them need no change. The editor leaves the names of an existing object as they are and gives new objects the new names, so both can appear in one file. Use the new names in anything you write. If a deck defines both `OverPointDeck` and `WebPointDeck`, the first one is used.
 
 ### Integrating a custom slide engine
 

@@ -65,7 +65,6 @@
         <ul class="side-toc">
           <li class="level-2"><a href="#installation-and-first-launch">Installation and first launch</a></li>
           <li class="level-3"><a href="#install-from-a-dmg">Install from a DMG</a></li>
-          <li class="level-3"><a href="#if-you-used-webpoint">If you used WebPoint</a></li>
           <li class="level-3"><a href="#open-overpoint-for-the-first-time">Open OverPoint for the first time</a></li>
           <li class="level-3"><a href="#updating-overpoint">Updating OverPoint</a></li>
           <li class="level-2"><a href="#present-a-deck">Present a deck</a></li>
@@ -98,7 +97,6 @@
             <ul>
           <li class="level-2"><a href="#installation-and-first-launch">Installation and first launch</a></li>
           <li class="level-3"><a href="#install-from-a-dmg">Install from a DMG</a></li>
-          <li class="level-3"><a href="#if-you-used-webpoint">If you used WebPoint</a></li>
           <li class="level-3"><a href="#open-overpoint-for-the-first-time">Open OverPoint for the first time</a></li>
           <li class="level-3"><a href="#updating-overpoint">Updating OverPoint</a></li>
           <li class="level-2"><a href="#present-a-deck">Present a deck</a></li>
@@ -128,13 +126,10 @@
 <p>OverPoint requires an <strong>Apple silicon Mac</strong> (M1 or later) running <strong>macOS 13 Ventura or later</strong>.</p>
 <h3 id="install-from-a-dmg">Install from a DMG<a class="heading-anchor" href="#install-from-a-dmg" aria-label="Link to section: Install from a DMG">#</a></h3>
 <ol><li>Download the DMG from <a href="../">overpoint.app</a>. The <a href="../releases/">release notes</a> explain how to check the SHA-256 checksum.</li><li>Open the DMG and drag <strong>OverPoint</strong> onto the <strong>Applications</strong> folder in the disk image window.</li><li>Wait for the copy to finish, then eject the disk image in Finder.</li></ol>
-<h3 id="if-you-used-webpoint">If you used WebPoint<a class="heading-anchor" href="#if-you-used-webpoint" aria-label="Link to section: If you used WebPoint">#</a></h3>
-<p>OverPoint was called WebPoint up to version 0.1.1. Quit WebPoint before you open OverPoint for the first time. OverPoint then copies your WebPoint settings and backups. After that, you can move <code>WebPoint.app</code> to the Trash. Decks made with WebPoint open and can be edited as before.</p>
 <h3 id="open-overpoint-for-the-first-time">Open OverPoint for the first time<a class="heading-anchor" href="#open-overpoint-for-the-first-time" aria-label="Link to section: Open OverPoint for the first time">#</a></h3>
 <p>Open <strong>Applications</strong> in Finder and double-click <strong>OverPoint</strong>. The app and DMG on overpoint.app are signed with Developer ID and notarized by Apple.</p>
 <p>If macOS reports that the app is damaged or will harm your Mac, stop and follow <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple’s guidance on opening apps safely</a>.</p>
 <h3 id="updating-overpoint">Updating OverPoint<a class="heading-anchor" href="#updating-overpoint" aria-label="Link to section: Updating OverPoint">#</a></h3>
-<p>OverPoint can update itself. WebPoint has no updater, so <a href="#install-from-a-dmg">install OverPoint from the DMG</a> once.</p>
 <p>Automatic updates are on by default. OverPoint checks <a href="../">overpoint.app</a> the first time you open it, then daily while the app is running. In <strong>OverPoint → Settings</strong> (⌘,) you can change this to every hour, every 6 hours or weekly, or turn off <strong>Automatically update OverPoint</strong>. If a check falls during a presentation, it waits until the talk ends.</p>
 <p>OverPoint downloads updates only from <code>https://overpoint.app/downloads/</code>. It checks the DMG size and SHA-256 digest against <code>latest.json</code> there, then verifies the app bundle, version, signature and compatibility. If the installed app is signed with Developer ID, the update must be signed by the same developer team.</p>
 <ul><li><strong>Install on quit.</strong> Keep <code>OverPoint.app</code> in <code>/Applications</code> or <code>~/Applications</code> with write access. OverPoint replaces the app only after you finish quitting, including any save prompts. Open OverPoint again to use the new version. macOS may ask you to <a href="#open-overpoint-for-the-first-time">approve the first launch</a> again.</li><li><strong>Check manually.</strong> Choose <strong>OverPoint → Check for Updates…</strong> or <strong>Check Now</strong> in Settings. With automatic updates off, choose <strong>Install on Quit</strong> to download a single update. The × button cancels a pending installation. A build running from a DMG or a development folder can check for updates and link you to overpoint.app for manual installation.</li></ul>

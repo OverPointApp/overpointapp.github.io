@@ -24,10 +24,6 @@ OverPoint requires an **Apple silicon Mac** (M1 or later) running **macOS 13 Ven
 2. Open the DMG and drag **OverPoint** onto the **Applications** folder in the disk image window.
 3. Wait for the copy to finish, then eject the disk image in Finder.
 
-### If you used WebPoint
-
-OverPoint was called WebPoint up to version 0.1.1. Quit WebPoint before you open OverPoint for the first time. OverPoint then copies your WebPoint settings and backups. After that, you can move `WebPoint.app` to the Trash. Decks made with WebPoint open and can be edited as before.
-
 ### Open OverPoint for the first time
 
 Open **Applications** in Finder and double-click **OverPoint**. The app and DMG on overpoint.app are signed with Developer ID and notarized by Apple.
@@ -35,8 +31,6 @@ Open **Applications** in Finder and double-click **OverPoint**. The app and DMG 
 If macOS reports that the app is damaged or will harm your Mac, stop and follow [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
 
 ### Updating OverPoint
-
-OverPoint can update itself. WebPoint has no updater, so [install OverPoint from the DMG](#install-from-a-dmg) once.
 
 Automatic updates are on by default. OverPoint checks [overpoint.app](https://overpoint.app/) the first time you open it, then daily while the app is running. In **OverPoint → Settings** (⌘,) you can change this to every hour, every 6 hours or weekly, or turn off **Automatically update OverPoint**. If a check falls during a presentation, it waits until the talk ends.
 

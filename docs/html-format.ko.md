@@ -198,15 +198,10 @@ OverPoint는 다른 형식의 자료도 일부 인식합니다. 다음 표는 �
 | 메모 | `OverPointDeck.notes(i)` → 슬라이드의 비어 있지 않은 `data-notes` → 슬라이드 안의 메모 요소. `.notes`, `.speaker-notes`, `.speakernotes`, `[data-speaker-notes]`, `[role="note"]` 등을 인식합니다. |
 | 단계 | `data-step`이 없으면 `.fragment.visible` 개수로 현재 단계를 추정합니다. `data-steps`도 없으면 `.fragment` 개수를 전체 단계 수로 사용합니다. |
 | 규격 버전 | `<html>`의 `data-overpoint-version`을 읽습니다. 어떤 값이든 허용합니다. |
-| 옛 이름 | `data-webpoint`, `data-webpoint-id`, `data-webpoint-version`, `WebPointDeck`도 `data-overpoint`와 `OverPointDeck`으로 시작하는 이름과 똑같이 읽습니다. |
 
 **메모가 보이지만 수정할 수 없다면** 자료에 `OverPointDeck.notes(i)`가 있는지 확인하세요. 이 함수가 표시할 메모를 제공하면 직접 편집이 비활성화됩니다. 여러 메모 요소를 함께 읽을 수도 있지만 이때는 수정 내용을 저장할 위치를 결정할 수 없습니다. 직접 편집하려면 슬라이드마다 `<aside class="notes" hidden>` 하나로 메모를 합치고 중복되는 `data-notes` 속성과 `notes(i)` 함수를 제거하세요.
 
 화면의 메모와 파일 안의 해당 슬라이드 메모가 다를 때도 OverPoint는 수정을 저장하지 않습니다. 스크립트가 메모를 다시 쓰거나 `id`가 없는 슬라이드의 순서를 바꾸면 이런 일이 생길 수 있습니다.
-
-### WebPoint로 만든 자료
-
-OverPoint는 0.1.1 버전까지 WebPoint라는 이름이었고, 이 형식의 이름도 `data-webpoint`와 `WebPointDeck`으로 시작했습니다. 이런 자료는 고치지 않아도 됩니다. 편집기는 이미 있는 개체의 이름을 그대로 두고 새 개체에는 새 이름을 쓰므로, 한 파일에 두 이름이 함께 있을 수 있습니다. 새로 쓸 때는 새 이름을 사용하세요. `OverPointDeck`과 `WebPointDeck`이 모두 있으면 `OverPointDeck`을 사용합니다.
 
 ### 사용자 정의 슬라이드 엔진 연동
 
