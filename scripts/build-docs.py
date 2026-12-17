@@ -847,7 +847,6 @@ def render_page(
     <footer class="wrap">
       <a class="wordmark" href="{escape(home_href, quote=True)}"><img src="{escape(apple_icon, quote=True)}" alt="" width="34" height="34">OverPoint</a>
       <a href="{escape(guide_href, quote=True)}">{escape(s["guide"], quote=False)}</a>
-      <a href="{escape(format_href, quote=True)}">{escape(s["html_format_short"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
       <a class="external" href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}<svg aria-hidden="true" class="icon"><use href="{icons}#external"></use></svg></a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
