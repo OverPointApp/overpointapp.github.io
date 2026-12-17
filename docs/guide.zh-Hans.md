@@ -1,6 +1,6 @@
 # OverPoint 使用指南
 
-[English](guide.md) · [한국어](guide.ko.md) · **简体中文**
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · **简体中文** · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML 规范](ophtml.zh-Hans.md)
 
 了解如何在 Mac 上与 AI 一起创作演示文稿、亲手打磨幻灯片，并使用演讲者视图从容演示。
 
@@ -24,7 +24,7 @@ OverPoint 需要配备 **Apple 芯片**（M1 或更新机型）并运行 **macOS
 
 - **手动检查** — 在菜单栏中选取 **OverPoint → 检查更新…**。
 - **更改检查计划** — 打开 **OverPoint → 设置…**（⌘,），可将检查频率设为每小时、每 6 小时、每天或每周，也可以切换**自动更新 OverPoint**。
-- 请将 `OverPoint.app` 放在具有写入权限的 `/Applications` 或 `~/Applications` 文件夹中，以便**退出时安装**能够顺利完成。
+- 请将 `OverPoint.app` 放在具有写入权限的 `/Applications` 或 `~/Applications` 文件夹中，以便退出时自动安装能够顺利完成。
 
 ## 2. 打开、存储与分享文件
 
@@ -77,7 +77,7 @@ OverPoint 的默认文件格式为 **`.ophtml`**，内部是标准的 UTF-8 HTML
 
 1. 按 **⌘K** 聚焦对话面板，选择 [Claude Code](https://claude.com/claude-code)、Codex 或 [Antigravity CLI](https://antigravity.google)。你需要拥有所选服务的账号，使用时适用该账号的额度限制。
 2. 如果尚未安装对应的命令行工具，点击**安装**并确认即可运行官方安装程序（无需 Node.js 或管理员密码）。
-3. 点击**登录**并在浏览器中完成身份验证（如果获得验证码，将其粘贴到对话输入框并按 `Return`）。登录后，即可选择偏好的**模型**（如**默认**）和**思考深度（effort）**。
+3. 点击**登录**并在浏览器中完成身份验证（如果获得验证码，将其粘贴到对话输入框并按 `Return`）。登录后，即可选择偏好的**模型**和**思考深度（effort）**。
 
 如果你在“终端”或 OverPoint 之外的桌面应用中完成了安装或登录，请点击对话面板中的刷新（`↻`）按钮。
 
@@ -106,17 +106,17 @@ Keynote、Pages、Numbers 以及旧版 `.ppt` 文件请先导出为 PDF 或 `.pp
 
 1. 如需使用外接显示器或投影仪，请先将其连接，并在工具栏中选择**演讲者视图**或**幻灯片视图**。
 2. 点击**开始放映**或按 **⌘↩**。计时器随即启动，OverPoint 会自动防止显示器休眠和屏幕保护程序启动。
-3. 使用方向键、`Space`（空格键）或无线翻页笔推进演示。**下一步预览**会显示按一次右方向键（`→`）后即将呈现的画面，包括当前幻灯片上的中间步骤。
+3. 使用方向键、`Space`（空格键）或无线翻页笔推进演示。**下一张**预览会显示按一次右方向键（`→`）后即将呈现的画面，包括当前幻灯片上的中间步骤。
 4. 你在当前幻灯片上悬停图表、拖动滑块或点击按钮的操作都会实时镜像到观众屏幕，而视频和音频仅从观众显示器播放。
 5. 再次按 **⌘↩**——或在激光笔与画笔均已关闭时按 **Esc**——即可**结束放映**并返回编辑器。
 
 ### 显示布局
 
-演讲期间，你随时可以从工具栏、**放映**菜单或底部控制栏切换布局：
+你随时可以从工具栏、**放映**菜单，或在放映期间从底部控制栏切换布局：
 
 | 布局 | 你的显示器 | 外接显示器 |
 | --- | --- | --- |
-| 演讲者视图 | 当前幻灯片、下一步预览、演讲者备注与计时器 | 全屏幻灯片 |
+| 演讲者视图 | 当前幻灯片、“下一张”预览、演讲者备注与计时器 | 全屏幻灯片 |
 | 幻灯片视图 | 全屏幻灯片 | 全屏幻灯片 |
 
 - **单显示器与视频会议** — 只有一块屏幕时，在视频会议中共享屏幕请选择**幻灯片视图**，让参会者只看到幻灯片画面。
@@ -181,9 +181,9 @@ Keynote、Pages、Numbers 以及旧版 `.ppt` 文件请先导出为 PDF 或 `.pp
 
 | 示例 | 文件 |
 | --- | --- |
-| 包含演讲者备注与两步逐步展示的入门示例 | [starter.html](../examples/starter.html) |
-| 包含交互式图表、滑块与按钮的示例 | [demo.html](../examples/demo.html) |
-| 使用 `window.OverPointDeck` 自定义幻灯片引擎的示例 | [api.html](../examples/api.html) |
+| 包含演讲者备注与两步逐步展示的入门示例（英文） | [starter.html](../examples/starter.html) |
+| 包含交互式图表、滑块与按钮的示例（英文） | [demo.html](../examples/demo.html) |
+| 使用 `window.OverPointDeck` 自定义幻灯片引擎的示例（英文） | [api.html](../examples/api.html) |
 | 包含实时 3D 图形与动态模拟的 12 页 OverPoint 导览（简体中文） | **[Sample.zh-Hans.html](../examples/Sample.zh-Hans.html)** |
 
 该导览演示文稿还提供其他语言版本：[English](../examples/Sample.en.html) · [한국어](../examples/Sample.html) · [日本語](../examples/Sample.ja.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html)。

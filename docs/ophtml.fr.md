@@ -1,6 +1,6 @@
 # Format OPHTML
 
-[English](ophtml.md) · [한국어](ophtml.ko.md) · **Français** · [Guide](guide.fr.md)
+[English](ophtml.md) · [한국어](ophtml.ko.md) · [日本語](ophtml.ja.md) · [简体中文](ophtml.zh-Hans.md) · **Français** · [Deutsch](ophtml.de.md) · [Guide](guide.fr.md)
 
 **Brouillon 1.0** · [Présentation de départ](../examples/starter.html) · [Exemple interactif](../examples/demo.html) · [Exemple d’API JavaScript](../examples/api.html)
 
@@ -20,7 +20,7 @@ Le HTML, le CSS et le JavaScript standards contenus dans le document gèrent la 
 | --- | --- | --- |
 | Obligatoire | Fichier | Enregistrez le document en HTML encodé en UTF-8. Les nouvelles présentations utilisent par défaut l’extension `.ophtml`, qui s’ouvre dans OverPoint d’un double-clic dans le Finder. OverPoint ouvre aussi les fichiers `.html`, `.htm` et `.xhtml`. Enregistrez ou partagez une copie `.html` pour une consultation directe dans un navigateur. |
 | Obligatoire | En-tête du document | Incluez `<meta charset="utf-8">` ainsi qu’une balise `<title>` descriptive à l’intérieur de `<head>`. |
-| Recommandé | Fichier unique | Gardez le CSS et le JavaScript intégrés dans le même fichier HTML afin que la présentation fonctionne de manière autonome dans un navigateur et s’édite proprement avec l’agent IA intégré (qui travaille sur une copie unique du fichier HTML). |
+| Recommandé | Fichier unique | Gardez le CSS et le JavaScript intégrés dans le même fichier HTML afin que la présentation fonctionne de manière autonome dans un navigateur et s’édite proprement avec l’éditeur IA intégré (qui travaille sur une copie unique du fichier HTML). |
 | Recommandé | Version du format | Déclarez la version OPHTML visée sur `<html>`, par exemple `<html lang="fr" data-overpoint-version="1.0">`. Voir [Règles de version](#règles-de-version). |
 
 ### Structure des diapositives
@@ -33,6 +33,8 @@ Le HTML, le CSS et le JavaScript standards contenus dans le document gèrent la 
 | Recommandé | Conteneur | Placez toutes les diapositives comme enfants directs d’un unique élément `<main>`. |
 | Recommandé | Identifiant (`id`) | Attribuez à chaque diapositive un `id` commençant par une lettre et unique dans tout le document, et conservez-le lorsque vous réordonnez ou renommez des diapositives. Les liens internes (`<a href="#time-plan">`) et les modifications du code source s’appuient sur `id` pour rester rattachés à la bonne diapositive. |
 | Facultatif | Nom de section | Définissez `data-section="Ordre du jour"` sur chaque diapositive devant afficher un libellé de section à côté de son titre dans la liste des diapositives. |
+
+Une présentation dotée d’un [moteur de diapositives personnalisé](#6-api-de-moteur-de-diapositives-personnalisé) peut dessiner ses diapositives sans ces éléments. `window.OverPointDeck` fournit alors le nombre de diapositives, la position, les étapes, les titres et les notes à la place des éléments et attributs des sections 1 à 3, et les touches fléchées suivent toujours la section 2. OverPoint présente normalement une telle présentation, mais ses diapositives ne peuvent pas être modifiées à la main.
 
 La diapositive suivante affiche « Comment utiliser nos 20 minutes ? » à l’écran et apparaît dans la liste des diapositives sous le titre « Répartition du temps », dans la section « Ordre du jour ». Consultez la [présentation de départ](../examples/starter.html) pour voir la feuille de style CSS et le script de navigation complets.
 
@@ -75,7 +77,7 @@ Le script de la présentation doit respecter ces règles afin que la navigation 
 2. **Flèche gauche (Obligatoire)** — Reculer d’une étape. À l’étape 0, ouvrir la diapositive précédente à sa dernière étape.
 3. **S’arrêter aux deux extrémités (Obligatoire)** — Ne pas boucler de la dernière diapositive vers la première ; le bouclage empêche OverPoint de détecter la fin de la présentation.
 4. **Mettre à jour l’état immédiatement (Obligatoire)** — Mettre à jour simultanément le contenu visible, `is-active` et `data-step` dès qu’un déplacement commence, même si une transition visuelle est encore en cours.
-5. **Synchroniser le fragment d’URL (Recommandé)** — Utiliser des numéros de diapositives commençant à `#1`. Lire `location.hash` au chargement ainsi que lors de l’événement `hashchange`, ouvrir la diapositive correspondante à l’étape 0 et maintenir le fragment synchronisé lors des changements de diapositive afin qu’OverPoint puisse accéder directement à une diapositive éloignée. Prendre aussi en charge les fragments d’identifiant tels que `#time-plan` permet de créer des liens internes entre diapositives (en réécrivant ensuite le numéro de diapositive dans l’URL).
+5. **Synchroniser le fragment d’URL (Recommandé)** — Utiliser des numéros de diapositives commençant à `#1`. Lire `location.hash` au chargement ainsi que lors de l’événement `hashchange`, ouvrir la diapositive correspondante à l’étape 0 et maintenir le fragment synchronisé lors des changements de diapositive afin qu’OverPoint puisse accéder directement à une diapositive éloignée. Prendre aussi en charge les fragments d’identifiant (`id`) de diapositive tels que `#time-plan` permet de créer des liens internes entre diapositives (en réécrivant ensuite le numéro de diapositive dans l’URL).
 
 Gérez la navigation au clavier sur l’événement `keydown` :
 
@@ -132,7 +134,8 @@ OverPoint charge le même document OPHTML dans trois vues web : **présentateur*
 - **Mise en page et format d’image** — La présentation de départ ajuste une scène au format 16∶9 dans la fenêtre avec des marges si nécessaire, mais n’importe quel format d’image fonctionne. Donnez à chaque diapositive `position: relative` ou `position: absolute` sur toute la surface de la scène afin que les objets de l’éditeur restent ancrés à cette diapositive.
 - **Mise à l’échelle adaptative** — Le contenu d’une diapositive doit conserver ses proportions quelle que soit la taille de la fenêtre. Définissez par exemple la propriété `font-size` de la scène en unités de fenêtre (`min(1vw, 1.77778vh)` pour du 16∶9) avec des dimensions internes en `em`, ou redimensionnez d’un seul bloc une scène de taille fixe en `px`.
 - **Rendu déterministe et synchronisation du pointeur** — Évitez de modifier l’ordre ou la structure des diapositives selon l’heure courante ou un tirage aléatoire sans graine fixe. Pour les effets interactifs devant apparaître simultanément sur les deux écrans, gérez les événements de pointeur en JavaScript plutôt que de compter uniquement sur la pseudo-classe CSS `:hover`.
-- **Médias et animations dans l’aperçu** — Le son n’est joué que par la vue du public ; la vue du présentateur et l’aperçu Suivante sont automatiquement coupés. Dans l’aperçu Suivante, les transitions et les animations en boucle infinie sont stabilisées pour que l’aperçu reste fixe.
+- **Médias et animations dans l’aperçu** — Le son n’est joué que par la vue du public ; la vue du présentateur et l’aperçu Suivante sont automatiquement coupés. Dans l’aperçu Suivante, les transitions et les animations en boucle infinie sont stabilisées pour que l’aperçu reste fixe. Dans cet aperçu, `matchMedia('(prefers-reduced-motion: reduce)')` correspond également : un script qui respecte ce réglage peut donc afficher directement l’état final.
+- **Plein écran** — Lorsqu’une présentation appelle `requestFullscreen()`, par exemple depuis son propre bouton plein écran, OverPoint lance le diaporama. L’appel n’a aucun effet pendant le diaporama. Dans un navigateur web, il fonctionne comme d’habitude.
 - **Alignement avec le code source et modifiabilité** — Écrivez les balises ouvrante et fermante de chaque diapositive directement dans le fichier. Créer, supprimer ou réordonner dynamiquement des diapositives à l’exécution peut empêcher l’éditeur de faire correspondre les diapositives au code source (mettez plutôt à jour vos graphiques et composants dynamiques à l’intérieur de diapositives existantes). L’enregistrement de modifications exige un fichier local UTF-8 accessible en écriture ; les adresses web s’ouvrent uniquement en mode présentation. Comme l’éditeur IA intégré travaille sur une copie isolée du fichier HTML, conservez dans ce même fichier tout le CSS et le JavaScript qu’il doit pouvoir modifier.
 
 ### Objets de l’éditeur
@@ -191,7 +194,7 @@ Les versions futures étendront OPHTML en ajoutant des attributs dans l’une de
 
 ### Règles de version
 
-`data-overpoint-version` indique la version cible de la spécification OPHTML sous la forme `majeure.mineure` :
+`data-overpoint-version` indique la version cible de la spécification OPHTML sous la forme `major.minor` (majeure.mineure) :
 
 - **Version mineure** — Peut ajouter des noms dans l’espace réservé, de nouvelles valeurs ou de nouveaux types d’objets tout en conservant intactes les règles existantes. Une présentation 1.0 est une présentation 1.x valide, et un lecteur 1.0 affiche une présentation 1.x en ignorant simplement les ajouts.
 - **Version majeure** — Peut modifier la signification de règles existantes. Un lecteur ouvre malgré tout une version majeure supérieure en appliquant l’ordre de détection de repli décrit à la [section 7](#7-compatibilité-avec-les-présentations-existantes).

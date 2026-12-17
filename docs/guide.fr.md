@@ -1,6 +1,6 @@
 # Guide d’utilisation d’OverPoint
 
-[English](guide.md) · [한국어](guide.ko.md) · **Français**
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · **Français** · [Deutsch](guide.de.md) · [Format OPHTML](ophtml.fr.md)
 
 Découvrez comment créer des présentations avec l’IA, peaufiner vos diapositives à la main et les présenter avec la Vue Présentateur sur votre Mac.
 
@@ -22,8 +22,8 @@ Si macOS signale que l’application est endommagée, ne l’ouvrez pas — suiv
 
 Les mises à jour automatiques sont activées par défaut. OverPoint recherche périodiquement de nouvelles versions en arrière-plan et installe les mises à jour téléchargées lorsque vous quittez l’application (la vérification et l’installation attendent la fin du diaporama si une présentation est en cours).
 
-- **Vérifier manuellement** — Choisissez **OverPoint → Rechercher des mises à jour…** dans la barre des menus, puis cliquez sur **Installer en quittant** lorsqu’une mise à jour est proposée.
-- **Modifier la fréquence** — Ouvrez **OverPoint → Réglages…** (⌘,) pour vérifier toutes les heures, toutes les 6 heures, tous les jours ou chaque semaine, cliquer sur **Vérifier**, ou activer et désactiver **Mettre à jour OverPoint automatiquement**.
+- **Vérifier manuellement** — Choisissez **OverPoint → Rechercher des mises à jour…** dans la barre des menus.
+- **Modifier la fréquence** — Ouvrez **OverPoint → Réglages…** (⌘,) pour vérifier toutes les heures, toutes les 6 heures, tous les jours ou chaque semaine, ou pour activer et désactiver **Mettre à jour OverPoint automatiquement**.
 - Conservez `OverPoint.app` dans `/Applications` ou `~/Applications` avec des droits d’écriture afin que l’installation automatique à la fermeture fonctionne sans accroc.
 
 ## 2. Ouvrir, enregistrer et partager des fichiers
@@ -77,7 +77,7 @@ Vous pouvez créer, modifier et présenter vos diapositives sans connecter aucun
 
 1. Appuyez sur **⌘K** pour activer le volet de discussion, puis choisissez [Claude Code](https://claude.com/claude-code), Codex ou [Antigravity CLI](https://antigravity.google). Un compte auprès du service choisi est requis et ses limites d’utilisation s’appliquent.
 2. Si l’outil en ligne de commande n’est pas encore installé, cliquez sur **Installer** et confirmez pour lancer le programme d’installation officiel (ni Node.js ni mot de passe administrateur ne sont nécessaires).
-3. Cliquez sur **Se connecter** et terminez l’authentification dans votre navigateur (si un code vous est fourni, collez-le dans la zone de discussion et appuyez sur `Entrée`). Une fois connecté, choisissez le **modèle** souhaité (ou **Par défaut**) ainsi que l’**effort de réflexion**.
+3. Cliquez sur **Se connecter** et terminez l’authentification dans votre navigateur (si un code vous est fourni, collez-le dans la zone de discussion et appuyez sur `Return`). Une fois connecté, choisissez le **modèle** souhaité ainsi que l’**effort de réflexion**.
 
 Si vous installez l’outil ou vous connectez depuis Terminal ou une application externe, cliquez sur le bouton d’actualisation (`↻`) dans le volet de discussion.
 
@@ -108,7 +108,7 @@ Exportez vos fichiers Keynote, Pages, Numbers ainsi que les anciens fichiers `.p
 2. Cliquez sur **Présenter** ou appuyez sur **⌘↩**. Le minuteur démarre et OverPoint empêche automatiquement la mise en veille des écrans et l’économiseur d’écran.
 3. Avancez avec les touches fléchées, la barre d’espace (`Space`) ou une télécommande sans fil. L’aperçu **Suivante** montre ce qu’un appui sur la flèche droite (`→`) dévoilera à l’étape suivante, y compris les étapes intermédiaires sur la diapositive active.
 4. Tout survol de graphique, glissement de curseur ou clic de bouton sur votre diapositive active est répercuté en temps réel sur l’écran du public, tandis que la vidéo et le son ne sont diffusés que sur l’écran du public.
-5. Appuyez de nouveau sur **⌘↩** — ou sur **Esc** lorsque le pointeur laser et le stylo sont désactivés — pour choisir **Arrêter le diaporama** et revenir à l’éditeur.
+5. Appuyez de nouveau sur **⌘↩** — ou sur **Esc** lorsque le pointeur laser et le stylo sont désactivés — pour arrêter le diaporama et revenir à l’éditeur.
 
 ### Dispositions d’affichage
 
@@ -165,7 +165,7 @@ Lorsque la diapositive a le focus, les touches ordinaires (flèches, `Space`, et
 
 | Raccourci | Action |
 | --- | --- |
-| ⌘N / ⌘O / ⇧⌘O | Nouvelle présentation / Ouvrir… / Ouvrir l’adresse… |
+| ⌘N / ⌘O / ⇧⌘O | Nouvelle présentation / ouvrir un fichier / ouvrir une adresse web |
 | ⌘S / ⇧⌘S | Enregistrer / Enregistrer sous… |
 | ⌘Z / ⇧⌘Z | Annuler / Rétablir (couvre les retouches manuelles et les modifications de l’IA) |
 | ⇧⌘N | Insérer une nouvelle diapositive après la diapositive active |
@@ -181,11 +181,11 @@ Chaque exemple ci-dessous est un fichier HTML autonome que vous pouvez essayer d
 
 | Exemple | Fichier |
 | --- | --- |
-| Présentation de départ avec notes du présentateur et deux étapes d’affichage | [starter.html](../examples/starter.html) |
-| Graphique interactif, curseur et bouton | [demo.html](../examples/demo.html) |
-| Moteur de diapositives personnalisé utilisant `window.OverPointDeck` | [api.html](../examples/api.html) |
+| Présentation de départ avec notes du présentateur et deux étapes d’affichage (en anglais) | [starter.html](../examples/starter.html) |
+| Graphique interactif, curseur et bouton (en anglais) | [demo.html](../examples/demo.html) |
+| Moteur de diapositives personnalisé utilisant `window.OverPointDeck` (en anglais) | [api.html](../examples/api.html) |
 | Présentation découverte d’OverPoint en 12 diapositives avec 3D en temps réel et simulation en direct (en français) | **[Sample.fr.html](../examples/Sample.fr.html)** |
 
-La présentation découverte est également disponible en [anglais](../examples/Sample.en.html) · [coréen](../examples/Sample.html) · [japonais](../examples/Sample.ja.html) · [chinois simplifié](../examples/Sample.zh-Hans.html) · [allemand](../examples/Sample.de.html).
+La présentation découverte est également disponible en [English](../examples/Sample.en.html) · [한국어](../examples/Sample.html) · [日本語](../examples/Sample.ja.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Deutsch](../examples/Sample.de.html).
 
 Pour rédiger directement des diapositives en HTML, CSS et JavaScript, intégrer un moteur de diapositives personnalisé (`window.OverPointDeck`) ou générer des fichiers `.ophtml` avec des outils d’IA externes, consultez la spécification du **[Format OPHTML](ophtml.fr.md)**.

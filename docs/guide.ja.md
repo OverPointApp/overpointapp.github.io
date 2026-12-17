@@ -1,10 +1,10 @@
 # OverPoint ユーザーガイド
 
-[English](guide.md) · [한국어](guide.ko.md) · **日本語**
+[English](guide.md) · [한국어](guide.ko.md) · **日本語** · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML仕様](ophtml.ja.md)
 
 MacでAIと一緒にプレゼン資料を作成し、自分の手でスライドを仕上げて、発表者ビューでそのまま発表する方法を案内します。
 
-![左側に現在のスライド、右側に次の表示と発表者ノート、下部にタイマーが並ぶ発表者ビュー](presenter-en.png)
+![左側に現在のスライド、右側に次のスライドのプレビューと発表者ノート、下部にタイマーが並ぶ発表者ビュー](presenter-en.png)
 
 ## 1. インストールとアップデート
 
@@ -22,7 +22,7 @@ macOSで「アプリが破損しているため開けません」と警告され
 
 自動アップデートはデフォルトでオンになっています。OverPointはバックグラウンドで定期的に新しいバージョンを確認し、ダウンロードしたアップデートをアプリの終了時にインストールします（発表中は確認とインストールを待機します）。
 
-- **手動で確認** — メニューバーから **OverPoint → アップデートを確認…** を選択します（設定画面の **今すぐ確認** や **終了時にインストール** も利用できます）。
+- **手動で確認** — メニューバーから **OverPoint → アップデートを確認…** を選択します。
 - **確認スケジュールの変更** — **OverPoint → 設定…**（⌘,）を開き、確認の頻度を1時間ごと・6時間ごと・毎日・毎週から選ぶか、**OverPointを自動的にアップデート** のオン／オフを切り替えます。
 - 終了時の自動インストールがスムーズに動作するよう、`OverPoint.app` は書き込み権限のある `/Applications` または `~/Applications` に置いてください。
 
@@ -77,7 +77,7 @@ AIサービスを接続しなくてもスライドの作成・編集・発表は
 
 1. **⌘K** を押してチャットパネルにフォーカスし、[Claude Code](https://claude.com/claude-code)、Codex、[Antigravity CLI](https://antigravity.google) のいずれかを選びます。選択したサービスのアカウントが必要で、その利用上限が適用されます。
 2. CLIがまだインストールされていない場合は、**インストール** をクリックして確認し、公式インストーラを実行します（Node.jsや管理者パスワードは不要です）。
-3. **サインイン** をクリックし、ブラウザで認証を完了します（コードが表示された場合はチャット欄にペーストして `Return` を押します）。サインインできたら、好みの**モデル**と**思考の深さ（effort）**（**デフォルト**など）を選択します。
+3. **サインイン** をクリックし、ブラウザで認証を完了します（コードが表示された場合はチャット欄にペーストして `Return` を押します）。サインインできたら、好みの**モデル**と**思考の深さ（effort）**を選択します。
 
 ターミナルや外部のデスクトップアプリからインストールやサインインを行った場合は、チャットパネルの更新（`↻`）ボタンをクリックしてください。
 
@@ -112,11 +112,11 @@ Keynote、Pages、Numbers、および旧形式の `.ppt` ファイルは、PDF�
 
 ### 表示レイアウト
 
-レイアウトはリボン、**発表**（および **表示**）メニュー、または発表中の画面下部バーからいつでも切り替えられます。
+レイアウトはリボン、**発表**メニュー、または発表中の画面下部バーからいつでも切り替えられます。
 
 | レイアウト | 手元のディスプレイ | 外部ディスプレイ |
 | --- | --- | --- |
-| 発表者ビュー | 現在のスライド、次の表示プレビュー、発表者ノート、タイマー | フルスクリーンのスライド |
+| 発表者ビュー | 現在のスライド、次のスライドのプレビュー、発表者ノート、タイマー | フルスクリーンのスライド |
 | スライドビュー | フルスクリーンのスライド | フルスクリーンのスライド |
 
 - **単一ディスプレイとビデオ通話** — 画面が1台のMacでビデオ通話の画面共有を行うときは、参加者にスライドだけが見えるよう **スライドビュー** を選びます。
@@ -179,13 +179,13 @@ Keynote、Pages、Numbers、および旧形式の `.ppt` ファイルは、PDF�
 
 以下のサンプルはいずれも単一で完結したHTMLファイルになっており、ブラウザでそのまま試したり、ダウンロードしてOverPointで開いたりできます。
 
-| サンプル | 日本語 | English | 한국어 |
-| --- | --- | --- | --- |
-| 発表者ノートと2段階のステップ表示を含むスターター資料 | [starter.html](../examples/starter.html)（英語） | [starter.html](../examples/starter.html) | [starter.ko.html](../examples/starter.ko.html) |
-| インタラクティブなグラフ、スライダー、ボタン | [demo.html](../examples/demo.html)（英語） | [demo.html](../examples/demo.html) | [demo.ko.html](../examples/demo.ko.html) |
-| `window.OverPointDeck` を使ったカスタムスライドエンジン | [api.html](../examples/api.html)（英語） | [api.html](../examples/api.html) | [api.ko.html](../examples/api.ko.html) |
-| リアルタイム3Dとライブシミュレーションを含む全12枚のOverPointツアー | [Sample.ja.html](../examples/Sample.ja.html) | [Sample.en.html](../examples/Sample.en.html) | [Sample.html](../examples/Sample.html) |
+| サンプル | ファイル |
+| --- | --- |
+| 発表者ノートと2段階のステップ表示を含むスターター資料（英語） | [starter.html](../examples/starter.html) |
+| インタラクティブなグラフ、スライダー、ボタン（英語） | [demo.html](../examples/demo.html) |
+| `window.OverPointDeck` を使ったカスタムスライドエンジン（英語） | [api.html](../examples/api.html) |
+| リアルタイム3Dとライブシミュレーションを含む全12枚のOverPointツアー（日本語） | **[Sample.ja.html](../examples/Sample.ja.html)** |
 
-ツアー資料は [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html) でも用意されています。
+ツアー資料は [English](../examples/Sample.en.html) · [한국어](../examples/Sample.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html) でも用意されています。
 
 HTML・CSS・JavaScriptでスライドを直接記述する方法や、カスタムスライドエンジン（`window.OverPointDeck`）の連携、外部AIツールによる `.ophtml` ファイルの生成については、**[OPHTML仕様](ophtml.ja.md)** を参照してください。

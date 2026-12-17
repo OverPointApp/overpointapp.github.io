@@ -1,6 +1,6 @@
 # OPHTML format
 
-**English** · [한국어](ophtml.ko.md) · [User guide](guide.md)
+**English** · [한국어](ophtml.ko.md) · [日本語](ophtml.ja.md) · [简体中文](ophtml.zh-Hans.md) · [Français](ophtml.fr.md) · [Deutsch](ophtml.de.md) · [User guide](guide.md)
 
 **Draft 1.0** · [Starter deck](../examples/starter.html) · [Interactive example](../examples/demo.html) · [JavaScript API example](../examples/api.html)
 
@@ -33,6 +33,8 @@ Standard HTML, CSS, and JavaScript inside the document handle layout, animation,
 | Recommended | Container | Place all slides as direct children of a single `<main>` element. |
 | Recommended | Slide identity (`id`) | Give each slide a document-wide unique `id` starting with a letter, and preserve it when reordering or renaming slides. Internal links (`<a href="#time-plan">`) and source edits rely on `id` to stay attached to the right slide. |
 | Optional | Section label | Set `data-section="Agenda"` on each slide that should display a section label beside its title in the slide list. |
+
+A deck with a [custom slide engine](#6-custom-slide-engine-api) may draw its slides without these elements. `window.OverPointDeck` then supplies the slide count, position, steps, titles, and notes in place of the elements and attributes in Sections 1–3, and the arrow keys still follow Section 2. OverPoint presents such a deck as usual, but its slides cannot be edited by hand.
 
 The following slide renders “How should we use 20 minutes?” on screen and appears in the slide list as “Time plan” under the “Agenda” section. See the [starter deck](../examples/starter.html) for the full CSS and navigation script.
 
@@ -132,7 +134,8 @@ OverPoint loads the same OPHTML document in three web views—**presenter**, **a
 - **Layout and aspect ratio** — The starter deck fits a 16∶9 stage inside the window with margins where needed, though any aspect ratio works. Give each slide `position: relative` or `position: absolute` filling the stage so editor objects stay anchored to that slide.
 - **Responsive scaling** — Slide contents should maintain their proportions at any window size. Either size the stage’s `font-size` in viewport units (`min(1vw, 1.77778vh)` for 16∶9) with `em` inside, or scale a fixed-`px` stage as a single unit.
 - **Deterministic rendering and pointer sync** — Avoid changing slide order or structure based on the current time or unseeded randomness. For interactive effects that should appear on both screens, handle pointer events in JavaScript rather than relying on CSS `:hover` alone.
-- **Media and preview animations** — Audio plays only from the audience view; presenter and next views are automatically muted. In the Next preview, transitions and infinite looping animations are settled so the preview stays steady.
+- **Media and preview animations** — Audio plays only from the audience view; presenter and next views are automatically muted. In the Next preview, transitions and infinite looping animations are settled so the preview stays steady. There, `matchMedia('(prefers-reduced-motion: reduce)')` also matches, so a script that honors it can go straight to the finished state.
+- **Full screen** — When a deck calls `requestFullscreen()`, for example from its own full-screen button, OverPoint starts the presentation. The call does nothing while presenting. In a web browser it works as usual.
 - **Source alignment and editability** — Write every slide’s opening and closing tags directly in the file. Dynamically creating, removing, or reordering slides at runtime can prevent the editor from matching slides to source (update charts and dynamic widgets inside existing slides instead). Saving edits requires a writable local UTF-8 file; web URLs open for presentation only. Because the in-app AI editor works on a copy of the HTML file alone, keep any CSS or JavaScript it should edit inside that file.
 
 ### Editor objects
@@ -181,7 +184,7 @@ Every OPHTML attribute lives on the element it describes across three scopes:
 | Slide | Slide element | `id`, `data-title`, `data-section`, `data-steps`, `data-step` |
 | Object / element | Element inside a slide | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
-Future versions extend OPHTML by adding attributes in one of these scopes or introducing new [editor object](#editor-objects) kinds. Values are plain-text whole numbers, keywords, or short strings; boolean switches are enabled by attribute presence, like `hidden`.
+Future versions extend OPHTML by adding attributes in one of these scopes or introducing new [editor object](#editor-objects) kinds. Values are plain-text integers, keywords, or short strings; boolean switches are enabled by attribute presence, like `hidden`.
 
 ### Unknown names
 

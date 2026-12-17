@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OverPoint 사용 설명서 — OverPoint</title>
-  <meta name="description" content="Mac용 OverPoint 설치, 발표, 편집, 에이전트 연동, OPHTML 발표 자료 작성 안내서입니다.">
+  <meta name="description" content="Mac용 OverPoint 설치, AI 연동, 슬라이드 편집, 발표 방법을 안내하는 사용 설명서입니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://overpoint.app/ko/guide/">
   <meta property="og:title" content="OverPoint 사용 설명서 — OverPoint">
-  <meta property="og:description" content="Mac용 OverPoint 설치, 발표, 편집, 에이전트 연동, OPHTML 발표 자료 작성 안내서입니다.">
+  <meta property="og:description" content="Mac용 OverPoint 설치, AI 연동, 슬라이드 편집, 발표 방법을 안내하는 사용 설명서입니다.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://overpoint.app/assets/sample-ko.jpg">
   <link rel="alternate" hreflang="en" href="../../guide/">
@@ -72,7 +72,7 @@
         <p class="side-heading">이 페이지의 목차</p>
         <ul class="side-toc">
           <li class="level-2"><a href="#1-설치-및-업데이트">1. 설치 및 업데이트</a></li>
-          <li class="level-3"><a href="#설치와-첫-실행">설치와 첫 실행</a></li>
+          <li class="level-3"><a href="#dmg로-설치하기">DMG로 설치하기</a></li>
           <li class="level-3"><a href="#overpoint-업데이트하기">OverPoint 업데이트하기</a></li>
           <li class="level-2"><a href="#2-발표-자료-열기와-파일-관리">2. 발표 자료 열기와 파일 관리</a></li>
           <li class="level-3"><a href="#ophtml과-html-파일">.ophtml과 .html 파일</a></li>
@@ -106,7 +106,7 @@
             <summary>이 페이지의 목차<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#plus"></use></svg></summary>
             <ul>
           <li class="level-2"><a href="#1-설치-및-업데이트">1. 설치 및 업데이트</a></li>
-          <li class="level-3"><a href="#설치와-첫-실행">설치와 첫 실행</a></li>
+          <li class="level-3"><a href="#dmg로-설치하기">DMG로 설치하기</a></li>
           <li class="level-3"><a href="#overpoint-업데이트하기">OverPoint 업데이트하기</a></li>
           <li class="level-2"><a href="#2-발표-자료-열기와-파일-관리">2. 발표 자료 열기와 파일 관리</a></li>
           <li class="level-3"><a href="#ophtml과-html-파일">.ophtml과 .html 파일</a></li>
@@ -132,18 +132,18 @@
 <figure class="doc-figure"><button type="button" class="doc-shot" aria-label="스크린샷 확대"><img src="../../docs/presenter.png" alt="왼쪽에 현재 슬라이드, 오른쪽에 다음 단계와 발표 메모, 아래에 타이머가 있는 발표자 화면" width="2940" height="1846" loading="eager"><span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="../../assets/icons.svg#expand"></use></svg></span></button></figure>
 <h2 id="1-설치-및-업데이트">1. 설치 및 업데이트<a class="heading-anchor" href="#1-설치-및-업데이트" aria-label="이 섹션 링크: 1. 설치 및 업데이트">#</a></h2>
 <p>OverPoint는 <strong>Apple Silicon Mac</strong>(M1 이상)과 <strong>macOS 13 Ventura 이상</strong>에서 실행됩니다.</p>
-<h3 id="설치와-첫-실행">설치와 첫 실행<a class="heading-anchor" href="#설치와-첫-실행" aria-label="이 섹션 링크: 설치와 첫 실행">#</a></h3>
+<h3 id="dmg로-설치하기">DMG로 설치하기<a class="heading-anchor" href="#dmg로-설치하기" aria-label="이 섹션 링크: DMG로 설치하기">#</a></h3>
 <ol><li><a href="../">overpoint.app</a>에서 설치 파일(DMG)을 내려받습니다. 파일 검증용 SHA-256 체크섬은 <a href="../releases/">릴리즈 노트</a>에서 확인할 수 있습니다.</li><li>DMG를 열고 <strong>OverPoint</strong> 아이콘을 <strong>응용 프로그램(Applications)</strong> 폴더로 끌어다 놓습니다.</li><li>디스크 이미지를 꺼낸 뒤 <strong>응용 프로그램</strong> 폴더에서 <strong>OverPoint</strong>를 실행합니다. 공식 배포 파일은 Apple Developer ID 서명과 공증을 마쳤습니다.</li></ol>
 <p>만약 macOS에서 앱이 손상되었다는 경고가 나타나면 실행을 중단하고 <a href="https://support.apple.com/ko-kr/102445" target="_blank" rel="noopener">Apple의 앱 보안 안내</a>를 확인하세요.</p>
 <h3 id="overpoint-업데이트하기">OverPoint 업데이트하기<a class="heading-anchor" href="#overpoint-업데이트하기" aria-label="이 섹션 링크: OverPoint 업데이트하기">#</a></h3>
 <p>자동 업데이트는 기본으로 켜져 있습니다. 앱을 실행 중일 때 주기적으로 새 버전을 확인해 내려받고, OverPoint를 종료할 때 자동으로 설치합니다(발표 중에는 확인과 설치를 미룹니다).</p>
-<ul><li><strong>직접 확인</strong> — 메뉴 막대에서 <strong>OverPoint → 업데이트 확인…</strong> 을 선택합니다.</li><li><strong>주기 및 설정 변경</strong> — <strong>OverPoint → 설정</strong>(⌘,)에서 확인 주기(매시간, 6시간마다, 매일, 매주)를 바꾸거나 <strong>OverPoint 자동 업데이트</strong>를 켜고 끌 수 있습니다.</li><li>자동 설치가 동작하려면 앱이 쓰기 권한이 있는 <code>/Applications</code> 또는 <code>~/Applications</code> 폴더에 있어야 합니다.</li></ul>
+<ul><li><strong>직접 확인</strong> — 메뉴 막대에서 <strong>OverPoint → 업데이트 확인…</strong> 을 선택합니다.</li><li><strong>주기 및 설정 변경</strong> — <strong>OverPoint → 설정…</strong>(⌘,)에서 확인 주기(매시간, 6시간마다, 매일, 매주)를 바꾸거나 <strong>OverPoint 자동 업데이트</strong>를 켜고 끌 수 있습니다.</li><li>종료 시 자동 설치가 동작하려면 <code>OverPoint.app</code>이 쓰기 권한이 있는 <code>/Applications</code> 또는 <code>~/Applications</code> 폴더에 있어야 합니다.</li></ul>
 <h2 id="2-발표-자료-열기와-파일-관리">2. 발표 자료 열기와 파일 관리<a class="heading-anchor" href="#2-발표-자료-열기와-파일-관리" aria-label="이 섹션 링크: 2. 발표 자료 열기와 파일 관리">#</a></h2>
 <h3 id="ophtml과-html-파일"><code>.ophtml</code>과 <code>.html</code> 파일<a class="heading-anchor" href="#ophtml과-html-파일" aria-label="이 섹션 링크: .ophtml과 .html 파일">#</a></h3>
 <p>OverPoint의 기본 문서 형식은 <strong><code>.ophtml</code></strong>이며, 내부는 표준 UTF-8 HTML 파일입니다.</p>
-<ul><li><strong>새로 만들기와 열기</strong> — 앱을 처음 열면 빈 표지 슬라이드가 준비됩니다. <strong>⌘O</strong>를 누르거나 파일을 창으로 끌어다 놓아 <code>.ophtml</code>, <code>.html</code>, <code>.htm</code> 파일을 열 수 있으며, Finder에서 <code>.ophtml</code> 파일을 두 번 클릭해도 바로 열립니다.</li><li><strong>웹 주소로 열기</strong> — 온라인에 게시된 슬라이드는 <strong>⇧⌘O</strong>로 주소를 입력해 열 수 있습니다(발표 전용).</li><li><strong>브라우저 공유용 저장</strong> — OverPoint가 없는 사람에게 보내 웹 브라우저에서 바로 열리게 하려면 <strong>다른 이름으로 저장</strong>(⇧⌘S)을 선택하고 파일 이름을 <code>.html</code>로 끝내세요. 발표 메모도 파일 안에 포함되므로 공유 전 사본에서 비공개 메모를 지우세요.</li></ul>
+<ul><li><strong>새로 만들기와 열기</strong> — 앱을 처음 열면 빈 표지 슬라이드가 준비됩니다. <strong>⌘O</strong>를 누르거나 파일을 창으로 끌어다 놓아 <code>.ophtml</code>, <code>.html</code>, <code>.htm</code> 파일을 열 수 있으며, Finder에서 <code>.ophtml</code> 파일을 두 번 클릭해도 바로 열립니다.</li><li><strong>웹 주소로 열기</strong> — 온라인에 게시된 슬라이드는 <strong>⇧⌘O</strong>로 주소를 입력해 열 수 있습니다(발표 전용).</li><li><strong>브라우저 공유용 저장</strong> — OverPoint가 없는 사람에게 보내 웹 브라우저에서 바로 열리게 하려면 <strong>다른 이름으로 저장…</strong>(⇧⌘S)을 선택하고 파일 이름을 <code>.html</code>로 끝내세요. 발표 메모도 파일 안에 포함되므로 공유 전 사본에서 비공개 메모를 지우세요.</li></ul>
 <h3 id="저장-실행-취소-자동-백업">저장, 실행 취소, 자동 백업<a class="heading-anchor" href="#저장-실행-취소-자동-백업" aria-label="이 섹션 링크: 저장, 실행 취소, 자동 백업">#</a></h3>
-<ul><li><strong>저장(⌘S)</strong> — 변경 사항을 파일에 기록합니다. 저장하지 않은 수정이 있으면 창 제목에 <strong>편집됨</strong>이 표시되며, 창을 닫거나 종료할 때 저장 여부를 묻습니다.</li><li><strong>실행 취소(⌘Z)와 복귀(⇧⌘Z)</strong> — 직접 편집한 내용과 AI가 수정한 내용 모두 단계별로 되돌릴 수 있습니다. 저장한 뒤에도 자료를 닫기 전까지 이력이 유지됩니다.</li><li><strong>자동 백업과 외부 수정</strong> — 기존 파일을 처음 저장하기 직전에 원본을 <code>~/Library/Application Support/OverPoint/Backups/</code>에 자동 보관합니다(최근 30개). 외부 편집기에서 파일이 바뀌면 저장하지 않은 변경이 없을 때 자동으로 다시 불러오고, 수정 중인 내용이 있으면 덮어쓰기 전에 먼저 확인합니다.</li><li><strong>창 닫기와 종료</strong> — <strong>⌘W</strong>나 빨간 닫기 버튼은 현재 자료 창만 닫습니다. 앱을 완전히 종료하려면 <strong>⌘Q</strong>를 누르세요.</li></ul>
+<ul><li><strong>저장(⌘S)</strong> — 변경 사항을 파일에 기록합니다. 저장하지 않은 수정이 있으면 창 제목에 <strong>편집됨</strong>이 표시되며, 창을 닫거나 종료할 때 저장 여부를 묻습니다.</li><li><strong>실행 취소(⌘Z)와 실행 복귀(⇧⌘Z)</strong> — 직접 편집한 내용과 AI가 수정한 내용 모두 단계별로 되돌릴 수 있습니다. 저장한 뒤에도 자료를 닫기 전까지 이력이 유지됩니다.</li><li><strong>자동 백업과 외부 수정</strong> — 기존 파일을 처음 저장하기 직전에 원본을 <code>~/Library/Application Support/OverPoint/Backups/</code>에 자동 보관합니다(최근 30개). 외부 편집기에서 파일이 바뀌면 저장하지 않은 변경이 없을 때 자동으로 다시 불러오고, 수정 중인 내용이 있으면 덮어쓰기 전에 먼저 확인합니다.</li><li><strong>창 닫기와 종료</strong> — <strong>⌘W</strong>나 빨간 닫기 버튼은 현재 자료 창만 닫습니다. 앱을 완전히 종료하려면 <strong>⌘Q</strong>를 누르세요.</li></ul>
 <h2 id="3-슬라이드-편집하기">3. 슬라이드 편집하기<a class="heading-anchor" href="#3-슬라이드-편집하기" aria-label="이 섹션 링크: 3. 슬라이드 편집하기">#</a></h2>
 <p>새 자료와 로컬 파일은 편집 화면으로 열립니다. 왼쪽에서 전체 슬라이드 목록을 고르고, 가운데에서 슬라이드와 발표 메모를 직접 편집하며, 오른쪽에서 AI 대화창을 함께 사용할 수 있습니다.</p>
 <figure class="doc-figure"><button type="button" class="doc-shot" aria-label="스크린샷 확대"><img src="../../docs/editor.png" alt="슬라이드 목록, 편집 가능한 발표 메모, 에이전트 대화창이 있는 편집 화면" width="1800" height="1125" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="../../assets/icons.svg#expand"></use></svg></span></button></figure>
@@ -159,7 +159,7 @@
 <p>터미널이나 데스크톱 앱에서 별도로 설치·로그인했다면 대화창의 새로고침(<code>↻</code>) 버튼을 누르세요.</p>
 <h3 id="대화로-요청하고-참고-파일-첨부하기">대화로 요청하고 참고 파일 첨부하기<a class="heading-anchor" href="#대화로-요청하고-참고-파일-첨부하기" aria-label="이 섹션 링크: 대화로 요청하고 참고 파일 첨부하기">#</a></h3>
 <ul><li><strong>슬라이드·개체 지정 요청</strong> — 현재 보고 있는 슬라이드 번호, 제목, 단계가 요청과 함께 자동 전달되므로 “이 슬라이드 제목을 한 줄로 줄여 줘”, “클릭할 때마다 도표를 한 단계씩 보여 줘”처럼 바로 요청할 수 있습니다. 슬라이드 위의 글상자나 그림을 먼저 클릭해 선택하면 “이 그림을 두 배로 키워 줘”처럼 특정 개체만 가리킬 수 있습니다.</li><li><strong>참고 파일 첨부</strong> — 클립 버튼을 누르거나 파일을 대화창으로 끌어다 놓으세요(입력란에 이미지·스크린샷 붙여넣기 가능). 한 번에 <strong>최대 6개, 파일당 200MB</strong>까지 첨부할 수 있습니다.</li></ul>
-<div class="table-wrap"><table><thead><tr><th>첨부 파일 형식</th><th>AI에 전달되는 내용</th></tr></thead><tbody><tr><td>PDF</td><td>페이지별 텍스트와 페이지 이미지(최대 80쪽)</td></tr><tr><td>PowerPoint (<code>.pptx</code>)</td><td>슬라이드 텍스트, 표, 발표 메모, 내장 이미지(원본 배치·색상까지 참고하려면 PDF도 함께 첨부)</td></tr><tr><td>Word · RTF · ODT</td><td>추출한 본문 텍스트</td></tr><tr><td>이미지 · 텍스트 파일</td><td>파일 원본(HEIC·TIFF 등은 PNG로 자동 변환)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>첨부 파일 형식</th><th>AI에 전달되는 내용</th></tr></thead><tbody><tr><td>PDF</td><td>페이지별 텍스트와 페이지 이미지(최대 80쪽)</td></tr><tr><td>PowerPoint (<code>.pptx</code>)</td><td>슬라이드 텍스트, 표, 발표 메모, 내장 이미지(원본 배치·색상까지 참고하려면 PDF도 함께 첨부)</td></tr><tr><td>Word · RTF · ODT</td><td>추출한 본문 텍스트</td></tr><tr><td>이미지 · 텍스트 파일</td><td>파일 원본(HEIC·TIFF·BMP는 PNG로 자동 변환)</td></tr></tbody></table></div>
 <p>Keynote, Pages, Numbers 및 구형 <code>.ppt</code> 파일은 PDF나 <code>.pptx</code>로 내보낸 뒤 첨부하세요.</p>
 <blockquote><p><strong>보내기 전 확인:</strong> 요청을 보내면 현재 발표 자료의 사본(저장 전 변경 포함)과 첨부 파일이 선택한 AI 서비스로 전송됩니다. 외부 CSS나 별도 이미지 파일을 참조하는 자료라면 해당 파일도 함께 첨부하고, 민감한 정보가 포함되지 않았는지 확인하세요.</p></blockquote>
 <h3 id="실시간-미리보기와-변경-반영">실시간 미리보기와 변경 반영<a class="heading-anchor" href="#실시간-미리보기와-변경-반영" aria-label="이 섹션 링크: 실시간 미리보기와 변경 반영">#</a></h3>
@@ -176,14 +176,14 @@
 <ul><li><strong>레이저 포인터(⌘L)</strong> — 마우스 커서가 짧은 잔상을 남기는 빨간 점으로 바뀝니다. 포인터가 켜진 상태에서도 슬라이드 안의 버튼이나 슬라이더를 그대로 클릭해 조작할 수 있습니다.</li><li><strong>펜 그리기(⌘P)</strong> — <strong>펜</strong>, <strong>형광펜</strong>, <strong>지우개</strong>(획 단위 삭제)와 8가지 색상을 고를 수 있으며, 휴지통 버튼으로 현재 슬라이드의 필기를 모두 지웁니다. 다른 슬라이드로 이동했다가 돌아와도 필기가 유지되고 발표를 종료하면 모두 초기화됩니다.</li><li>펜이 켜진 동안 마우스 입력은 그리기에만 쓰이므로 슬라이드를 넘길 때는 키보드를 사용하세요. <strong>⌘P</strong> 또는 <strong>Esc</strong>를 누르면 펜을 내려놓습니다.</li></ul>
 <h3 id="타이머와-화면-모드-설정">타이머와 화면 모드 설정<a class="heading-anchor" href="#타이머와-화면-모드-설정" aria-label="이 섹션 링크: 타이머와 화면 모드 설정">#</a></h3>
 <figure class="doc-figure"><button type="button" class="doc-shot" aria-label="스크린샷 확대"><img src="../../docs/editor-dark.png" alt="다크 모드의 편집 화면" width="1800" height="1125" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="../../assets/icons.svg#expand"></use></svg></span></button></figure>
-<ul><li><strong>목표 발표 시간</strong> — <strong>발표 → 발표 시간</strong>에서 목표 시간을 지정하면 종료 3분 전에는 타이머가 노란색으로, 시간을 초과하면 빨간색으로 바뀝니다. 설정한 시간은 자료마다 기억됩니다.</li><li><strong>화면 모드(⌘,)</strong> — <strong>OverPoint → 설정</strong>에서 앱 테마(시스템 설정 따름 · 라이트 · 다크)와 대화창 글자 크기(11–20pt)를 조절할 수 있습니다. <strong>발표 중에는 발표자 화면을 어둡게</strong>(기본 켜짐)를 유지하면 어두운 발표장에서 발표자 화면의 눈부심을 줄여 주며, 슬라이드 자체의 색상에는 영향을 주지 않습니다.</li><li><strong>언어</strong> — 시스템 언어 설정에 따라 한국어, 영어, 일본어, 중국어(간체), 프랑스어, 독일어를 자동 지원합니다.</li></ul>
+<ul><li><strong>목표 발표 시간</strong> — <strong>발표 → 발표 시간</strong>에서 목표 시간을 지정하면 종료 3분 전에는 타이머가 노란색으로, 시간을 초과하면 빨간색으로 바뀝니다. 설정한 시간은 자료마다 기억됩니다.</li><li><strong>화면 모드(⌘,)</strong> — <strong>OverPoint → 설정…</strong> 에서 앱 테마(<strong>시스템 설정 따름</strong> · <strong>라이트</strong> · <strong>다크</strong>)와 채팅 글자 크기(11–20pt)를 조절할 수 있습니다. <strong>발표 중에는 발표자 화면을 어둡게</strong>(기본 켜짐)를 유지하면 어두운 발표장에서 발표자 화면의 눈부심을 줄여 주며, 슬라이드 자체의 색상에는 영향을 주지 않습니다.</li><li><strong>언어</strong> — 시스템 언어 설정에 따라 한국어, 영어, 일본어, 중국어(간체), 프랑스어, 독일어를 자동 지원합니다.</li></ul>
 <h2 id="6-단축키와-예제-자료">6. 단축키와 예제 자료<a class="heading-anchor" href="#6-단축키와-예제-자료" aria-label="이 섹션 링크: 6. 단축키와 예제 자료">#</a></h2>
 <h3 id="단축키">단축키<a class="heading-anchor" href="#단축키" aria-label="이 섹션 링크: 단축키">#</a></h3>
 <p>슬라이드에 포커스가 있을 때 일반 키 입력(방향키, <code>Space</code> 등)은 슬라이드 문서가 처리하고, OverPoint 제어는 <code>⌘</code> 단축키와 발표 중 <code>Esc</code>를 사용합니다.</p>
 <h4 id="발표-제어">발표 제어<a class="heading-anchor" href="#발표-제어" aria-label="이 섹션 링크: 발표 제어">#</a></h4>
 <div class="table-wrap"><table><thead><tr><th>단축키</th><th>동작</th></tr></thead><tbody><tr><td>⌘↩</td><td>발표 시작 또는 종료</td></tr><tr><td>Esc</td><td>레이저 포인터·펜 끄기(도구가 꺼져 있으면 발표 종료)</td></tr><tr><td>⌘L</td><td>레이저 포인터 켜기 / 끄기</td></tr><tr><td>⌘P</td><td>펜 그리기 켜기 / 끄기</td></tr><tr><td>⌘B</td><td>청중 슬라이드를 검은 화면으로 가리기 / 다시 표시</td></tr><tr><td>⌘G</td><td>슬라이드 목록에서 원하는 슬라이드로 바로 이동</td></tr><tr><td>⌘T / ⇧⌘T</td><td>타이머 시작·일시 정지 / 초기화</td></tr><tr><td>⌘+ / ⌘−</td><td>발표 메모 글자 크게 / 작게</td></tr><tr><td>⌥⌘S</td><td>발표자 디스플레이와 청중 디스플레이 맞바꾸기</td></tr></tbody></table></div>
 <h4 id="파일과-편집">파일과 편집<a class="heading-anchor" href="#파일과-편집" aria-label="이 섹션 링크: 파일과 편집">#</a></h4>
-<div class="table-wrap"><table><thead><tr><th>단축키</th><th>동작</th></tr></thead><tbody><tr><td>⌘N / ⌘O / ⇧⌘O</td><td>새 자료 만들기 / 파일 열기 / 웹 주소로 열기</td></tr><tr><td>⌘S / ⇧⌘S</td><td>저장 / 다른 이름으로 저장</td></tr><tr><td>⌘Z / ⇧⌘Z</td><td>실행 취소 / 실행 복귀(직접 편집 및 AI 수정 공통)</td></tr><tr><td>⇧⌘N</td><td>현재 슬라이드 뒤에 새 슬라이드 추가</td></tr><tr><td>⌥⌘T / ⌥⌘I / ⌥⌘P</td><td>글상자 / 그림 / 그림 자리 삽입</td></tr><tr><td>⌥⌘N / ⌘K</td><td>발표 메모 입력란 / AI 대화창으로 포커스 이동</td></tr><tr><td>⌘R</td><td>현재 슬라이드 위치에서 자료 다시 불러오기</td></tr><tr><td>⌘,</td><td>설정 열기</td></tr><tr><td>⌘W / ⌘Q</td><td>현재 자료 창 닫기 / OverPoint 종료</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>단축키</th><th>동작</th></tr></thead><tbody><tr><td>⌘N / ⌘O / ⇧⌘O</td><td>새 자료 만들기 / 파일 열기 / 웹 주소로 열기</td></tr><tr><td>⌘S / ⇧⌘S</td><td>저장 / 다른 이름으로 저장…</td></tr><tr><td>⌘Z / ⇧⌘Z</td><td>실행 취소 / 실행 복귀(직접 편집 및 AI 수정 공통)</td></tr><tr><td>⇧⌘N</td><td>현재 슬라이드 뒤에 새 슬라이드 추가</td></tr><tr><td>⌥⌘T / ⌥⌘I / ⌥⌘P</td><td>글상자 / 그림 / 그림 자리 삽입</td></tr><tr><td>⌥⌘N / ⌘K</td><td>발표 메모 입력란 / AI 대화창으로 포커스 이동</td></tr><tr><td>⌘R</td><td>현재 슬라이드 위치에서 자료 다시 불러오기</td></tr><tr><td>⌘,</td><td>설정 열기</td></tr><tr><td>⌘W / ⌘Q</td><td>현재 자료 창 닫기 / OverPoint 종료</td></tr></tbody></table></div>
 <h3 id="예제-자료와-직접-작성하기">예제 자료와 직접 작성하기<a class="heading-anchor" href="#예제-자료와-직접-작성하기" aria-label="이 섹션 링크: 예제 자료와 직접 작성하기">#</a></h3>
 <p>아래 예제 파일은 각각 단일 HTML 문서로 되어 있어 웹 브라우저에서 바로 보거나 내려받아 OverPoint에서 열어 볼 수 있습니다.</p>
 <div class="table-wrap"><table><thead><tr><th>예제</th><th>한국어</th><th>English</th></tr></thead><tbody><tr><td>발표 메모와 2단계 표시가 포함된 기본 시작용 자료</td><td><a href="../../examples/starter.ko.html">starter.ko.html</a></td><td><a href="../../examples/starter.html">starter.html</a></td></tr><tr><td>차트, 슬라이더, 버튼을 직접 조작하는 상호작용 예제</td><td><a href="../../examples/demo.ko.html">demo.ko.html</a></td><td><a href="../../examples/demo.html">demo.html</a></td></tr><tr><td><code>window.OverPointDeck</code> JavaScript API 연동 예제</td><td><a href="../../examples/api.ko.html">api.ko.html</a></td><td><a href="../../examples/api.html">api.html</a></td></tr><tr><td>실시간 3D 장면과 시뮬레이션이 담긴 12쪽 소개 자료</td><td><a href="../../examples/Sample.html">Sample.html</a></td><td><a href="../../examples/Sample.en.html">Sample.en.html</a></td></tr></tbody></table></div>

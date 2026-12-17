@@ -1,6 +1,6 @@
 # OverPoint user guide
 
-**English** · [한국어](guide.ko.md)
+**English** · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · [Deutsch](guide.de.md) · [OPHTML format](ophtml.md)
 
 Learn how to create presentations with AI, refine slides by hand, and present with Presenter View on your Mac.
 
@@ -23,7 +23,7 @@ If macOS warns that the app is damaged, do not open it—follow [Apple’s guida
 Automatic updates are enabled by default. OverPoint periodically checks for new versions in the background and installs downloaded updates when you quit the app (checks and updates wait if a presentation is in progress).
 
 - **Check manually** — Choose **OverPoint → Check for Updates…** from the menu bar.
-- **Change schedule** — Open **OverPoint → Settings** (⌘,) to check hourly, every 6 hours, daily, or weekly, or to toggle **Automatically update OverPoint**.
+- **Change schedule** — Open **OverPoint → Settings…** (⌘,) to check hourly, every 6 hours, daily, or weekly, or to toggle **Automatically update OverPoint**.
 - Keep `OverPoint.app` in `/Applications` or `~/Applications` with write permission so automatic installation on quit works smoothly.
 
 ## 2. Open, save, and share files
@@ -34,7 +34,7 @@ OverPoint’s default file format is **`.ophtml`**, which contains standard UTF-
 
 - **Create and open** — Launching OverPoint opens a blank title slide ready to edit. Press **⌘O** or drop a file onto the window to open `.ophtml`, `.html`, or `.htm` decks, or double-click any `.ophtml` file in Finder.
 - **Open a URL** — Press **⇧⌘O** to load an online deck from a web address (presentation only).
-- **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **Save As** (⇧⌘S) and end the filename with `.html`. Because speaker notes live inside the file, remove any private notes from the shared copy first.
+- **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **Save As…** (⇧⌘S) and end the filename with `.html`. Because speaker notes live inside the file, remove any private notes from the shared copy first.
 
 ### Save, undo, and backups
 
@@ -138,7 +138,7 @@ Highlight details live on both your screen and the audience display without modi
 ![The editor in dark mode with the slide list, notes, and agent chat visible](editor-dark-en.png)
 
 - **Target talk length** — Set a duration under **Presentation → Talk Length** (remembered per deck). The timer turns yellow with 3 minutes left and red if you run over.
-- **Appearance (⌘,)** — In **OverPoint → Settings**, choose **Match System**, **Light**, or **Dark**, and adjust chat font size (11–20 pt). **Dark presenter view during a talk** (on by default) dims surrounding presenter chrome in dark rooms without altering your slides’ own colors.
+- **Appearance (⌘,)** — In **OverPoint → Settings…**, choose **Match System**, **Light**, or **Dark**, and adjust chat font size (11–20 pt). **Dark presenter view during a talk** (on by default) dims surrounding presenter chrome in dark rooms without altering your slides’ own colors.
 - **Language** — Automatically follows your macOS language across English, Korean, Japanese, Simplified Chinese, French, and German.
 
 ## 6. Shortcuts and example decks
@@ -166,7 +166,7 @@ When the slide has focus, ordinary keys (arrows, `Space`, etc.) go to the slide 
 | Shortcut | Action |
 | --- | --- |
 | ⌘N / ⌘O / ⇧⌘O | New deck / open file / open web URL |
-| ⌘S / ⇧⌘S | Save / Save As |
+| ⌘S / ⇧⌘S | Save / Save As… |
 | ⌘Z / ⇧⌘Z | Undo / Redo (covers both manual and AI edits) |
 | ⇧⌘N | Insert a new slide after the current one |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insert text box / picture / picture placeholder |
@@ -186,6 +186,6 @@ Every example below is a single self-contained HTML file you can try in your bro
 | Custom slide engine using `window.OverPointDeck` | [api.html](../examples/api.html) | [api.ko.html](../examples/api.ko.html) |
 | 12-slide OverPoint tour with real-time 3D and live simulation | [Sample.en.html](../examples/Sample.en.html) | [Sample.html](../examples/Sample.html) |
 
-The tour deck is also available in [Japanese](../examples/Sample.ja.html) · [Simplified Chinese](../examples/Sample.zh-Hans.html) · [French](../examples/Sample.fr.html) · [German](../examples/Sample.de.html).
+The tour deck is also available in [日本語](../examples/Sample.ja.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html).
 
 To author HTML/CSS/JavaScript slides directly, integrate a custom slide engine (`window.OverPointDeck`), or generate `.ophtml` files with external AI tools, see the **[OPHTML format](ophtml.md)** specification.

@@ -1,6 +1,6 @@
 # OverPoint-Anleitung
 
-[English](guide.md) · [한국어](guide.ko.md) · **Deutsch**
+[English](guide.md) · [한국어](guide.ko.md) · [日本語](guide.ja.md) · [简体中文](guide.zh-Hans.md) · [Français](guide.fr.md) · **Deutsch** · [OPHTML-Format](ophtml.de.md)
 
 Erfahre, wie du auf deinem Mac Präsentationen mit KI erstellst, Folien von Hand verfeinerst und mit der Referentenansicht vorträgst.
 
@@ -22,7 +22,7 @@ Falls macOS meldet, dass die App beschädigt sei, öffne sie nicht – befolge s
 
 Automatische Updates sind standardmäßig aktiviert. OverPoint sucht im Hintergrund regelmäßig nach neuen Versionen und installiert heruntergeladene Updates beim Beenden der App (während eines laufenden Vortrags warten Suche und Installation).
 
-- **Manuell prüfen** – Wähle in der Menüleiste **OverPoint → Nach Updates suchen…** (oder klicke in den Einstellungen auf **Jetzt prüfen**; bei deaktivierten automatischen Updates lässt sich ein gefundenes Update mit **Beim Beenden installieren** vormerken).
+- **Manuell prüfen** – Wähle in der Menüleiste **OverPoint → Nach Updates suchen…**.
 - **Zeitplan ändern** – Öffne **OverPoint → Einstellungen …** (⌘,), um stündlich, alle 6 Stunden, täglich oder wöchentlich prüfen zu lassen oder **OverPoint automatisch aktualisieren** ein- und auszuschalten.
 - Bewahre `OverPoint.app` mit Schreibrechten in `/Applications` oder `~/Applications` auf, damit die automatische Installation beim Beenden reibungslos funktioniert.
 
@@ -77,7 +77,7 @@ Du kannst Folien ganz ohne verbundenen KI-Dienst erstellen, bearbeiten und präs
 
 1. Drücke **⌘K**, um den Chat-Bereich zu fokussieren, und wähle [Claude Code](https://claude.com/claude-code), Codex oder [Antigravity CLI](https://antigravity.google). Ein Konto beim gewählten Dienst ist erforderlich, und es gelten dessen Nutzungslimits.
 2. Ist das CLI-Werkzeug noch nicht installiert, klicke auf **Installieren** und bestätige die Ausführung des offiziellen Installationsprogramms (weder Node.js noch ein Administratorpasswort nötig).
-3. Klicke auf **Anmelden** und schließe die Authentifizierung im Browser ab (erhältst du einen Code, setze ihn in das Chat-Eingabefeld ein und drücke den Zeilenschalter `↩`). Wähle nach der Anmeldung dein bevorzugtes **Modell** (oder **Standard**) und die **Denktiefe** (Effort).
+3. Klicke auf **Anmelden** und schließe die Authentifizierung im Browser ab (erhältst du einen Code, setze ihn in das Chat-Eingabefeld ein und drücke `Return`). Wähle nach der Anmeldung dein bevorzugtes **Modell** und die **Denktiefe** (Effort).
 
 Wenn du die Installation oder Anmeldung außerhalb von OverPoint im Terminal oder in einer Desktop-App vornimmst, klicke im Chat-Bereich auf die Aktualisieren-Taste (`↻`).
 
@@ -108,7 +108,7 @@ Exportiere Dateien aus Keynote, Pages und Numbers sowie ältere `.ppt`-Dateien v
 2. Klicke auf **Vortragen** oder drücke **⌘↩**. Der Timer startet, und OverPoint verhindert automatisch den Ruhezustand des Bildschirms sowie Bildschirmschoner.
 3. Blättere mit den Pfeiltasten, der `Leertaste` oder einem Funk-Presenter weiter. Die Vorschau **Nächste** zeigt, was ein einzelner Druck auf die rechte Pfeiltaste (`→`) als Nächstes einblendet – einschließlich Zwischenschritten auf der aktuellen Folie.
 4. Mausbewegungen über Diagramme, das Ziehen von Schiebereglern oder Klicks auf Schaltflächen auf deiner aktuellen Folie werden in Echtzeit auf den Publikumsbildschirm gespiegelt, während Video und Ton ausschließlich über die Publikumsanzeige wiedergegeben werden.
-5. Drücke erneut **⌘↩** – oder `Esc` (bzw. **Vortrag → Vortrag beenden**), wenn Laserpointer und Stift ausgeschaltet sind –, um den Vortrag zu beenden und zum Editor zurückzukehren.
+5. Drücke erneut **⌘↩** – oder **Esc**, wenn Laserpointer und Stift ausgeschaltet sind –, um den Vortrag zu beenden und zum Editor zurückzukehren.
 
 ### Bildschirmlayouts
 
@@ -131,7 +131,7 @@ Hebe Details live sowohl auf deinem Bildschirm als auch auf der Publikumsanzeige
 
 - **Laserpointer (⌘L)** – Verwandelt den Zeiger in einen roten Laserpunkt mit kurzer Bewegungsspur, während sich interaktive Steuerelemente auf der Folie weiterhin normal anklicken lassen.
 - **Stift und Textmarker (⌘P)** – Zeichne mit **Stift**, **Textmarker** oder **Radiergummi** (strichweise) in acht Farben (**Stiftfarbe**) oder klicke auf das Papierkorb-Symbol, um alle Zeichnungen auf der aktuellen Folie zu löschen. Zeichnungen bleiben beim Blättern auf der jeweiligen Folie erhalten und werden am Ende des Vortrags automatisch gelöscht.
-- Solange der Zeichenmodus aktiv ist, zeichnen Mausbewegungen mit gedrückter Taste, statt Folienelemente anzuklicken; blättere mit der Tastatur weiter und drücke **⌘P** oder `Esc`, um den Stift abzulegen.
+- Solange der Zeichenmodus aktiv ist, zeichnen Mausbewegungen mit gedrückter Taste, statt Folienelemente anzuklicken; blättere mit der Tastatur weiter und drücke **⌘P** oder **Esc**, um den Stift abzulegen.
 
 ### Timer und Erscheinungsbild
 
@@ -181,11 +181,11 @@ Jedes der folgenden Beispiele ist eine eigenständige HTML-Einzeldatei, die du d
 
 | Beispiel | Datei |
 | --- | --- |
-| OverPoint-Tour mit 12 Folien, Echtzeit-3D und Live-Simulation (Deutsch) | [**Sample.de.html**](../examples/Sample.de.html) |
 | Startpräsentation mit Vortragsnotizen und zwei Einblendschritten (Englisch) | [starter.html](../examples/starter.html) |
 | Interaktives Diagramm mit Schieberegler und Schaltfläche (Englisch) | [demo.html](../examples/demo.html) |
 | Eigene Folien-Engine mit `window.OverPointDeck` (Englisch) | [api.html](../examples/api.html) |
+| OverPoint-Tour mit 12 Folien, Echtzeit-3D und Live-Simulation (Deutsch) | **[Sample.de.html](../examples/Sample.de.html)** |
 
-Die OverPoint-Tour ist außerdem auf [Englisch](../examples/Sample.en.html) · [Koreanisch](../examples/Sample.html) · [Japanisch](../examples/Sample.ja.html) · [Chinesisch (vereinfacht)](../examples/Sample.zh-Hans.html) · [Französisch](../examples/Sample.fr.html) verfügbar.
+Die OverPoint-Tour ist außerdem auf [English](../examples/Sample.en.html) · [한국어](../examples/Sample.html) · [日本語](../examples/Sample.ja.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) verfügbar.
 
 Wenn du HTML-, CSS- und JavaScript-Folien direkt selbst schreiben, eine eigene Folien-Engine (`window.OverPointDeck`) anbinden oder `.ophtml`-Dateien mit externen KI-Tools erzeugen möchtest, lies die Spezifikation zum **[OPHTML-Format](ophtml.de.md)**.

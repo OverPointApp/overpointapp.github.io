@@ -1,6 +1,6 @@
 # OPHTML-Format
 
-[English](ophtml.md) · [한국어](ophtml.ko.md) · **Deutsch** · [Anleitung](guide.de.md)
+[English](ophtml.md) · [한국어](ophtml.ko.md) · [日本語](ophtml.ja.md) · [简体中文](ophtml.zh-Hans.md) · [Français](ophtml.fr.md) · **Deutsch** · [Anleitung](guide.de.md)
 
 **Entwurf 1.0** · [Startpräsentation](../examples/starter.html) · [Interaktives Beispiel](../examples/demo.html) · [JavaScript-API-Beispiel](../examples/api.html)
 
@@ -33,6 +33,8 @@ Standard-HTML, -CSS und -JavaScript innerhalb des Dokuments übernehmen Layout, 
 | Empfohlen | Container | Alle Folien als direkte Kindelemente eines einzigen `<main>`-Elements anordnen. |
 | Empfohlen | Folienkennung (`id`) | Jeder Folie eine dokumentweit eindeutige, mit einem Buchstaben beginnende `id` geben und diese beim Umsortieren oder Umbenennen beibehalten. Interne Links (`<a href="#time-plan">`) und Quelltextänderungen nutzen `id`, um der richtigen Folie zugeordnet zu bleiben. |
 | Optional | Abschnittsbezeichnung | Auf jeder Folie, neben deren Titel in der Folienliste ein Abschnitt angezeigt werden soll, `data-section="Agenda"` setzen. |
+
+Eine Präsentation mit [eigener Folien-Engine](#6-api-für-eigene-folien-engines) darf ihre Folien ohne diese Elemente zeichnen. `window.OverPointDeck` liefert dann Folienanzahl, Position, Schritte, Titel und Notizen anstelle der Elemente und Attribute aus den Abschnitten 1 bis 3; die Pfeiltasten folgen weiterhin Abschnitt 2. OverPoint führt eine solche Präsentation wie gewohnt vor, ihre Folien lassen sich jedoch nicht von Hand bearbeiten.
 
 Die folgende Folie zeigt auf dem Bildschirm „Wie nutzen wir die 20 Minuten?“ und erscheint in der Folienliste als „Zeitplan“ unter dem Abschnitt „Agenda“. Das vollständige CSS und Navigationsskript findest du in der [Startpräsentation](../examples/starter.html).
 
@@ -132,7 +134,8 @@ OverPoint lädt dasselbe OPHTML-Dokument in drei Webansichten – **Referentenan
 - **Layout und Seitenverhältnis** – Die Startpräsentation passt eine 16∶9-Bühne bei Bedarf mit Rändern in das Fenster ein; grundsätzlich funktioniert jedoch jedes Seitenverhältnis. Gib jeder Folie `position: relative` oder `position: absolute` über die gesamte Bühne, damit Editor-Objekte fest an dieser Folie verankert bleiben.
 - **Responsive Skalierung** – Folieninhalte sollten ihre Proportionen bei jeder Fenstergröße wahren. Lege entweder die `font-size` der Bühne in Viewport-Einheiten fest (`min(1vw, 1.77778vh)` für 16∶9) und verwende innen `em`, oder skaliere eine Bühne mit festen `px`-Maßen als Einheit.
 - **Deterministische Darstellung und Zeigersynchronisierung** – Ändere Reihenfolge oder Struktur der Folien nicht anhand der aktuellen Uhrzeit oder ungeseedeter Zufallswerte. Verarbeite für interaktive Effekte, die auf beiden Bildschirmen sichtbar sein sollen, Zeigerereignisse in JavaScript, statt dich allein auf CSS `:hover` zu verlassen.
-- **Medien und Vorschau-Animationen** – Ton wird ausschließlich über die Publikumsansicht abgespielt; Referentenansicht und Vorschau „Nächste“ werden automatisch stummgeschaltet. In der Vorschau „Nächste“ werden Übergänge eingefroren und Endlosanimationen beruhigt, damit das Vorschaubild ruhig steht.
+- **Medien und Vorschau-Animationen** – Ton wird ausschließlich über die Publikumsansicht abgespielt; Referentenansicht und Vorschau „Nächste“ werden automatisch stummgeschaltet. In der Vorschau „Nächste“ werden Übergänge sofort im Endzustand dargestellt und Endlosanimationen angehalten, damit das Vorschaubild ruhig steht. Dort trifft auch `matchMedia('(prefers-reduced-motion: reduce)')` zu, sodass ein Skript, das diese Einstellung beachtet, direkt den fertigen Zustand zeigen kann.
+- **Vollbild** – Ruft eine Präsentation `requestFullscreen()` auf, etwa über eine eigene Vollbild-Schaltfläche, startet OverPoint den Vortrag. Während des Vortrags bewirkt der Aufruf nichts. Im Webbrowser funktioniert er wie gewohnt.
 - **Quelltextabgleich und Bearbeitbarkeit** – Schreibe öffnende und schließende Tags jeder Folie direkt in die Datei. Werden Folien zur Laufzeit dynamisch erzeugt, entfernt oder umsortiert, kann der Editor Folien unter Umständen nicht mehr dem Quelltext zuordnen (aktualisiere Diagramme und dynamische Widgets stattdessen innerhalb bestehender Folien). Das Sichern von Änderungen setzt eine beschreibbare lokale UTF-8-Datei voraus; Webadressen öffnen sich nur zum Vortragen. Da der integrierte KI-Editor allein auf einer Kopie der HTML-Datei arbeitet, sollten CSS und JavaScript, die er anpassen soll, direkt in dieser Datei stehen.
 
 ### Editor-Objekte
@@ -181,7 +184,7 @@ Jedes OPHTML-Attribut steht direkt auf dem Element, das es beschreibt, verteilt 
 | Folie | Folienelement | `id`, `data-title`, `data-section`, `data-steps`, `data-step` |
 | Objekt / Element | Element innerhalb einer Folie | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
-Künftige Versionen erweitern OPHTML, indem sie Attribute in einem dieser Bereiche ergänzen oder neue Arten für [Editor-Objekte](#editor-objekte) einführen. Werte sind einfache ganze Zahlen, Schlüsselwörter oder kurze Zeichenketten; boolesche Schalter werden wie `hidden` allein durch das Vorhandensein des Attributs aktiviert.
+Künftige Versionen erweitern OPHTML, indem sie Attribute in einem dieser Bereiche ergänzen oder neue Arten für [Editor-Objekte](#editor-objekte) einführen. Werte sind ganze Zahlen, Schlüsselwörter oder kurze Zeichenketten im Klartext; boolesche Schalter werden wie `hidden` allein durch das Vorhandensein des Attributs aktiviert.
 
 ### Unbekannte Namen
 
