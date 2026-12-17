@@ -36,7 +36,7 @@ macOS가 앱이 손상되었거나 Mac에 해를 끼칠 수 있다고 경고하�
 
 ### OverPoint 업데이트하기
 
-OverPoint는 0.2.0 버전부터 자동 업데이트를 지원합니다. WebPoint 0.1.1 이하에는 이 기능이 없으므로 [DMG로 OverPoint를 한 번 직접 설치](#dmg로-설치하기)해야 합니다. 0.2.0은 overpoint.app이 아니라 GitHub에서 업데이트를 찾습니다. 업데이트를 확인하지 못하면 새 버전을 DMG로 한 번 직접 설치하세요.
+OverPoint는 자동 업데이트를 지원합니다. WebPoint에는 이 기능이 없으므로 [DMG로 OverPoint를 한 번 직접 설치](#dmg로-설치하기)해야 합니다.
 
 **OverPoint → 설정**(⌘,)에서 **OverPoint 자동 업데이트**를 켭니다. 기본값은 꺼짐입니다. 켜는 즉시 [overpoint.app](https://overpoint.app/ko/)을 확인하고, 이후 앱이 실행 중일 때 매시간, 6시간마다, 매일(기본값), 매주 중 선택한 주기로 확인합니다. 발표 중에 확인할 시간이 되면 발표가 끝날 때까지 기다립니다.
 

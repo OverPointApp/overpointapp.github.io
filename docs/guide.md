@@ -36,7 +36,7 @@ If macOS reports that the app is damaged or will harm your Mac, stop and follow 
 
 ### Updating OverPoint
 
-OverPoint can update itself from version 0.2.0 on. WebPoint 0.1.1 and earlier have no updater, so [install OverPoint from the DMG](#install-from-a-dmg) once. Version 0.2.0 looks for updates on GitHub instead of overpoint.app. If it can’t check for updates, install the new version from the DMG once.
+OverPoint can update itself. WebPoint has no updater, so [install OverPoint from the DMG](#install-from-a-dmg) once.
 
 Open **OverPoint → Settings** (⌘,) and turn on **Automatically update OverPoint**. It is off by default. OverPoint checks [overpoint.app](https://overpoint.app/) when you enable it, then every hour, every 6 hours, daily (the default), or weekly while the app is running. If a check falls during a presentation, it waits until the talk ends.
 
