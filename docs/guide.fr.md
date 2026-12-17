@@ -1,0 +1,191 @@
+# Guide d’utilisation d’OverPoint
+
+[English](guide.md) · [한국어](guide.ko.md) · **Français**
+
+Découvrez comment créer des présentations avec l’IA, peaufiner vos diapositives à la main et les présenter avec la Vue Présentateur sur votre Mac.
+
+![La Vue Présentateur avec la diapositive en cours à gauche, l’aperçu Suivante et les notes à droite, et le minuteur en bas](presenter-en.png)
+
+## 1. Installer et mettre à jour
+
+OverPoint nécessite un **Mac avec puce Apple** (M1 ou ultérieure) sous **macOS 13 Ventura ou ultérieur**.
+
+### Installer depuis le fichier DMG
+
+1. Téléchargez l’image disque DMG sur [overpoint.app](https://overpoint.app/fr/). Les sommes de contrôle SHA-256 permettant de vérifier l’intégrité du fichier figurent dans les [notes de version](../releases).
+2. Ouvrez le fichier DMG et faites glisser **OverPoint** dans le dossier **Applications**.
+3. Éjectez l’image disque, puis lancez **OverPoint** depuis **Applications**. Les versions officielles sont signées avec un identifiant Developer ID et notariées par Apple.
+
+Si macOS signale que l’application est endommagée, ne l’ouvrez pas — suivez [les consignes d’Apple pour ouvrir des apps en toute sécurité](https://support.apple.com/fr-fr/102445).
+
+### Mettre à jour OverPoint
+
+Les mises à jour automatiques sont activées par défaut. OverPoint recherche périodiquement de nouvelles versions en arrière-plan et installe les mises à jour téléchargées lorsque vous quittez l’application (la vérification et l’installation attendent la fin du diaporama si une présentation est en cours).
+
+- **Vérifier manuellement** — Choisissez **OverPoint → Rechercher des mises à jour…** dans la barre des menus, puis cliquez sur **Installer en quittant** lorsqu’une mise à jour est proposée.
+- **Modifier la fréquence** — Ouvrez **OverPoint → Réglages…** (⌘,) pour vérifier toutes les heures, toutes les 6 heures, tous les jours ou chaque semaine, cliquer sur **Vérifier**, ou activer et désactiver **Mettre à jour OverPoint automatiquement**.
+- Conservez `OverPoint.app` dans `/Applications` ou `~/Applications` avec des droits d’écriture afin que l’installation automatique à la fermeture fonctionne sans accroc.
+
+## 2. Ouvrir, enregistrer et partager des fichiers
+
+### Fichiers `.ophtml` et `.html`
+
+Le format de fichier par défaut d’OverPoint est **`.ophtml`**, qui contient du HTML standard encodé en UTF-8.
+
+- **Créer et ouvrir** — Au lancement, OverPoint ouvre une diapositive de titre vierge prête à être modifiée. Appuyez sur **⌘O** (**Fichier → Ouvrir…**) ou déposez un fichier sur la fenêtre pour ouvrir une présentation `.ophtml`, `.html` ou `.htm`, ou double-cliquez sur n’importe quel fichier `.ophtml` dans le Finder.
+- **Ouvrir une adresse web** — Appuyez sur **⇧⌘O** (**Fichier → Ouvrir l’adresse…**) pour charger une présentation en ligne à partir d’une URL (mode présentation uniquement).
+- **Partager pour un navigateur** — Pour partager une copie que tout le monde peut ouvrir directement dans un navigateur web, choisissez **Enregistrer sous…** (⇧⌘S) et terminez le nom du fichier par `.html`. Comme les notes du présentateur sont incluses dans le fichier, supprimez toute note privée de la copie partagée au préalable.
+
+### Enregistrement, annulation et sauvegardes
+
+- **Enregistrer (⌘S)** — Écrit vos modifications sur le disque. Les modifications non enregistrées affichent **Modifié** dans le titre de la fenêtre, et OverPoint demande confirmation avant de fermer la fenêtre ou de quitter.
+- **Annuler (⌘Z) et Rétablir (⇧⌘Z)** — Revenez en arrière ou avancez étape par étape, aussi bien sur vos retouches manuelles que sur les modifications effectuées par l’IA. L’historique est conservé après l’enregistrement jusqu’à la fermeture de la présentation.
+- **Sauvegardes automatiques et modifications externes** — Avant le premier enregistrement d’un fichier existant, OverPoint sauvegarde l’original dans `~/Library/Application Support/OverPoint/Backups/` (en conservant les 30 copies les plus récentes). Un fichier modifié hors d’OverPoint est rechargé automatiquement lorsque vous n’avez aucune modification non enregistrée ; sinon, OverPoint demande confirmation avant de le remplacer.
+- **Fermer ou quitter** — **⌘W** (ou le bouton rouge de fermeture) ferme uniquement la fenêtre du document actif. Appuyez sur **⌘Q** pour quitter OverPoint.
+
+## 3. Modifier les diapositives
+
+Les nouvelles présentations et les fichiers locaux s’ouvrent dans l’éditeur à trois volets : choisissez une diapositive dans la liste à gauche, modifiez la diapositive active et les notes du présentateur au centre, et discutez avec l’IA à droite.
+
+![L’éditeur avec une diapositive de titre, la liste des diapositives, les notes modifiables et la discussion avec l’agent](editor-en.png)
+
+Le ruban supérieur regroupe les outils en quatre sections :
+
+| Groupe | Commandes |
+| --- | --- |
+| Fichier | Ouvrir (⌘O), Enregistrer (⌘S) |
+| Édition | Annuler (⌘Z), Rétablir (⇧⌘Z), Supprimer (retire l’objet sélectionné, ou la diapositive active lorsque rien n’est sélectionné) |
+| Insérer | Nouvelle diapositive (⇧⌘N), Texte (⌥⌘T), Image (⌥⌘I), Espace réservé (⌥⌘P) |
+| Diaporama | Choix de la disposition d’affichage (Vue Présentateur · Vue Diapositives), Présenter (⌘↩) |
+
+### Diapositives, texte, images et notes
+
+- **Nouvelle diapositive (⇧⌘N) et Supprimer** — Insère juste après la diapositive active une nouvelle diapositive reprenant le style de la présentation. Pour retirer une diapositive, désélectionnez tous les objets puis cliquez sur l’icône de corbeille ou choisissez **Édition → Supprimer la diapositive** (au moins une diapositive doit subsister).
+- **Texte (⌥⌘T)** — Cliquez ou faites glisser sur la diapositive pour placer une zone de texte, saisissez votre texte, puis appuyez sur `Esc` ou cliquez à l’extérieur une fois terminé. Le texte s’adapte proportionnellement à la diapositive lorsque la fenêtre est redimensionnée.
+- **Image (⌥⌘I)** — Intègre une image directement dans le fichier afin que votre présentation reste autonome en un seul fichier. Les photos volumineuses sont optimisées automatiquement.
+- **Espace réservé (⌥⌘P)** — Tracez un cadre en pointillés et décrivez la figure ou l’illustration que vous prévoyez d’ajouter. Remplacez-le vous-même plus tard ou demandez à l’IA de le remplir.
+- **Déplacer, redimensionner et modifier** — Faites glisser un objet pour le repositionner, tirez la poignée inférieure droite pour le redimensionner, double-cliquez pour modifier le texte et appuyez sur `⌫` (Supprimer) ou cliquez sur la corbeille pour le retirer.
+- **Notes du présentateur (⌥⌘N)** — Écrivez dans le volet de notes sous la diapositive. Les notes n’apparaissent qu’en Vue Présentateur et restent masquées sur l’écran du public comme dans les navigateurs web.
+
+Si OverPoint ne parvient pas à associer une diapositive générée dynamiquement à son code source HTML, il laisse le fichier intact et en indique la raison — utilisez alors le volet de discussion avec l’IA pour modifier ce type de présentation.
+
+## 4. Créer et modifier avec l’IA
+
+Vous pouvez créer, modifier et présenter vos diapositives sans connecter aucun service d’IA, ou connecter un agent de programmation IA pour rédiger un exposé complet à partir de vos notes et affiner mises en page, schémas et animations en dialoguant avec lui.
+
+### Configurer Claude Code, Codex ou Antigravity
+
+1. Appuyez sur **⌘K** pour activer le volet de discussion, puis choisissez [Claude Code](https://claude.com/claude-code), Codex ou [Antigravity CLI](https://antigravity.google). Un compte auprès du service choisi est requis et ses limites d’utilisation s’appliquent.
+2. Si l’outil en ligne de commande n’est pas encore installé, cliquez sur **Installer** et confirmez pour lancer le programme d’installation officiel (ni Node.js ni mot de passe administrateur ne sont nécessaires).
+3. Cliquez sur **Se connecter** et terminez l’authentification dans votre navigateur (si un code vous est fourni, collez-le dans la zone de discussion et appuyez sur `Entrée`). Une fois connecté, choisissez le **modèle** souhaité (ou **Par défaut**) ainsi que l’**effort de réflexion**.
+
+Si vous installez l’outil ou vous connectez depuis Terminal ou une application externe, cliquez sur le bouton d’actualisation (`↻`) dans le volet de discussion.
+
+### Envoyer des demandes et joindre des fichiers
+
+- **Demandes contextuelles** — OverPoint inclut automatiquement le numéro, le titre et l’étape de la diapositive active ; vous pouvez ainsi demander « Raccourcis le titre de cette diapositive à une ligne » ou « Dévoile ce schéma étape par étape, à chaque clic ». Sélectionnez d’abord une zone de texte, une image ou un espace réservé pour le cibler directement (« Double la largeur de cette image »).
+- **Fichiers joints de référence** — Cliquez sur le trombone, faites glisser des fichiers dans la discussion ou collez des images et captures d’écran dans le champ de saisie. Vous pouvez joindre **jusqu’à 6 fichiers par demande, jusqu’à 200 Mo chacun**.
+
+| Type de fichier | Ce que reçoit l’IA |
+| --- | --- |
+| PDF | Texte extrait page par page et images rendues des pages (jusqu’à 80 pages) |
+| PowerPoint (`.pptx`) | Texte des diapositives, tableaux, notes du présentateur et images intégrées (joignez aussi un export PDF si la mise en page visuelle et les couleurs comptent) |
+| Word · RTF · ODT | Texte extrait du document |
+| Images et fichiers texte | Contenu d’origine (les images HEIC, TIFF et BMP sont automatiquement converties en PNG) |
+
+Exportez vos fichiers Keynote, Pages, Numbers ainsi que les anciens fichiers `.ppt` au format PDF ou `.pptx` avant de les joindre.
+
+> **Vérification de confidentialité avant l’envoi :** L’envoi d’une demande transmet au fournisseur d’IA sélectionné une copie de la présentation en cours (modifications non enregistrées comprises) ainsi que les fichiers joints. Joignez toute feuille CSS externe ou image liée dont l’agent a besoin, et assurez-vous qu’aucune donnée sensible n’y figure avant l’envoi.
+
+### Aperçu en direct et application des modifications
+
+- **Aperçu en direct** — Pendant que l’IA crée ou modifie des diapositives, les diapositives mises à jour apparaissent en direct dans l’éditeur et dans la liste des diapositives. L’aperçu ne modifie pas encore votre document ouvert : si vous enregistrez ou lancez un diaporama en cours de traitement, c’est votre version d’avant la demande qui est utilisée.
+- **Appliquer ou annuler** — Une fois la demande terminée, OverPoint applique la mise à jour en une seule étape — appuyez sur **⌘Z** à tout moment pour l’annuler. Si vous interrompez une demande longue avant la fin, cliquez sur **Appliquer cette partie** pour conserver les diapositives déjà produites.
+
+## 5. Présenter un diaporama
+
+1. Connectez un écran externe ou un projecteur si vous en utilisez un, puis choisissez **Vue Présentateur** ou **Vue Diapositives** dans le ruban.
+2. Cliquez sur **Présenter** ou appuyez sur **⌘↩**. Le minuteur démarre et OverPoint empêche automatiquement la mise en veille des écrans et l’économiseur d’écran.
+3. Avancez avec les touches fléchées, la barre d’espace (`Space`) ou une télécommande sans fil. L’aperçu **Suivante** montre ce qu’un appui sur la flèche droite (`→`) dévoilera à l’étape suivante, y compris les étapes intermédiaires sur la diapositive active.
+4. Tout survol de graphique, glissement de curseur ou clic de bouton sur votre diapositive active est répercuté en temps réel sur l’écran du public, tandis que la vidéo et le son ne sont diffusés que sur l’écran du public.
+5. Appuyez de nouveau sur **⌘↩** — ou sur **Esc** lorsque le pointeur laser et le stylo sont désactivés — pour choisir **Arrêter le diaporama** et revenir à l’éditeur.
+
+### Dispositions d’affichage
+
+Changez de disposition à tout moment depuis le ruban, le menu **Diaporama** ou la barre inférieure pendant la présentation :
+
+| Disposition | Votre écran | Écran externe |
+| --- | --- | --- |
+| Vue Présentateur | Diapositive active, aperçu Suivante, notes du présentateur et minuteur | Diapositives en plein écran |
+| Vue Diapositives | Diapositives en plein écran | Diapositives en plein écran |
+
+- **Écran unique et visioconférence** — Sur un seul écran, choisissez **Vue Diapositives** lorsque vous partagez votre écran lors d’un appel vidéo afin que les participants ne voient que les diapositives.
+- **Masquer l’écran et permuter les écrans** — Appuyez sur **⌘B** pour masquer temporairement l’écran du public, et sur **⌥⌘S** pour permuter l’écran du présentateur et celui du public. La Vue Présentateur désactive temporairement la recopie vidéo de macOS pendant l’exposé, puis la rétablit ensuite.
+- **Conseil pour les écrans 4K** — Sur un moniteur externe ou un projecteur 4K, le réglage de mise à l’échelle macOS « Similaire à 1920 × 1080 » (HiDPI) garantit un rendu fluide sur les deux écrans.
+
+### Pointeur laser et annotations
+
+![La Vue Présentateur avec les outils de dessin ouverts, un trait souligné en rouge et un surlignage jaune](ink-en.png)
+
+Soulignez des éléments en direct sur votre écran et sur celui du public sans modifier le fichier de présentation :
+
+- **Pointeur laser (⌘L)** — Transforme le curseur en point laser rouge doté d’une brève traînée tout en laissant la possibilité de cliquer normalement sur les commandes interactives de la diapositive.
+- **Stylo et surligneur (⌘P)** — Annotez avec le **Stylo**, le **Surligneur** ou la **Gomme** (effacement trait par trait) en choisissant la **Couleur du stylo** parmi huit teintes, ou cliquez sur la corbeille pour effacer toutes les annotations de la diapositive active. Vos tracés restent attachés à chaque diapositive lorsque vous naviguez dans la présentation et s’effacent automatiquement à la fin du diaporama.
+- Tant que le mode dessin est actif, faire glisser la souris trace de l’encre au lieu de cliquer sur les éléments de la diapositive ; utilisez le clavier pour avancer, et appuyez sur **⌘P** ou **Esc** pour poser le stylo.
+
+### Minuteur et réglages d’apparence
+
+![L’éditeur en mode sombre avec la liste des diapositives, les notes et la discussion avec l’agent](editor-dark-en.png)
+
+- **Durée cible de l’exposé** — Définissez une durée dans **Diaporama → Durée de la présentation** (mémorisée par présentation). Le minuteur passe au jaune lorsqu’il reste 3 minutes, puis au rouge lorsque le temps est dépassé.
+- **Apparence (⌘,)** — Dans **OverPoint → Réglages…** (ou via le menu **Affichage → Apparence**), choisissez **Selon le système**, **Clair** ou **Sombre**, et réglez la taille du texte de la discussion (11–20 pt). L’option **Vue Présentateur sombre pendant la présentation** (activée par défaut) assombrit l’interface du présentateur dans une salle peu éclairée sans altérer les couleurs de vos diapositives.
+- **Langue** — Suit automatiquement la langue système de macOS parmi le français, l’anglais, le coréen, le japonais, le chinois simplifié et l’allemand.
+
+## 6. Raccourcis clavier et exemples de présentations
+
+### Raccourcis clavier
+
+Lorsque la diapositive a le focus, les touches ordinaires (flèches, `Space`, etc.) sont transmises à la présentation, tandis qu’OverPoint utilise des raccourcis avec `⌘` ainsi que `Esc` pendant le diaporama.
+
+#### Commandes de diaporama
+
+| Raccourci | Action |
+| --- | --- |
+| ⌘↩ | Lancer ou arrêter le diaporama |
+| Esc | Désactiver le pointeur laser ou poser le stylo (ou arrêter le diaporama lorsqu’aucun n’est actif) |
+| ⌘L | Activer ou désactiver le pointeur laser |
+| ⌘P | Activer ou désactiver le dessin au stylo et au surligneur |
+| ⌘B | Masquer ou réafficher l’écran du public |
+| ⌘G | Aller directement à une diapositive depuis la liste des diapositives |
+| ⌘T / ⇧⌘T | Démarrer ou suspendre le minuteur / le réinitialiser |
+| ⌘+ / ⌘− | Agrandir / réduire le texte des notes du présentateur |
+| ⌥⌘S | Permuter l’écran du présentateur et celui du public |
+
+#### Fichiers et édition
+
+| Raccourci | Action |
+| --- | --- |
+| ⌘N / ⌘O / ⇧⌘O | Nouvelle présentation / Ouvrir… / Ouvrir l’adresse… |
+| ⌘S / ⇧⌘S | Enregistrer / Enregistrer sous… |
+| ⌘Z / ⇧⌘Z | Annuler / Rétablir (couvre les retouches manuelles et les modifications de l’IA) |
+| ⇧⌘N | Insérer une nouvelle diapositive après la diapositive active |
+| ⌥⌘T / ⌥⌘I / ⌥⌘P | Insérer une zone de texte / une image / un espace réservé |
+| ⌥⌘N / ⌘K | Placer le curseur dans les notes du présentateur / le volet de discussion IA |
+| ⌘R | Recharger la présentation à la diapositive active |
+| ⌘, | Ouvrir Réglages… |
+| ⌘W / ⌘Q | Fermer la fenêtre du document / quitter OverPoint |
+
+### Exemples de présentations et création OPHTML
+
+Chaque exemple ci-dessous est un fichier HTML autonome que vous pouvez essayer directement dans votre navigateur ou télécharger pour l’ouvrir dans OverPoint :
+
+| Exemple | Fichier |
+| --- | --- |
+| Présentation de départ avec notes du présentateur et deux étapes d’affichage | [starter.html](../examples/starter.html) |
+| Graphique interactif, curseur et bouton | [demo.html](../examples/demo.html) |
+| Moteur de diapositives personnalisé utilisant `window.OverPointDeck` | [api.html](../examples/api.html) |
+| Présentation découverte d’OverPoint en 12 diapositives avec 3D en temps réel et simulation en direct (en français) | **[Sample.fr.html](../examples/Sample.fr.html)** |
+
+La présentation découverte est également disponible en [anglais](../examples/Sample.en.html) · [coréen](../examples/Sample.html) · [japonais](../examples/Sample.ja.html) · [chinois simplifié](../examples/Sample.zh-Hans.html) · [allemand](../examples/Sample.de.html).
+
+Pour rédiger directement des diapositives en HTML, CSS et JavaScript, intégrer un moteur de diapositives personnalisé (`window.OverPointDeck`) ou générer des fichiers `.ophtml` avec des outils d’IA externes, consultez la spécification du **[Format OPHTML](ophtml.fr.md)**.

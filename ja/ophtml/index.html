@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPHTML仕様 — OverPoint</title>
+  <meta name="description" content="編集とインタラクションに対応したOverPointのプレゼンテーション形式「OPHTML 1.0」仕様書です。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/ja/ophtml/">
+  <meta property="og:title" content="OPHTML仕様 — OverPoint">
+  <meta property="og:description" content="編集とインタラクションに対応したOverPointのプレゼンテーション形式「OPHTML 1.0」仕様書です。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-ja.jpg">
+  <link rel="alternate" hreflang="en" href="../../ophtml/">
+  <link rel="alternate" hreflang="ko" href="../../ko/ophtml/">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="../../zh-Hans/ophtml/">
+  <link rel="alternate" hreflang="fr" href="../../fr/ophtml/">
+  <link rel="alternate" hreflang="de" href="../../de/ophtml/">
+  <link rel="alternate" hreflang="x-default" href="../../ophtml/">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="メインメニュー">
+        <a href="../#features">AIとつくる</a>
+        <a href="../guide/">ユーザーガイド</a>
+        <a href="../releases/0.2.2/">リリースノート</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="言語 · 日本語"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>日本語</summary>
+        <div>
+          <a href="../../ophtml/" hreflang="en" lang="en">English</a>
+          <a href="../../ko/ophtml/" hreflang="ko" lang="ko">한국어</a>
+          <a href="./" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../../zh-Hans/ophtml/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../fr/ophtml/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../de/ophtml/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../">ホーム</a><span class="sep" aria-hidden="true">/</span><span>OPHTML仕様</span></div>
+        <h1>OPHTML仕様</h1>
+        <p class="doc-lead"><strong>OPHTML</strong> は、OverPointのHTMLベースのプレゼンテーション形式です。各資料は単一のUTF-8 HTMLファイル（<code>.ophtml</code>）で構成され、macOSのOverPointで開けるほか、<code>.html</code> として保存またはコピーすればどのWebブラウザでもそのまま動作します。</p>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="ドキュメント">
+        <div class="side-group">
+          <p class="side-heading">ドキュメント</p>
+          <ul class="side-nav">
+            <li><a href="../guide/">ユーザーガイド</a></li>
+            <li><a href="./" aria-current="page">OPHTML仕様</a></li>
+            <li><a href="../releases/">リリースノート</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">このページの目次</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#1-ファイルと文書構造">1. ファイルと文書構造</a></li>
+          <li class="level-3"><a href="#ファイルとメタデータ">ファイルとメタデータ</a></li>
+          <li class="level-3"><a href="#スライド構造">スライド構造</a></li>
+          <li class="level-2"><a href="#2-ステップとナビゲーション">2. ステップとナビゲーション</a></li>
+          <li class="level-3"><a href="#ステップ属性">ステップ属性</a></li>
+          <li class="level-3"><a href="#キーボード操作とurlハッシュ">キーボード操作とURLハッシュ</a></li>
+          <li class="level-3"><a href="#次の表示プレビューの動作">次の表示プレビューの動作</a></li>
+          <li class="level-2"><a href="#3-発表者ノート">3. 発表者ノート</a></li>
+          <li class="level-3"><a href="#記述ルール">記述ルール</a></li>
+          <li class="level-3"><a href="#編集の保存と共有">編集の保存と共有</a></li>
+          <li class="level-2"><a href="#4-ランタイムとソース編集">4. ランタイムとソース編集</a></li>
+          <li class="level-3"><a href="#3つのビューと同期">3つのビューと同期</a></li>
+          <li class="level-3"><a href="#エディタオブジェクト">エディタオブジェクト</a></li>
+          <li class="level-3"><a href="#スライドの追加と削除">スライドの追加と削除</a></li>
+          <li class="level-2"><a href="#5-拡張性とバージョニング">5. 拡張性とバージョニング</a></li>
+          <li class="level-3"><a href="#予約済みの名前">予約済みの名前</a></li>
+          <li class="level-3"><a href="#属性のスコープ">属性のスコープ</a></li>
+          <li class="level-3"><a href="#未知の名前">未知の名前</a></li>
+          <li class="level-3"><a href="#バージョン規則">バージョン規則</a></li>
+          <li class="level-2"><a href="#6-カスタムスライドエンジンapi">6. カスタムスライドエンジンAPI</a></li>
+          <li class="level-2"><a href="#7-既存の資料との互換性">7. 既存の資料との互換性</a></li>
+          <li class="level-3"><a href="#検出順序">検出順序</a></li>
+          <li class="level-3"><a href="#ノートを編集できない場合">ノートを編集できない場合</a></li>
+          <li class="level-3"><a href="#webpointで作成された資料">WebPointで作成された資料</a></li>
+          <li class="level-2"><a href="#8-チェックリストとaiプロンプト">8. チェックリストとAIプロンプト</a></li>
+          <li class="level-3"><a href="#事前チェックリスト">事前チェックリスト</a></li>
+          <li class="level-3"><a href="#外部aiツール用プロンプト">外部AIツール用プロンプト</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../guide/">ユーザーガイド</a>
+            <a href="./" aria-current="page">OPHTML仕様</a>
+            <a href="../releases/">リリースノート</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>このページの目次<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#1-ファイルと文書構造">1. ファイルと文書構造</a></li>
+          <li class="level-3"><a href="#ファイルとメタデータ">ファイルとメタデータ</a></li>
+          <li class="level-3"><a href="#スライド構造">スライド構造</a></li>
+          <li class="level-2"><a href="#2-ステップとナビゲーション">2. ステップとナビゲーション</a></li>
+          <li class="level-3"><a href="#ステップ属性">ステップ属性</a></li>
+          <li class="level-3"><a href="#キーボード操作とurlハッシュ">キーボード操作とURLハッシュ</a></li>
+          <li class="level-3"><a href="#次の表示プレビューの動作">次の表示プレビューの動作</a></li>
+          <li class="level-2"><a href="#3-発表者ノート">3. 発表者ノート</a></li>
+          <li class="level-3"><a href="#記述ルール">記述ルール</a></li>
+          <li class="level-3"><a href="#編集の保存と共有">編集の保存と共有</a></li>
+          <li class="level-2"><a href="#4-ランタイムとソース編集">4. ランタイムとソース編集</a></li>
+          <li class="level-3"><a href="#3つのビューと同期">3つのビューと同期</a></li>
+          <li class="level-3"><a href="#エディタオブジェクト">エディタオブジェクト</a></li>
+          <li class="level-3"><a href="#スライドの追加と削除">スライドの追加と削除</a></li>
+          <li class="level-2"><a href="#5-拡張性とバージョニング">5. 拡張性とバージョニング</a></li>
+          <li class="level-3"><a href="#予約済みの名前">予約済みの名前</a></li>
+          <li class="level-3"><a href="#属性のスコープ">属性のスコープ</a></li>
+          <li class="level-3"><a href="#未知の名前">未知の名前</a></li>
+          <li class="level-3"><a href="#バージョン規則">バージョン規則</a></li>
+          <li class="level-2"><a href="#6-カスタムスライドエンジンapi">6. カスタムスライドエンジンAPI</a></li>
+          <li class="level-2"><a href="#7-既存の資料との互換性">7. 既存の資料との互換性</a></li>
+          <li class="level-3"><a href="#検出順序">検出順序</a></li>
+          <li class="level-3"><a href="#ノートを編集できない場合">ノートを編集できない場合</a></li>
+          <li class="level-3"><a href="#webpointで作成された資料">WebPointで作成された資料</a></li>
+          <li class="level-2"><a href="#8-チェックリストとaiプロンプト">8. チェックリストとAIプロンプト</a></li>
+          <li class="level-3"><a href="#事前チェックリスト">事前チェックリスト</a></li>
+          <li class="level-3"><a href="#外部aiツール用プロンプト">外部AIツール用プロンプト</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<p><strong>ドラフト 1.0</strong> · <a href="../../examples/starter.html">スターター資料</a> · <a href="../../examples/demo.html">インタラクティブ例</a> · <a href="../../examples/api.html">JavaScript APIの例</a></p>
+<p>レイアウト、アニメーション、3Dグラフィックス、動画、音声、スライド移動、ステップ表示は、文書内の標準的なHTML・CSS・JavaScriptが担います。OPHTML仕様は、OverPointとAIツールがスライド、ステップ、発表者ノート、エディタオブジェクトを正確に識別し、編集内容をソースファイルへ安全に書き戻すための最小限の規約を定めています。</p>
+<ul><li><strong>クイックスタート</strong> — <a href="../../examples/starter.html"><code>starter.html</code></a> をコピーし、<code>&lt;main&gt;</code> 内の <code>&lt;section&gt;</code> 要素を複製したり並べ替えたりしてください。付属のスクリプトがページ番号と総スライド数を自動で同期します。OverPointの <strong>ファイル → 新規</strong> からも白紙のOPHTML 1.0資料を作成できます。</li><li><strong>規則のレベル</strong> — <strong>必須</strong> は新しく作成する編集可能なOPHTML資料の要件です。<strong>推奨</strong> に従うと、スライド移動や手動編集、AIによる編集がより確実に動作します。<strong>任意</strong> の属性は必要に応じて追加のメタデータを与えます。</li><li><strong>互換性と将来性</strong> — OverPointは<a href="#7-既存の資料との互換性">既存のHTML資料</a>もベストエフォートで開くことができ、読み込み時にすべての規則を強制するわけではありません。今日作成した資料が将来のバージョンでも有効であり続けるよう、<a href="#5-拡張性とバージョニング">セクション5</a>の拡張規則に従ってください。</li></ul>
+<h2 id="1-ファイルと文書構造">1. ファイルと文書構造<a class="heading-anchor" href="#1-ファイルと文書構造" aria-label="このセクションへのリンク: 1. ファイルと文書構造">#</a></h2>
+<h3 id="ファイルとメタデータ">ファイルとメタデータ<a class="heading-anchor" href="#ファイルとメタデータ" aria-label="このセクションへのリンク: ファイルとメタデータ">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>区分</th><th>項目</th><th>規則</th></tr></thead><tbody><tr><td>必須</td><td>ファイル</td><td>UTF-8のHTML文書として保存します。新規資料のデフォルト拡張子は <code>.ophtml</code> で、FinderでダブルクリックするとOverPointで開きます。OverPointは <code>.html</code>、<code>.htm</code>、<code>.xhtml</code> も開けます。ブラウザで直接閲覧・共有する場合は <code>.html</code> のコピーを保存してください。</td></tr><tr><td>必須</td><td>文書ヘッダ</td><td><code>&lt;head&gt;</code> 内に <code>&lt;meta charset="utf-8"&gt;</code> と内容を表す <code>&lt;title&gt;</code> を含めます。</td></tr><tr><td>推奨</td><td>単一ファイル</td><td>CSSとJavaScriptを同じHTMLファイル内にインラインで記述します。ブラウザ単体で動作し、アプリ内のAIエディタ（単一のHTMLコピーに対して動作）でも確実に扱えます。</td></tr><tr><td>推奨</td><td>仕様バージョン</td><td><code>&lt;html lang="ja" data-overpoint-version="1.0"&gt;</code> のように、<code>&lt;html&gt;</code> に対象のOPHTMLバージョンを宣言します。<a href="#バージョン規則">バージョン規則</a>を参照してください。</td></tr></tbody></table></div>
+<h3 id="スライド構造">スライド構造<a class="heading-anchor" href="#スライド構造" aria-label="このセクションへのリンク: スライド構造">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>区分</th><th>項目</th><th>規則</th></tr></thead><tbody><tr><td>必須</td><td>スライド要素</td><td>発表順に、スライド1枚につき1つの <code>&lt;section class="slide"&gt;…&lt;/section&gt;</code> をソース内に直接記述します。最低1枚のスライドを含め、スライド同士を入れ子にしないでください。</td></tr><tr><td>必須</td><td>現在のスライド</td><td>初期化後および移動のたびに、必ず1枚のスライドだけが <code>is-active</code> クラスを持つようにします。CSSを使い、そのスライドだけが表示・操作可能になるようにします。</td></tr><tr><td>必須</td><td>スライドのタイトル</td><td>各スライドに見出し（<code>h1</code>、<code>h2</code>、または <code>h3</code>）を置くか、<code>data-title</code> を設定します。スライド一覧により短い名前を表示したい場合は <code>data-title</code> を使います。</td></tr><tr><td>推奨</td><td>コンテナ</td><td>すべてのスライドを単一の <code>&lt;main&gt;</code> 要素の直下の子要素として配置します。</td></tr><tr><td>推奨</td><td>スライドの識別子（<code>id</code>）</td><td>各スライドに英字で始まる文書内一意の <code>id</code> を付け、スライドの並べ替えやタイトル変更を行っても維持します。内部リンク（<code>&lt;a href="#time-plan"&gt;</code>）やソース編集は、<code>id</code> を手がかりに正しいスライドへ紐付けられます。</td></tr><tr><td>任意</td><td>セクションラベル</td><td>スライド一覧でタイトルの横にセクション名を表示したいスライドには、<code>data-section="アジェンダ"</code> のように設定します。</td></tr></tbody></table></div>
+<p>次のスライドは、画面上には「20分をどう使いましょうか？」と描画され、スライド一覧では「アジェンダ」セクションの「時間配分」として表示されます。完全なCSSとナビゲーションスクリプトは<a href="../../examples/starter.html">スターター資料</a>を参照してください。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">HTML</span><button type="button" class="copy-code">コピー</button></div><pre><code>&lt;section class="slide" id="time-plan" data-section="アジェンダ" data-title="時間配分"
+         data-steps="2" data-step="0"&gt;
+  &lt;h2&gt;20分をどう使いましょうか？&lt;/h2&gt;
+  &lt;p data-at="1" hidden&gt;最初の5分 — 決めるべき問いを1文で書き出す。&lt;/p&gt;
+  &lt;p data-at="2" hidden&gt;次の15分 — 選択肢を比較し、担当者と期限を決める。&lt;/p&gt;
+  &lt;aside class="notes" hidden&gt;
+    &lt;p&gt;時間をどう配分するかチームに問いかける。&lt;br&gt;答えを聞いてから最初のステップを表示する。&lt;/p&gt;
+    &lt;p&gt;2つ目のステップで、誰が決定の責任者になるか確認する。&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/section&gt;</code></pre></div>
+<p>デザインに合わせて表紙スライドに <code>h1</code>、本編スライドに <code>h2</code> を使うことができます。表紙や結びのスライドも他のスライドと同じく1枚として数えられます。スタイリング用に <code>cover</code> などの追加クラスを付与しても構いません。</p>
+<h2 id="2-ステップとナビゲーション">2. ステップとナビゲーション<a class="heading-anchor" href="#2-ステップとナビゲーション" aria-label="このセクションへのリンク: 2. ステップとナビゲーション">#</a></h2>
+<h3 id="ステップ属性">ステップ属性<a class="heading-anchor" href="#ステップ属性" aria-label="このセクションへのリンク: ステップ属性">#</a></h3>
+<p>ステップは、同じスライドの中で追加の要素を段階的に表示する仕組みです。<strong>ステップ0が初期表示です。</strong> <code>data-steps="2"</code> を持つスライドには、ステップ0（初期表示）、ステップ1（1回目の追加表示）、ステップ2（2回目の追加表示）の3つの状態があります。</p>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>意味</th><th>設定元</th></tr></thead><tbody><tr><td><code>data-steps</code></td><td>追加表示の回数 <code>N</code>。段階表示のないスライドでは <code>0</code> にするか属性を省略します。</td><td>作成者</td></tr><tr><td><code>data-step</code></td><td>現在のステップ（<code>0</code> から <code>N</code> までの整数）。ステップが変わるたびに現在のスライド上で更新します。</td><td>資料のスクリプト</td></tr><tr><td><code>data-at</code></td><td>その要素が最初に現れるステップ番号。現在のステップがこの値以上の間、要素は表示されたままになります。複数の要素が同じステップ番号を共有できます。</td><td>作成者</td></tr></tbody></table></div>
+<p>OverPointは <code>data-step</code> と <code>data-steps</code> を読み取って現在位置の追跡と次の表示プレビューの描画を行い、実際の要素の表示・非表示は資料側のスクリプトが制御します。スターター資料のスクリプトは、<code>data-at</code> が現在のステップより大きいすべての要素に <code>hidden</code> を設定します。</p>
+<p><strong>推奨</strong> — 段階表示するすべての要素に <code>data-at</code> を付け、<code>data-steps</code> をそのスライド内の最大の <code>data-at</code> と同じ値にしてください。各要素の表示タイミングがマークアップ上に明示されるため、エディタやAIツールがスクリプトを解析せずにステップの追加や並べ替えを行えます。独自の表示ロジックを持つ資料では <code>data-at</code> を省略しても構いません。</p>
+<h3 id="キーボード操作とurlハッシュ">キーボード操作とURLハッシュ<a class="heading-anchor" href="#キーボード操作とurlハッシュ" aria-label="このセクションへのリンク: キーボード操作とURLハッシュ">#</a></h3>
+<p>OverPointとWebブラウザで同じように移動できるよう、資料のスクリプトは次の規則に従う必要があります。</p>
+<ol><li><strong>右矢印キー（必須）</strong> — 1ステップ進めます。最後のステップにいるときは、次のスライドをステップ0で開きます。</li><li><strong>左矢印キー（必須）</strong> — 1ステップ戻ります。ステップ0にいるときは、前のスライドをその最後のステップで開きます。</li><li><strong>両端で停止（必須）</strong> — 最後のスライドから最初のスライドへ循環させないでください。ループするとOverPointが資料の終端を検出できません。</li><li><strong>状態を即座に更新（必須）</strong> — トランジションのアニメーションが再生中であっても、移動が始まった時点で表示内容、<code>is-active</code>、<code>data-step</code> を同時に更新します。</li><li><strong>URLハッシュの同期（推奨）</strong> — <code>#1</code> から始まる1始まりのスライド番号を使います。読み込み時と <code>hashchange</code> 時に <code>location.hash</code> を読み取って該当スライドをステップ0で開き、スライドが変わるたびにハッシュを同期させることで、OverPointが離れたスライドへ直接ジャンプできるようになります。<code>#time-plan</code> のようなスライド <code>id</code> のハッシュにも対応すると、スライド間のリンクも機能します（ジャンプ後はスライド番号をURLに書き戻します）。</li></ol>
+<p>キーボード操作は <code>keydown</code> で処理してください。</p>
+<ul><li>OverPointは矢印キーをプログラムから再送するため、<code>event.isTrusted</code> が <code>false</code> の合成キーボードイベントも受け入れてください。</li><li>フォーム要素（<code>input</code>、<code>textarea</code>、<code>select</code>、<code>button</code>、<code>[contenteditable]</code>）、IMEの変換中（<code>event.isComposing</code>）、修飾キー付きショートカット（<code>metaKey</code>、<code>ctrlKey</code>、<code>altKey</code>）は横取りしないでください。</li><li>任意で、<code>Space</code>・<code>PageDown</code>・<code>ArrowDown</code> を次のステップ、<code>PageUp</code>・<code>ArrowUp</code> を前のステップ、<code>Home</code>／<code>End</code> を先頭と末尾の位置に割り当てることができます。</li></ul>
+<h3 id="次の表示プレビューの動作">次の表示プレビューの動作<a class="heading-anchor" href="#次の表示プレビューの動作" aria-label="このセクションへのリンク: 次の表示プレビューの動作">#</a></h3>
+<p>OverPointの<strong>次のスライド</strong>プレビューには、右矢印キーを1回押した結果が表示されます。3枚構成の<a href="../../examples/starter.html">スターター資料</a>（表紙、2ステップの本編スライド、結びのスライド）における全5位置は次のとおりです。</p>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>現在の画面</th><th>次の表示プレビュー</th></tr></thead><tbody><tr><td>スライド1</td><td>表紙</td><td>スライド2の問いかけと導入</td></tr><tr><td>スライド2（0/2）</td><td>問いかけと導入</td><td>「最初の5分」が表示された状態</td></tr><tr><td>スライド2（1/2）</td><td>「最初の5分」まで表示</td><td>「次の15分」も表示された状態</td></tr><tr><td>スライド2（2/2）</td><td>両方の時間枠が表示された状態</td><td>スライド3（結びのスライド）</td></tr><tr><td>スライド3</td><td>結びのスライド</td><td>最後のスライドである旨の案内</td></tr></tbody></table></div>
+<h2 id="3-発表者ノート">3. 発表者ノート<a class="heading-anchor" href="#3-発表者ノート" aria-label="このセクションへのリンク: 3. 発表者ノート">#</a></h2>
+<h3 id="記述ルール">記述ルール<a class="heading-anchor" href="#記述ルール" aria-label="このセクションへのリンク: 記述ルール">#</a></h3>
+<p>発表者ノートはスライド単位で紐付き、そのスライド内のどのステップでも同じ内容が表示されます。</p>
+<ul><li><strong>必須</strong> — ノートはスライド内の単一の <code>&lt;aside class="notes"&gt;</code> に入れます。ノートがないときは要素自体を省略してください（OverPointで初めてノートを入力すると自動的に作成されます）。</li><li><strong>必須</strong> — あとからエディタで追加されるノートにも効くよう、以下のCSS規則でブラウザおよび聴衆画面からノートを非表示にします。</li><li><strong>推奨</strong> — 手書きでノートを記述する際は <code>hidden</code> 属性も付けてください。1行ならプレーンテキスト、改行には <code>&lt;br&gt;</code>、段落には <code>&lt;p&gt;</code> を使います（HTMLソース内の生の改行はスペースに畳み込まれます）。OverPointは、スタイルシートに <code>aside { display: block !important }</code> のような規則があったとしても、<code>hidden</code> が付いたノートをすべてのスライド表示から確実に隠します。</li></ul>
+<div class="code-block"><div class="code-bar"><span class="code-lang">CSS</span><button type="button" class="copy-code">コピー</button></div><pre><code>.notes { display: none !important; }</code></pre></div>
+<p>発表者ビューでは、セクション1の例のノートは次のように2段落・3行として表示されます。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Text</span><button type="button" class="copy-code">コピー</button></div><pre><code>時間をどう配分するかチームに問いかける。
+答えを聞いてから最初のステップを表示する。
+
+2つ目のステップで、誰が決定の責任者になるか確認する。</code></pre></div>
+<h3 id="編集の保存と共有">編集の保存と共有<a class="heading-anchor" href="#編集の保存と共有" aria-label="このセクションへのリンク: 編集の保存と共有">#</a></h3>
+<ul><li><strong>編集の保存</strong> — OverPointは編集されたノートの本文をプレーンテキストから再構築します。1行の場合はエスケープされたテキストになり、複数行の場合は <code>&lt;p&gt;</code> と <code>&lt;br&gt;</code> が使われます。リストの箇条書きを表示することはできますが、ノートを編集すると元のリストタグ、リンク、インライン装飾は失われる場合があります。</li><li><strong>資料の共有</strong> — 非表示のノートもファイルのソース内には残っています。<code>.html</code> のコピーを聴衆に配布したりWeb上に公開したりする前には、コピーを作って非公開のノートを削除してください。</li></ul>
+<h2 id="4-ランタイムとソース編集">4. ランタイムとソース編集<a class="heading-anchor" href="#4-ランタイムとソース編集" aria-label="このセクションへのリンク: 4. ランタイムとソース編集">#</a></h2>
+<h3 id="3つのビューと同期">3つのビューと同期<a class="heading-anchor" href="#3つのビューと同期" aria-label="このセクションへのリンク: 3つのビューと同期">#</a></h3>
+<p>OverPointは同じOPHTML文書を <strong>発表者（presenter）</strong>、<strong>聴衆（audience）</strong>、<strong>次の表示プレビュー（next）</strong> の3つのWebビューに読み込みます。3つのビューすべてでスライドの枚数と順序が常に一致するようにしてください。</p>
+<ul><li><strong>レイアウトとアスペクト比</strong> — スターター資料は必要に応じて余白を取りながら16∶9のステージをウインドウ内に収めますが、どのアスペクト比でも動作します。エディタオブジェクトがスライドに正しく固定されるよう、各スライドにはステージ全体を占める <code>position: relative</code> または <code>position: absolute</code> を指定してください。</li><li><strong>レスポンシブな拡大・縮小</strong> — どのウインドウサイズでもスライド内の要素の比率が保たれるようにします。ステージの <code>font-size</code> をビューポート単位（16∶9なら <code>min(1vw, 1.77778vh)</code>）で指定して内部を <code>em</code> で組むか、固定 <code>px</code> のステージ全体を1つの単位として拡大・縮小します。</li><li><strong>決定的な描画とポインタ同期</strong> — 現在時刻やシード値のない乱数によってスライドの順序や構造が変わらないようにしてください。両方の画面に反映させたいインタラクティブな効果には、CSSの <code>:hover</code> だけに頼らずJavaScriptでポインタイベントを処理してください。</li><li><strong>メディアとプレビューのアニメーション</strong> — 音声は聴衆用ビューからのみ再生され、発表者用と次の表示プレビューは自動的にミュートされます。次の表示プレビューでは、画面が落ち着いて見えるようトランジションや無限ループのアニメーションが静止した状態で表示されます。</li><li><strong>ソースとの対応と編集可能性</strong> — すべてのスライドの開始タグと終了タグをファイル内に直接記述してください。実行時にスライドを動的に生成・削除・並べ替えすると、エディタがスライドとソースを対応付けられなくなります（グラフや動的ウィジェットの更新は既存のスライド内部で行ってください）。編集内容の保存には書き込み可能なローカルのUTF-8ファイルが必要で、WebのURLは発表専用で開きます。アプリ内のAIエディタはHTMLファイル単体のコピーに対して動作するため、AIに編集させたいCSSやJavaScriptはそのファイル内に含めてください。</li></ul>
+<h3 id="エディタオブジェクト">エディタオブジェクト<a class="heading-anchor" href="#エディタオブジェクト" aria-label="このセクションへのリンク: エディタオブジェクト">#</a></h3>
+<p>エディタオブジェクトとは、OverPointがスライド内に配置し、次の2つの属性を使ってソースファイル上で追跡する要素です。</p>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>意味</th></tr></thead><tbody><tr><td><code>data-overpoint</code></td><td>オブジェクトの種類。バージョン1.0では <code>text</code>（テキストボックス）、<code>picture</code>（埋め込み画像）、<code>image</code>（あとで追加する画像の説明を書くプレースホルダ）を定義しています。将来のバージョンで種類が増える可能性があります。</td></tr><tr><td><code>data-overpoint-id</code></td><td>ソース内でオブジェクトを再び特定するための、文書全体で一意な識別子。</td></tr></tbody></table></div>
+<p>OverPointはエディタオブジェクトをスライド内で絶対配置し、<code>style</code> 属性に <code>left</code>、<code>top</code>、<code>width</code> をパーセンテージで記録します。<code>image</code> プレースホルダでは <code>height</code> もパーセンテージで記録します。</p>
+<ul><li><strong>文字サイズ</strong> — 新しいテキストボックスやプレースホルダはスライドの本文サイズで作成されます。同じサイズになる場合は資料側の <code>p</code> または <code>li</code> の宣言（たとえば <code>2.25em</code>、<code>2.1vw</code>、またはステージ全体を拡大・縮小する資料での <code>40px</code> など）を再利用します。それ以外の場合、文字がウインドウサイズに連動する資料では <code>em</code> を、固定サイズの資料でのみ <code>px</code> を使います。</li><li><strong>画像（<code>picture</code>）</strong> — 資料が単一ファイルに保たれるよう、<code>src</code> が <code>data:</code> URLになった1つの <code>&lt;img&gt;</code> を含みます。高さは幅に合わせて自動的に決まります。</li><li><strong>見出し</strong> — テキストボックスは見出し要素にすることもできます。OverPointが新規スライドに追加するタイトルは <code>&lt;h2&gt;</code>（または他のスライドで使われている見出しレベル）であり、同時に <code>data-overpoint="text"</code> オブジェクトでもあります。</li><li><strong>追加プロパティと保持ルール</strong> — 種類固有のプロパティはその要素の <code>data-overpoint-…</code> 属性に格納します。これらの属性はエディタオブジェクト専用として扱い、編集時にはIDと位置を保持し、複製時には新しい一意のIDを割り当て、<code>image</code> プレースホルダを完成した要素に置き換える際は <code>data-overpoint*</code> 属性を取り除いてください。OverPointが認識できないオブジェクト種類に出会った場合は、描画はそのまま行い、直接編集を無効にしてソースをそのまま保持します。</li></ul>
+<h3 id="スライドの追加と削除">スライドの追加と削除<a class="heading-anchor" href="#スライドの追加と削除" aria-label="このセクションへのリンク: スライドの追加と削除">#</a></h3>
+<ul><li><strong>スライドの追加</strong> — OverPointは現在のスライドの直後に新しいスライドを挿入します。資料のCSSとスクリプトに認識されるよう、現在のスライドのタグとファイル内の全スライドに共通するクラス（<code>is-active</code> を除く）を引き継ぎ、一意の <code>slide-N</code> の <code>id</code> とタイトル用の <code>text</code> オブジェクトを付与してから資料を再読み込みします（多くのスクリプトが読み込み時にスライド数を数えるためです）。新しい要素がスライドとして認識されなかった場合、OverPointはファイルを変更せず理由を報告します。</li><li><strong>スライドの削除</strong> — スライド要素とその直前の改行を削除します。最後の1枚に残ったスライドは削除できません。削除したスライドがファイル内で唯一の <code>is-active</code> を持っていた場合、起動時に必ず1枚だけがアクティブになるよう次のスライド（末尾なら前のスライド）へ <code>is-active</code> を移してから再読み込みします。</li><li><strong>新規資料のテンプレート</strong> — <strong>ファイル → 新規</strong> は、編集可能なタイトルとサブタイトルのテキストボックスを備えた表紙スライド、見出しと本文の基本スタイルシート、およびセクション2のナビゲーションスクリプトを含む最小構成のOPHTML 1.0資料を作成します。</li></ul>
+<h2 id="5-拡張性とバージョニング">5. 拡張性とバージョニング<a class="heading-anchor" href="#5-拡張性とバージョニング" aria-label="このセクションへのリンク: 5. 拡張性とバージョニング">#</a></h2>
+<p>以下の規則は、今日作成されたOPHTML資料が将来のバージョンでも有効であり続け、現在のOverPointでも将来のバージョン向けに書かれた資料を発表できるようにするためのものです。OverPoint本体、資料の作成者、AIエディタを含むすべての編集ツールに適用されます。</p>
+<h3 id="予約済みの名前">予約済みの名前<a class="heading-anchor" href="#予約済みの名前" aria-label="このセクションへのリンク: 予約済みの名前">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>OPHTMLでの予約対象</th><th>1.0での用途</th></tr></thead><tbody><tr><td><code>data-overpoint</code> および <code>data-overpoint-</code> で始まるすべての属性</td><td><code>data-overpoint</code>、<code>data-overpoint-id</code>、<code>data-overpoint-version</code></td></tr><tr><td>グローバルな <code>window.OverPointDeck</code></td><td><a href="#6-カスタムスライドエンジンapi">カスタムスライドエンジンAPI</a></td></tr><tr><td><code>__overpoint</code> または <code>__OVERPOINT</code> で始まるグローバル変数、および <code>overpoint-…</code> という名前の要素</td><td>資料の表示中に注入されるランタイムオブジェクト（ファイルには保存されません）</td></tr></tbody></table></div>
+<p>1.0で導入された短い名前（<code>slide</code>、<code>is-active</code>、<code>notes</code> クラスと、<code>data-title</code>、<code>data-section</code>、<code>data-steps</code>、<code>data-step</code>、<code>data-at</code> 属性）は今後も変わりません。<strong>1.0より後に追加される名前はすべて <code>data-overpoint-</code> で始まります。</strong> 将来のバージョンがそれ以外のクラスや属性に意味を与えることはないため、他の名前は独自のマークアップに自由に使えます（カスタムデータには <code>data-acme-…</code> のような独自の接頭辞を選んでください）。</p>
+<h3 id="属性のスコープ">属性のスコープ<a class="heading-anchor" href="#属性のスコープ" aria-label="このセクションへのリンク: 属性のスコープ">#</a></h3>
+<p>すべてのOPHTML属性は、対象となる要素自身に3つのスコープで付与されます。</p>
+<div class="table-wrap"><table><thead><tr><th>スコープ</th><th>対象要素</th><th>1.0での定義</th></tr></thead><tbody><tr><td>資料全体</td><td><code>&lt;html&gt;</code></td><td><code>data-overpoint-version</code></td></tr><tr><td>スライド</td><td>スライド要素</td><td><code>id</code>、<code>data-title</code>、<code>data-section</code>、<code>data-steps</code>、<code>data-step</code></td></tr><tr><td>オブジェクト／要素</td><td>スライド内の要素</td><td><code>data-at</code>、<code>data-overpoint</code>、<code>data-overpoint-id</code></td></tr></tbody></table></div>
+<p>将来のバージョンでは、これら3つのスコープのいずれかに属性を追加するか、新しい<a href="#エディタオブジェクト">エディタオブジェクト</a>の種類を導入することでOPHTMLを拡張します。属性値はプレーンテキストの整数、キーワード、または短い文字列とし、真偽値のスイッチは <code>hidden</code> と同じく属性の有無で表します。</p>
+<h3 id="未知の名前">未知の名前<a class="heading-anchor" href="#未知の名前" aria-label="このセクションへのリンク: 未知の名前">#</a></h3>
+<ul><li><strong>読み込み時</strong> — 未知の <code>data-overpoint-…</code> 属性、属性値、オブジェクト種類は無視します。認識できない拡張があることを理由に資料を拒否してはなりません。</li><li><strong>編集時</strong> — 認識できない属性やオブジェクトはそのまま保持します。スライドの並べ替えやコピー時には属性も要素と一緒に移動し、コピー先では <code>id</code> と <code>data-overpoint-id</code> だけを新しく振り直します。</li><li><strong>資料のスクリプト</strong> — DOM上の <code>data-overpoint-…</code> 属性は書き換えないでください。資料のスクリプトが更新する属性は <code>data-step</code> のみです。</li></ul>
+<h3 id="バージョン規則">バージョン規則<a class="heading-anchor" href="#バージョン規則" aria-label="このセクションへのリンク: バージョン規則">#</a></h3>
+<p><code>data-overpoint-version</code> には、対象とするOPHTML仕様のバージョンを <code>major.minor</code> 形式で記録します。</p>
+<ul><li><strong>マイナーバージョン（minor）</strong> — 既存の規則を保ったまま、予約済み名前空間内の名前、値、オブジェクト種類を追加できます。1.0の資料は有効な1.xの資料でもあり、1.0のリーダーは追加部分を無視して1.xの資料を発表できます。</li><li><strong>メジャーバージョン（major）</strong> — 既存の規則の意味が変更される場合があります。より大きいメジャーバージョンの資料であっても、リーダーは<a href="#7-既存の資料との互換性">セクション7</a>のフォールバック検出順序を使って開きます。</li><li><strong>バージョン未指定</strong> — 同じくフォールバック検出順序に従って読み込みます。</li></ul>
+<p>OverPointは <code>data-overpoint-version</code> を読み取ってアプリ内のAIエディタに渡します。現時点ではバージョンによって読み込み動作を分岐させていません。</p>
+<h2 id="6-カスタムスライドエンジンapi">6. カスタムスライドエンジンAPI<a class="heading-anchor" href="#6-カスタムスライドエンジンapi" aria-label="このセクションへのリンク: 6. カスタムスライドエンジンAPI">#</a></h2>
+<p>Canvas、WebGL、または標準的な <code>.slide</code> セクションを使わない独自のJavaScriptフレームワークで構築された資料は、<a href="../../examples/api.html"><code>api.html</code></a> の例のように <code>window.OverPointDeck</code> を公開できます。必要な関数だけを実装すればよく、通常の <code>.slide</code> 資料ではこのオブジェクト自体を完全に省略できます。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-code">コピー</button></div><pre><code>window.OverPointDeck = {
+  count: () =&gt; 24,                                // 総スライド数
+  state: () =&gt; ({ index: 3, step: 1, steps: 7 }), // 4枚目のスライド、7ステップ中のステップ1
+  goto: (index, step) =&gt; { /* 指定されたスライドとステップへ移動 */ },
+  next: () =&gt; { /* 1ステップ進む */ },
+  prev: () =&gt; { /* 1ステップ戻る */ },
+  title: index =&gt; 'スライドのタイトル',
+  notes: index =&gt; '発表者ノート',
+};</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>関数</th><th>仕様</th></tr></thead><tbody><tr><td><code>count()</code></td><td>総スライド数を返します。省略された場合、OverPointは <code>state().count</code> を確認し、それもなければHTML内のスライド要素数を数えます。</td></tr><tr><td><code>state()</code></td><td><code>{ index, step, steps }</code> を同期的に返します。スライドの <code>index</code> は <strong>0始まり</strong>、<code>step</code> は現在のステップ、<code>steps</code> は追加表示の総数です。<code>state()</code> を実装する場合は3つのフィールドをすべて返してください。</td></tr><tr><td><code>goto(index, step)</code></td><td>指定されたスライドとステップへジャンプします。たとえば <code>goto(1, 2)</code> は2枚目のスライドのステップ2を選択します。</td></tr><tr><td><code>next()</code>、<code>prev()</code></td><td>セクション2の規則に従って1ステップ前または後ろへ移動します。</td></tr><tr><td><code>title(index)</code>、<code>notes(index)</code></td><td>スライドのタイトルまたは発表者ノートを文字列で返します。</td></tr></tbody></table></div>
+<ul><li><strong>非同期の移動</strong> — <code>goto()</code>、<code>next()</code>、<code>prev()</code> が非同期に動作する場合は、<code>state()</code> が新しい位置を返すようになった時点で解決されるPromiseを返してください。次の表示プレビューはそのPromiseが完了するのを待機します。</li><li><strong>前方互換性</strong> — OverPointはオブジェクト上に定義されている関数だけを呼び出すため、将来のバージョンで任意のメソッドが追加されても既存の資料は壊れません。想定外の引数は無視してください。OverPoint側も戻り値に含まれる未知のフィールドは無視します。</li><li><strong>ソース編集</strong> — 直接ソースを編集して保存するには、引き続きHTMLファイル内に対応するスライド要素が必要です。</li></ul>
+<h2 id="7-既存の資料との互換性">7. 既存の資料との互換性<a class="heading-anchor" href="#7-既存の資料との互換性" aria-label="このセクションへのリンク: 7. 既存の資料との互換性">#</a></h2>
+<h3 id="検出順序">検出順序<a class="heading-anchor" href="#検出順序" aria-label="このセクションへのリンク: 検出順序">#</a></h3>
+<p>OverPointは、他のHTMLプレゼンテーションツール（Reveal.jsやSwiperなど）向けに作成された資料も認識します。以下の表はその探索順序を示しており、同じ項目が複数の場所で定義されている場合は先に一致したものが優先されます。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>OverPointの読み取り順序</th></tr></thead><tbody><tr><td>スライド</td><td><code>.reveal .slides &gt; section</code> → <code>.slide</code> → <code>[data-slide]</code> → <code>.swiper-slide</code> → 一般的な <code>section</code> レイアウト（<code>main &gt; section</code> など）の順に確認します。最初に一致したセレクタを使い、最も外側の要素だけを数えます。<code>.slide</code> と <code>[data-slide]</code> は1枚以上、それ以外は2枚以上の一致が必要です。</td></tr><tr><td>現在のスライド</td><td>アクティブ状態を示すクラス（<code>is-active</code>、<code>active</code>、<code>present</code>、<code>current</code> など）を持つ単一のスライドを探します。見つからない場合は、ビューポート内で最も広い表示面積を占めるスライドを推定します。</td></tr><tr><td>タイトル</td><td><code>OverPointDeck.title(i)</code> → 空でない <code>data-title</code> → 文書順で最初の <code>h1</code>、<code>h2</code>、または <code>h3</code> → <code>aria-label</code>。いずれも空の場合はスライド番号になります。</td></tr><tr><td>セクションラベル</td><td><code>data-sec</code> → <code>data-section</code></td></tr><tr><td>発表者ノート</td><td><code>OverPointDeck.notes(i)</code> → スライド上の空でない <code>data-notes</code> → スライド内のノート要素（<code>.notes</code>、<code>.speaker-notes</code>、<code>.speakernotes</code>、<code>[data-speaker-notes]</code>、<code>[role="note"]</code>）。</td></tr><tr><td>ステップ</td><td><code>data-step</code> がない場合は <code>.fragment.visible</code> の数を現在のステップとして数えます。<code>data-steps</code> もない場合は <code>.fragment</code> の数を総ステップ数とします。</td></tr><tr><td>仕様バージョン</td><td><code>&lt;html&gt;</code> の <code>data-overpoint-version</code> を読み取ります（任意の値を受け入れます）。</td></tr><tr><td>旧名称</td><td><code>data-webpoint</code>、<code>data-webpoint-id</code>、<code>data-webpoint-version</code>、<code>WebPointDeck</code> を <code>data-overpoint</code> および <code>OverPointDeck</code> と同じものとして読み取ります。</td></tr></tbody></table></div>
+<h3 id="ノートを編集できない場合">ノートを編集できない場合<a class="heading-anchor" href="#ノートを編集できない場合" aria-label="このセクションへのリンク: ノートを編集できない場合">#</a></h3>
+<p>発表者ビューに発表者ノートは表示されるものの直接編集できない場合は、次の原因を確認してください。</p>
+<ul><li>資料が <code>OverPointDeck.notes(i)</code> を定義している。ノートがプログラムから供給されるため、直接編集は無効になります。</li><li>1枚のスライドに複数のノート要素が含まれている。OverPointはそれらをまとめて読み取れますが、どの要素を書き換えるべきか判断できないため編集を無効にします。</li><li>描画されているノートとファイル内の該当スライドのノートが一致していない（実行時にスクリプトがノートを書き換えている場合や、<code>id</code> 属性のないスライドを並べ替えている場合など）。</li></ul>
+<p>直接編集を有効にするには、スライドごとに1つの <code>&lt;aside class="notes" hidden&gt;</code> にノートをまとめ、競合する <code>data-notes</code> 属性や <code>notes(i)</code> 関数を削除してください。</p>
+<h3 id="webpointで作成された資料">WebPointで作成された資料<a class="heading-anchor" href="#webpointで作成された資料" aria-label="このセクションへのリンク: WebPointで作成された資料">#</a></h3>
+<p>OverPointはバージョン0.1.1まで <strong>WebPoint</strong> という名称で、仕様の属性やオブジェクトも <code>data-webpoint</code> および <code>WebPointDeck</code> で始まっていました。既存の資料を変更する必要はありません。OverPointは既存のオブジェクトの旧属性名をそのまま残し、新しく追加するオブジェクトに <code>data-overpoint</code> を使うため、1つのファイル内で両方が共存できます。新規に作成する資料では常に <code>data-overpoint</code> と <code>OverPointDeck</code> を使ってください。<code>OverPointDeck</code> と <code>WebPointDeck</code> の両方が存在する場合は <code>OverPointDeck</code> が優先されます。</p>
+<h2 id="8-チェックリストとaiプロンプト">8. チェックリストとAIプロンプト<a class="heading-anchor" href="#8-チェックリストとaiプロンプト" aria-label="このセクションへのリンク: 8. チェックリストとAIプロンプト">#</a></h2>
+<h3 id="事前チェックリスト">事前チェックリスト<a class="heading-anchor" href="#事前チェックリスト" aria-label="このセクションへのリンク: 事前チェックリスト">#</a></h3>
+<ul class="task-list"><li><label><input type="checkbox"><span>Webブラウザでファイルを開き、最初のスライドだけが表示され、左右の矢印キーがどちらも動作することを確認する。</span></label></li><li><label><input type="checkbox"><span>OverPointのスライド一覧に正しいスライド数、順序、タイトル、セクションラベルが表示されることを確認する。</span></label></li><li><label><input type="checkbox"><span>すべてのスライドの <code>id</code> が一意であり、各スライドの <code>data-steps</code> が最大の <code>data-at</code> と一致していることを確認する。</span></label></li><li><label><input type="checkbox"><span>一覧からスライドを選び（ステップ0で開く）、段階表示のあるスライドを最後まで進めて次のスライドに入ったあと、左矢印キーで前のスライドの最終ステップに戻ることを確認する。</span></label></li><li><label><input type="checkbox"><span>次の表示プレビューが右矢印キーを1回押した結果と一致し、資料の両端で移動が止まることを確認する。</span></label></li><li><label><input type="checkbox"><span>発表者ノートが現在のスライドと一致し、聴衆側の画面とWebブラウザでは非表示になっていることを確認する。</span></label></li><li><label><input type="checkbox"><span>コピーしたファイルで既存のノートを編集し、ノートのないスライドにもノートを追加して保存・再読み込みし、改行と段落が保たれることを確認する。</span></label></li><li><label><input type="checkbox"><span>テキストボックスを追加してウインドウサイズを変更し、相対位置とスケールが保たれることを確認する。</span></label></li><li><label><input type="checkbox"><span>外部共有用の <code>.html</code> コピーから非公開の発表者ノートを削除する。</span></label></li></ul>
+<h3 id="外部aiツール用プロンプト">外部AIツール用プロンプト<a class="heading-anchor" href="#外部aiツール用プロンプト" aria-label="このセクションへのリンク: 外部AIツール用プロンプト">#</a></h3>
+<p>OverPoint内では、<strong>⌘K</strong> を押すと内蔵のAIパネルで直接編集できます。外部のAIツール（ChatGPTやClaudeなど）でOPHTML資料を生成する場合は、<a href="../../examples/starter.html">スターター資料</a>を添付し、テーマと想定聴衆を伝えたうえで、次のプロンプトを添えてください。</p>
+<blockquote><p>添付のスターター資料の構造とナビゲーションスクリプトを使い、OPHTML 1.0に準拠した単一のUTF-8 HTMLファイルを作成してください。<code>&lt;html&gt;</code> には <code>data-overpoint-version="1.0"</code> を残し、CSSとJavaScriptはすべてファイル内にインラインで記述してください。各スライドは一意の <code>id</code> を持つ <code>&lt;section class="slide"&gt;</code> としてソースに直接記述し、現在のスライド1枚だけに <code>is-active</code> を付けてください。各スライドにタイトルを付け、発表者ノートはスライドごとに1つの <code>&lt;aside class="notes" hidden&gt;</code> に入れ、CSS（<code>.notes { display: none !important; }</code>）でも非表示にしてください。追加表示の総数は <code>data-steps</code>、各要素が表示されるステップは <code>data-at</code>、0始まりの現在ステップは <code>data-step</code> に記録してください。左右の矢印キーで1ステップずつ移動して両端で停止し、<code>#1</code> 始まりのURLハッシュリンクに対応させてください。スターター資料にあるもの以外の <code>data-overpoint*</code> 属性は追加せず、ファイル単体でWebブラウザ上で動作するようにしてください。</p></blockquote>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../guide/"><span class="pager-label">前へ</span><span class="pager-title">← ユーザーガイド</span></a>
+          <a class="pager-next" href="../releases/"><span class="pager-label">次へ</span><span class="pager-title">リリースノート →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">ユーザーガイド</a>
+      <a href="../releases/">リリースノート</a>
+      <a class="external" href="https://github.com/OverPointApp/overpointapp.github.io/issues" target="_blank" rel="noopener">問題を報告<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#external"></use></svg></a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>お問い合わせ</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

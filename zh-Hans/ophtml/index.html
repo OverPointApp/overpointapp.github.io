@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPHTML 规范 — OverPoint</title>
+  <meta name="description" content="支持编辑与交互的 OverPoint 演示文稿格式 OPHTML 1.0 规范。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/zh-Hans/ophtml/">
+  <meta property="og:title" content="OPHTML 规范 — OverPoint">
+  <meta property="og:description" content="支持编辑与交互的 OverPoint 演示文稿格式 OPHTML 1.0 规范。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-zh-Hans.jpg">
+  <link rel="alternate" hreflang="en" href="../../ophtml/">
+  <link rel="alternate" hreflang="ko" href="../../ko/ophtml/">
+  <link rel="alternate" hreflang="ja" href="../../ja/ophtml/">
+  <link rel="alternate" hreflang="zh-Hans" href="./">
+  <link rel="alternate" hreflang="fr" href="../../fr/ophtml/">
+  <link rel="alternate" hreflang="de" href="../../de/ophtml/">
+  <link rel="alternate" hreflang="x-default" href="../../ophtml/">
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="../#features">与 AI 共创</a>
+        <a href="../guide/">使用指南</a>
+        <a href="../releases/0.2.2/">发行说明</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="语言 · 简体中文"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>简体中文</summary>
+        <div>
+          <a href="../../ophtml/" hreflang="en" lang="en">English</a>
+          <a href="../../ko/ophtml/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../ja/ophtml/" hreflang="ja" lang="ja">日本語</a>
+          <a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../../fr/ophtml/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../de/ophtml/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../">首页</a><span class="sep" aria-hidden="true">/</span><span>OPHTML 规范</span></div>
+        <h1>OPHTML 规范</h1>
+        <p class="doc-lead"><strong>OPHTML</strong> 是 OverPoint 基于 HTML 的演示文稿格式。每份演示文稿都是单个 UTF-8 HTML 文件（<code>.ophtml</code>），既可在 macOS 上的 OverPoint 中打开，也能在存储或复制为 <code>.html</code> 后直接在任何网页浏览器中运行。</p>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="文档">
+        <div class="side-group">
+          <p class="side-heading">文档</p>
+          <ul class="side-nav">
+            <li><a href="../guide/">使用指南</a></li>
+            <li><a href="./" aria-current="page">OPHTML 规范</a></li>
+            <li><a href="../releases/">发行说明</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">本页目录</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#1-文件与文档结构">1. 文件与文档结构</a></li>
+          <li class="level-3"><a href="#文件与元数据">文件与元数据</a></li>
+          <li class="level-3"><a href="#幻灯片结构">幻灯片结构</a></li>
+          <li class="level-2"><a href="#2-步骤与导航">2. 步骤与导航</a></li>
+          <li class="level-3"><a href="#步骤属性">步骤属性</a></li>
+          <li class="level-3"><a href="#键盘导航与-url-哈希">键盘导航与 URL 哈希</a></li>
+          <li class="level-3"><a href="#下一步预览行为">下一步预览行为</a></li>
+          <li class="level-2"><a href="#3-演讲者备注">3. 演讲者备注</a></li>
+          <li class="level-3"><a href="#编写规则">编写规则</a></li>
+          <li class="level-3"><a href="#编辑存储与分享">编辑存储与分享</a></li>
+          <li class="level-2"><a href="#4-运行环境与源代码编辑">4. 运行环境与源代码编辑</a></li>
+          <li class="level-3"><a href="#三视图与同步">三视图与同步</a></li>
+          <li class="level-3"><a href="#编辑器对象">编辑器对象</a></li>
+          <li class="level-3"><a href="#添加与删除幻灯片">添加与删除幻灯片</a></li>
+          <li class="level-2"><a href="#5-可扩展性与版本控制">5. 可扩展性与版本控制</a></li>
+          <li class="level-3"><a href="#保留名称">保留名称</a></li>
+          <li class="level-3"><a href="#属性作用域">属性作用域</a></li>
+          <li class="level-3"><a href="#未知名称处理">未知名称处理</a></li>
+          <li class="level-3"><a href="#版本规则">版本规则</a></li>
+          <li class="level-2"><a href="#6-自定义幻灯片引擎-api">6. 自定义幻灯片引擎 API</a></li>
+          <li class="level-2"><a href="#7-与现有演示文稿的兼容性">7. 与现有演示文稿的兼容性</a></li>
+          <li class="level-3"><a href="#识别优先级">识别优先级</a></li>
+          <li class="level-3"><a href="#无法直接编辑备注的情况">无法直接编辑备注的情况</a></li>
+          <li class="level-3"><a href="#使用-webpoint-制作的演示文稿">使用 WebPoint 制作的演示文稿</a></li>
+          <li class="level-2"><a href="#8-检查清单与-ai-提示词">8. 检查清单与 AI 提示词</a></li>
+          <li class="level-3"><a href="#放映前检查清单">放映前检查清单</a></li>
+          <li class="level-3"><a href="#面向外部-ai-工具的提示词">面向外部 AI 工具的提示词</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../guide/">使用指南</a>
+            <a href="./" aria-current="page">OPHTML 规范</a>
+            <a href="../releases/">发行说明</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>本页目录<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#1-文件与文档结构">1. 文件与文档结构</a></li>
+          <li class="level-3"><a href="#文件与元数据">文件与元数据</a></li>
+          <li class="level-3"><a href="#幻灯片结构">幻灯片结构</a></li>
+          <li class="level-2"><a href="#2-步骤与导航">2. 步骤与导航</a></li>
+          <li class="level-3"><a href="#步骤属性">步骤属性</a></li>
+          <li class="level-3"><a href="#键盘导航与-url-哈希">键盘导航与 URL 哈希</a></li>
+          <li class="level-3"><a href="#下一步预览行为">下一步预览行为</a></li>
+          <li class="level-2"><a href="#3-演讲者备注">3. 演讲者备注</a></li>
+          <li class="level-3"><a href="#编写规则">编写规则</a></li>
+          <li class="level-3"><a href="#编辑存储与分享">编辑存储与分享</a></li>
+          <li class="level-2"><a href="#4-运行环境与源代码编辑">4. 运行环境与源代码编辑</a></li>
+          <li class="level-3"><a href="#三视图与同步">三视图与同步</a></li>
+          <li class="level-3"><a href="#编辑器对象">编辑器对象</a></li>
+          <li class="level-3"><a href="#添加与删除幻灯片">添加与删除幻灯片</a></li>
+          <li class="level-2"><a href="#5-可扩展性与版本控制">5. 可扩展性与版本控制</a></li>
+          <li class="level-3"><a href="#保留名称">保留名称</a></li>
+          <li class="level-3"><a href="#属性作用域">属性作用域</a></li>
+          <li class="level-3"><a href="#未知名称处理">未知名称处理</a></li>
+          <li class="level-3"><a href="#版本规则">版本规则</a></li>
+          <li class="level-2"><a href="#6-自定义幻灯片引擎-api">6. 自定义幻灯片引擎 API</a></li>
+          <li class="level-2"><a href="#7-与现有演示文稿的兼容性">7. 与现有演示文稿的兼容性</a></li>
+          <li class="level-3"><a href="#识别优先级">识别优先级</a></li>
+          <li class="level-3"><a href="#无法直接编辑备注的情况">无法直接编辑备注的情况</a></li>
+          <li class="level-3"><a href="#使用-webpoint-制作的演示文稿">使用 WebPoint 制作的演示文稿</a></li>
+          <li class="level-2"><a href="#8-检查清单与-ai-提示词">8. 检查清单与 AI 提示词</a></li>
+          <li class="level-3"><a href="#放映前检查清单">放映前检查清单</a></li>
+          <li class="level-3"><a href="#面向外部-ai-工具的提示词">面向外部 AI 工具的提示词</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<p><strong>草案 1.0</strong> · <a href="../../examples/starter.html">入门示例</a> · <a href="../../examples/demo.html">交互示例</a> · <a href="../../examples/api.html">JavaScript API 示例</a></p>
+<p>文档内的标准 HTML、CSS 和 JavaScript 负责处理排版、动画、3D 图形、视频、音频、翻页导航与逐步展示。OPHTML 规范定义了最精简的约定，供 OverPoint 与 AI 工具准确识别幻灯片、步骤、演讲者备注和编辑器对象，并将编辑更改安全地写回源文件。</p>
+<ul><li><strong>快速开始</strong> — 复制 <a href="../../examples/starter.html"><code>starter.html</code></a>，然后在 <code>&lt;main&gt;</code> 内复制或调整完整的 <code>&lt;section&gt;</code> 元素顺序。内置脚本会自动同步页码和幻灯片总数。你也可以在 OverPoint 中选取<strong>文件 → 新建</strong>来创建空白的 OPHTML 1.0 演示文稿。</li><li><strong>规则级别</strong> — <strong>必需</strong>规则定义了新建且可编辑的 OPHTML 演示文稿必须满足的要求；<strong>推荐</strong>做法能让翻页导航、手动编辑和 AI 修改更加可靠；<strong>可选</strong>属性在需要时提供补充元数据。</li><li><strong>兼容性与演进</strong> — OverPoint 也会尽最大努力打开<a href="#7-与现有演示文稿的兼容性">现有 HTML 演示文稿</a>，载入文件时不会强制要求满足所有规则。请遵循<a href="#5-可扩展性与版本控制">第 5 节</a>的扩展规则，确保今天编写的演示文稿在后续版本中持续有效。</li></ul>
+<h2 id="1-文件与文档结构">1. 文件与文档结构<a class="heading-anchor" href="#1-文件与文档结构" aria-label="本节链接: 1. 文件与文档结构">#</a></h2>
+<h3 id="文件与元数据">文件与元数据<a class="heading-anchor" href="#文件与元数据" aria-label="本节链接: 文件与元数据">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>级别</th><th>项目</th><th>规则</th></tr></thead><tbody><tr><td>必需</td><td>文件</td><td>保存为 UTF-8 编码的 HTML 文档。新建演示文稿默认使用 <code>.ophtml</code>，在访达（Finder）中双击即可用 OverPoint 打开。OverPoint 也支持打开 <code>.html</code>、<code>.htm</code> 和 <code>.xhtml</code>。如需直接在浏览器中查看，请存储或分享 <code>.html</code> 副本。</td></tr><tr><td>必需</td><td>文档头部</td><td>在 <code>&lt;head&gt;</code> 内包含 <code>&lt;meta charset="utf-8"&gt;</code> 和具有描述性的 <code>&lt;title&gt;</code>。</td></tr><tr><td>推荐</td><td>单文件结构</td><td>将 CSS 和 JavaScript 内联在同一个 HTML 文件中，以便演示文稿在浏览器中独立运行，并能与应用内 AI 编辑器（基于单个 HTML 副本工作）顺畅配合。</td></tr><tr><td>推荐</td><td>规范版本</td><td>在 <code>&lt;html&gt;</code> 上声明目标 OPHTML 版本，例如 <code>&lt;html lang="zh-Hans" data-overpoint-version="1.0"&gt;</code>。详见<a href="#版本规则">版本规则</a>。</td></tr></tbody></table></div>
+<h3 id="幻灯片结构">幻灯片结构<a class="heading-anchor" href="#幻灯片结构" aria-label="本节链接: 幻灯片结构">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>级别</th><th>项目</th><th>规则</th></tr></thead><tbody><tr><td>必需</td><td>幻灯片元素</td><td>按放映顺序在源代码中为每张幻灯片直接编写一个 <code>&lt;section class="slide"&gt;…&lt;/section&gt;</code>。至少包含一张幻灯片，且不要将幻灯片互相嵌套。</td></tr><tr><td>必需</td><td>当前幻灯片</td><td>初始化完成后以及每次切换后，必须有且仅有一张幻灯片带有 <code>is-active</code> 类。通过 CSS 使该幻灯片成为唯一可见且可交互的页面。</td></tr><tr><td>必需</td><td>幻灯片标题</td><td>为每张幻灯片设置标题元素（<code>h1</code>、<code>h2</code> 或 <code>h3</code>）或 <code>data-title</code>。当幻灯片列表中需要显示更简短的标签时，使用 <code>data-title</code>。</td></tr><tr><td>推荐</td><td>容器</td><td>将所有幻灯片作为单个 <code>&lt;main&gt;</code> 元素的直接子元素。</td></tr><tr><td>推荐</td><td>幻灯片标识 (<code>id</code>)</td><td>为每张幻灯片分配以字母开头且在整份文档中唯一的 <code>id</code>，并在重新排序或重命名幻灯片时保留该 <code>id</code>。内部链接（如 <code>&lt;a href="#time-plan"&gt;</code>）和源代码编辑都依赖 <code>id</code> 来保持与对应幻灯片的关联。</td></tr><tr><td>可选</td><td>章节标签</td><td>在需要在幻灯片列表标题旁显示章节标签的幻灯片上设置 <code>data-section="议程"</code> 等属性。</td></tr></tbody></table></div>
+<p>下方示例幻灯片在屏幕上渲染“这 20 分钟怎么安排？”，并在幻灯片列表的“议程”章节下显示为“时间分配”。完整的 CSS 与导航脚本可参见<a href="../../examples/starter.html">入门示例</a>。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">HTML</span><button type="button" class="copy-code">复制</button></div><pre><code>&lt;section class="slide" id="time-plan" data-section="议程" data-title="时间分配"
+         data-steps="2" data-step="0"&gt;
+  &lt;h2&gt;这 20 分钟怎么安排？&lt;/h2&gt;
+  &lt;p data-at="1" hidden&gt;前 5 分钟 — 用一句话写下要解决的问题。&lt;/p&gt;
+  &lt;p data-at="2" hidden&gt;后 15 分钟 — 对比方案，确定负责人和截止时间。&lt;/p&gt;
+  &lt;aside class="notes" hidden&gt;
+    &lt;p&gt;先问问团队会如何分配这段时间。&lt;br&gt;听完回答后再展示第一步。&lt;/p&gt;
+    &lt;p&gt;到第二步时，请一位同事负责推进这项决定。&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/section&gt;</code></pre></div>
+<p>如果符合你的设计习惯，封面幻灯片可使用 <code>h1</code>，正文幻灯片可使用 <code>h2</code>。封面页和结束页与普通幻灯片一样计入总页数。你可以自由添加 <code>cover</code> 等额外类名用于样式定制。</p>
+<h2 id="2-步骤与导航">2. 步骤与导航<a class="heading-anchor" href="#2-步骤与导航" aria-label="本节链接: 2. 步骤与导航">#</a></h2>
+<h3 id="步骤属性">步骤属性<a class="heading-anchor" href="#步骤属性" aria-label="本节链接: 步骤属性">#</a></h3>
+<p>步骤（step）用于在同一张幻灯片内逐步展示更多内容。<strong>步骤 0 是初始画面。</strong> 设置了 <code>data-steps="2"</code> 的幻灯片共有三种状态：步骤 0（初始画面）、步骤 1（第一次展示）和步骤 2（第二次展示）。</p>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>含义</th><th>设置方</th></tr></thead><tbody><tr><td><code>data-steps</code></td><td>额外逐步展示的次数 <code>N</code>。没有逐步展示的幻灯片可设为 <code>0</code> 或省略该属性。</td><td>作者</td></tr><tr><td><code>data-step</code></td><td>当前步骤，取值范围为 <code>0</code> 到 <code>N</code> 的整数。每当步骤变化时，在当前幻灯片上更新此属性。</td><td>文稿脚本</td></tr><tr><td><code>data-at</code></td><td>元素首次出现时的步骤编号。只要当前步骤大于或等于该编号，元素就保持可见。多个元素可以共享同一个步骤。</td><td>作者</td></tr></tbody></table></div>
+<p>OverPoint 通过读取 <code>data-step</code> 和 <code>data-steps</code> 来跟踪放映位置并渲染下一步预览，而元素的实际显示与隐藏由演示文稿自身的脚本控制。入门示例脚本会将所有 <code>data-at</code> 大于当前步骤的元素设为 <code>hidden</code>。</p>
+<p><strong>推荐</strong> — 为每个逐步出现的元素添加 <code>data-at</code>，并令 <code>data-steps</code> 等于该幻灯片上最大的 <code>data-at</code> 值。由于标记中显式声明了每个元素的出现步骤，编辑器和 AI 工具无需解析文稿脚本即可安全地增删或重排步骤。使用自定义展示逻辑的演示文稿可以省略 <code>data-at</code>。</p>
+<h3 id="键盘导航与-url-哈希">键盘导航与 URL 哈希<a class="heading-anchor" href="#键盘导航与-url-哈希" aria-label="本节链接: 键盘导航与 URL 哈希">#</a></h3>
+<p>文稿脚本必须遵循以下规则，以确保在 OverPoint 和网页浏览器中的导航行为完全一致：</p>
+<ol><li><strong>右方向键（必需）</strong> — 前进一步。在最后一步按右方向键时，打开下一张幻灯片的步骤 0。</li><li><strong>左方向键（必需）</strong> — 后退一步。在步骤 0 按左方向键时，打开上一张幻灯片的最后一步。</li><li><strong>首尾两端停止（必需）</strong> — 不要从最后一张幻灯片循环跳回第一张；循环跳转会导致 OverPoint 无法检测放映结束位置。</li><li><strong>立即更新状态（必需）</strong> — 切换开始时立即同步更新可见内容、<code>is-active</code> 和 <code>data-step</code>，即使视觉过渡动画仍在播放中也不例外。</li><li><strong>同步 URL 哈希（推荐）</strong> — 使用从 <code>#1</code> 开始的幻灯片页码。在页面加载和 <code>hashchange</code> 事件中读取 <code>location.hash</code>，以步骤 0 打开对应幻灯片，并在翻页时保持哈希同步，以便 OverPoint 直接跳转到较远的幻灯片。同时支持 <code>#time-plan</code> 这类幻灯片 <code>id</code> 哈希还可实现幻灯片之间的内部跳转链接（跳转后将常规页码写回 URL 即可）。</li></ol>
+<p>在 <code>keydown</code> 事件中处理键盘导航：</p>
+<ul><li>允许处理 <code>event.isTrusted</code> 为 <code>false</code> 的合成键盘事件，因为 OverPoint 会通过程序转发方向键事件。</li><li>不要拦截表单控件（<code>input</code>、<code>textarea</code>、<code>select</code>、<code>button</code>、<code>[contenteditable]</code>）、输入法组字状态（<code>event.isComposing</code>）或修饰键快捷键（<code>metaKey</code>、<code>ctrlKey</code>、<code>altKey</code>）。</li><li>可选将 <code>Space</code>、<code>PageDown</code>、<code>ArrowDown</code> 映射到下一步，将 <code>PageUp</code>、<code>ArrowUp</code> 映射到上一步，并将 <code>Home</code> / <code>End</code> 映射到首尾位置。</li></ul>
+<h3 id="下一步预览行为">下一步预览行为<a class="heading-anchor" href="#下一步预览行为" aria-label="本节链接: 下一步预览行为">#</a></h3>
+<p>OverPoint 的<strong>下一步预览</strong>展示的是按一次右方向键后的画面。以<a href="../../examples/starter.html">入门示例</a>（对应第 1 节示例内容）为例，全部五个位置的对应关系如下：</p>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>当前画面</th><th>下一步预览</th></tr></thead><tbody><tr><td>幻灯片 1</td><td>封面</td><td>幻灯片 2 的问题与引言</td></tr><tr><td>幻灯片 2 · 0/2</td><td>问题与引言</td><td>展示“前 5 分钟”内容</td></tr><tr><td>幻灯片 2 · 1/2</td><td>已展示“前 5 分钟”</td><td>继续展示“后 15 分钟”内容</td></tr><tr><td>幻灯片 2 · 2/2</td><td>两个时间段均已展示</td><td>幻灯片 3（结束页）</td></tr><tr><td>幻灯片 3</td><td>结束页</td><td>已是最后一张幻灯片提示</td></tr></tbody></table></div>
+<h2 id="3-演讲者备注">3. 演讲者备注<a class="heading-anchor" href="#3-演讲者备注" aria-label="本节链接: 3. 演讲者备注">#</a></h2>
+<h3 id="编写规则">编写规则<a class="heading-anchor" href="#编写规则" aria-label="本节链接: 编写规则">#</a></h3>
+<p>演讲者备注归属于整张幻灯片，在该幻灯片的所有步骤之间保持不变。</p>
+<ul><li><strong>必需</strong> — 将备注放在幻灯片内部的单个 <code>&lt;aside class="notes"&gt;</code> 中。没有备注时直接省略该元素；当你首次在 OverPoint 中输入备注时，应用会自动创建它。</li><li><strong>必需</strong> — 使用下方 CSS 规则在浏览器和观众视图中隐藏备注，这样编辑器后续新增的备注也会自动隐藏。</li><li><strong>推荐</strong> — 手工编写备注时同时加上 <code>hidden</code> 属性。单行内容直接写纯文本，换行使用 <code>&lt;br&gt;</code>，分段使用 <code>&lt;p&gt;</code>（HTML 源代码中的原始换行会被浏览器合并为空格）。即使样式表中存在 <code>aside { display: block !important }</code> 这类会覆盖 <code>hidden</code> 的规则，OverPoint 也会确保带有 <code>hidden</code> 标记的备注在所有幻灯片视图中隐藏。</li></ul>
+<div class="code-block"><div class="code-bar"><span class="code-lang">CSS</span><button type="button" class="copy-code">复制</button></div><pre><code>.notes { display: none !important; }</code></pre></div>
+<p>在<strong>演讲者视图</strong>中，第 1 节示例中的备注会显示为两段共三行文字：</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Text</span><button type="button" class="copy-code">复制</button></div><pre><code>先问问团队会如何分配这段时间。
+听完回答后再展示第一步。
+
+到第二步时，请一位同事负责推进这项决定。</code></pre></div>
+<h3 id="编辑存储与分享">编辑存储与分享<a class="heading-anchor" href="#编辑存储与分享" aria-label="本节链接: 编辑存储与分享">#</a></h3>
+<ul><li><strong>存储编辑内容</strong> — OverPoint 会根据纯文本重新构建修改后的备注正文：单行文本会进行 HTML 转义，多行文本则使用 <code>&lt;p&gt;</code> 和 <code>&lt;br&gt;</code>。OverPoint 可以显示列表中的项目符号，但编辑备注文字可能会舍弃原有的列表标记、超链接和行内强调格式。</li><li><strong>分享演示文稿</strong> — 隐藏的备注依然保留在文件源代码中。在向观众发送 <code>.html</code> 副本或发布到网页之前，请另建副本并删除其中的私人备注。</li></ul>
+<h2 id="4-运行环境与源代码编辑">4. 运行环境与源代码编辑<a class="heading-anchor" href="#4-运行环境与源代码编辑" aria-label="本节链接: 4. 运行环境与源代码编辑">#</a></h2>
+<h3 id="三视图与同步">三视图与同步<a class="heading-anchor" href="#三视图与同步" aria-label="本节链接: 三视图与同步">#</a></h3>
+<p>OverPoint 会在三个 Web 视图中同时载入同一份 OPHTML 文档——<strong>演讲者</strong>（presenter）、<strong>观众</strong>（audience）和<strong>下一步预览</strong>（next）。请确保三个视图中的幻灯片数量与顺序完全一致。</p>
+<ul><li><strong>版式与画面比例</strong> — 入门示例在窗口内居中适配 16∶9 舞台并在四周留白，但任何画面比例都可使用。请让每张幻灯片填满舞台并设置 <code>position: relative</code> 或 <code>position: absolute</code>，使编辑器对象能稳固锚定在该幻灯片上。</li><li><strong>响应式缩放</strong> — 无论窗口大小如何变化，幻灯片内容都应保持原有比例。你可以使用视口单位设置舞台的 <code>font-size</code>（16∶9 下如 <code>min(1vw, 1.77778vh)</code>）并在内部使用 <code>em</code>，也可以将固定 <code>px</code> 尺寸的舞台作为整体等比缩放。</li><li><strong>确定性渲染与指针同步</strong> — 避免根据当前时间或未固定种子的随机数改变幻灯片顺序或结构。对于需要同时呈现在演讲者与观众屏幕上的交互效果，请在 JavaScript 中处理指针事件，而不要仅依赖 CSS <code>:hover</code>。</li><li><strong>媒体播放与预览动画</strong> — 音频仅从观众视图播放；演讲者视图与下一步预览会自动静音。在下一步预览中，过渡动画和无限循环动画会定格在稳定状态，使预览画面保持静止清晰。</li><li><strong>源代码对齐与可编辑性</strong> — 请在文件中直接写出每张幻灯片的起止标签。运行时动态创建、删除或重排幻灯片会导致编辑器无法将画面对应回源代码（图表和动态组件请在既有幻灯片内部更新）。存储编辑更改需要可写入的本地 UTF-8 文件；通过网页 URL 打开的演示文稿仅用于放映。由于应用内 AI 编辑器只针对单个 HTML 文件副本工作，需要交给 AI 修改的 CSS 和 JavaScript 都应保留在该文件内。</li></ul>
+<h3 id="编辑器对象">编辑器对象<a class="heading-anchor" href="#编辑器对象" aria-label="本节链接: 编辑器对象">#</a></h3>
+<p>编辑器对象是幻灯片内由 OverPoint 创建并在源文件中通过以下两个属性进行追踪的元素：</p>
+<div class="table-wrap"><table><thead><tr><th>属性</th><th>含义</th></tr></thead><tbody><tr><td><code>data-overpoint</code></td><td>对象类型。1.0 版本定义了 <code>text</code>（文本框）、<code>picture</code>（嵌入图片）和 <code>image</code>（描述稍后要添加的图片的占位符）。后续版本可能会增加新类型。</td></tr><tr><td><code>data-overpoint-id</code></td><td>整份文档中唯一的标识符，用于在源代码中重新定位该对象。</td></tr></tbody></table></div>
+<p>OverPoint 在所属幻灯片内对编辑器对象采用绝对定位，以百分比（<code>%</code>）形式将 <code>left</code>、<code>top</code> 和 <code>width</code> 写入 <code>style</code> 属性。<code>image</code> 占位符还会以百分比形式记录 <code>height</code>。</p>
+<ul><li><strong>字号大小</strong> — 新建的文本框或占位符默认采用幻灯片的正文字号；如果文稿原有的 <code>p</code> 或 <code>li</code> 声明能产生相同大小（例如 <code>2.25em</code>、<code>2.1vw</code>，或整体缩放舞台上的 <code>40px</code>），则会直接复用该单位。否则，当幻灯片文字随窗口缩放时使用 <code>em</code>，仅在固定字号时使用 <code>px</code>。</li><li><strong>图片 (<code>picture</code>)</strong> — 内部包含一个 <code>src</code> 为 <code>data:</code> URL 的 <code>&lt;img&gt;</code>，使演示文稿保持为单个文件。高度随宽度自动等比计算。</li><li><strong>标题</strong> — 文本框也可以是标题元素。OverPoint 为新建幻灯片添加的标题是 <code>&lt;h2&gt;</code>（或与其他幻灯片一致的标题层级），同时也是 <code>data-overpoint="text"</code> 对象。</li><li><strong>附加属性与保留规则</strong> — 特定对象类型的附加属性统一存放在该元素的 <code>data-overpoint-…</code> 属性中。请将这些属性保留给编辑器对象：编辑时保留其 ID 和位置，复制时分配新的唯一 ID，将 <code>image</code> 占位符替换为成品内容时移除 <code>data-overpoint*</code> 属性。如果某个版本的 OverPoint 遇到无法识别的对象类型，会按原样渲染显示该元素，禁用对其的直接手动编辑，并保持其源代码不变。</li></ul>
+<h3 id="添加与删除幻灯片">添加与删除幻灯片<a class="heading-anchor" href="#添加与删除幻灯片" aria-label="本节链接: 添加与删除幻灯片">#</a></h3>
+<ul><li><strong>添加幻灯片</strong> — OverPoint 会在当前幻灯片之后直接插入新幻灯片，复用当前幻灯片的标签名以及文件中所有幻灯片共有的类名（不包含 <code>is-active</code>），使文稿的 CSS 和脚本能自动识别它。随后分配唯一的 <code>slide-N</code> <code>id</code> 和一个标题 <code>text</code> 对象，并重新载入演示文稿（因为文稿脚本通常在加载时统计页数）。如果文稿未能将新元素识别为幻灯片，OverPoint 会保持原文件不变并告知原因。</li><li><strong>删除幻灯片</strong> — OverPoint 会移除该幻灯片元素及其前方的换行符，并拒绝删除仅剩的最后一张幻灯片。如果被删除的幻灯片带有文件中唯一的 <code>is-active</code>，OverPoint 会将 <code>is-active</code> 移交给下一张幻灯片（位于末尾时则移交给上一张），确保初始状态下仍有且仅有一张激活幻灯片，然后重新载入演示文稿。</li><li><strong>新建演示文稿模板</strong> — <strong>文件 → 新建</strong>会创建一份极简的 OPHTML 1.0 演示文稿，内含一张带有可编辑标题与副标题文本框的封面幻灯片、一套面向标题与正文的基础样式表，以及遵循第 2 节规则的导航脚本。</li></ul>
+<h2 id="5-可扩展性与版本控制">5. 可扩展性与版本控制<a class="heading-anchor" href="#5-可扩展性与版本控制" aria-label="本节链接: 5. 可扩展性与版本控制">#</a></h2>
+<p>以下规则确保今天编写的 OPHTML 演示文稿在未来版本中依然有效，同时当前版本的 OverPoint 也能正常放映面向更高版本编写的演示文稿。这些规则适用于 OverPoint、作者以及包括 AI 编辑器在内的所有演示文稿编辑工具。</p>
+<h3 id="保留名称">保留名称<a class="heading-anchor" href="#保留名称" aria-label="本节链接: 保留名称">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>OPHTML 保留名称</th><th>1.0 中的用途</th></tr></thead><tbody><tr><td><code>data-overpoint</code> 以及所有以 <code>data-overpoint-</code> 开头的属性</td><td><code>data-overpoint</code>、<code>data-overpoint-id</code>、<code>data-overpoint-version</code></td></tr><tr><td>全局对象 <code>window.OverPointDeck</code></td><td><a href="#6-自定义幻灯片引擎-api">自定义幻灯片引擎 API</a></td></tr><tr><td>以 <code>__overpoint</code> 或 <code>__OVERPOINT</code> 开头的全局变量，以及名为 <code>overpoint-…</code> 的元素</td><td>展示演示文稿期间注入的运行时对象（绝不会写入文件）</td></tr></tbody></table></div>
+<p>1.0 引入的简短名称保持不变：类名 <code>slide</code>、<code>is-active</code>、<code>notes</code>，以及属性 <code>data-title</code>、<code>data-section</code>、<code>data-steps</code>、<code>data-step</code>、<code>data-at</code>。<strong>1.0 之后新增的所有规范名称均以 <code>data-overpoint-</code> 开头。</strong> 后续版本不会为任何其他类名或属性赋予规范含义，其余名称均可由你在自己的标记中自由使用（自定义数据属性建议使用专属前缀，如 <code>data-acme-…</code>）。</p>
+<h3 id="属性作用域">属性作用域<a class="heading-anchor" href="#属性作用域" aria-label="本节链接: 属性作用域">#</a></h3>
+<p>每个 OPHTML 属性都直接写在它所描述的元素上，按以下三个作用域划分：</p>
+<div class="table-wrap"><table><thead><tr><th>作用域</th><th>元素</th><th>1.0 已定义属性</th></tr></thead><tbody><tr><td>整份演示文稿</td><td><code>&lt;html&gt;</code></td><td><code>data-overpoint-version</code></td></tr><tr><td>幻灯片</td><td>幻灯片元素</td><td><code>id</code>、<code>data-title</code>、<code>data-section</code>、<code>data-steps</code>、<code>data-step</code></td></tr><tr><td>对象 / 元素</td><td>幻灯片内部元素</td><td><code>data-at</code>、<code>data-overpoint</code>、<code>data-overpoint-id</code></td></tr></tbody></table></div>
+<p>未来版本会通过在这三个作用域之一中新增属性，或引入新的<a href="#编辑器对象">编辑器对象</a>类型来扩展 OPHTML。属性值采用纯文本非负整数、关键字或简短字符串；布尔开关类属性与 <code>hidden</code> 一样，只要属性存在即表示启用。</p>
+<h3 id="未知名称处理">未知名称处理<a class="heading-anchor" href="#未知名称处理" aria-label="本节链接: 未知名称处理">#</a></h3>
+<ul><li><strong>读取</strong> — 忽略任何未知的 <code>data-overpoint-…</code> 属性、属性值或对象类型。绝不因存在无法识别的扩展而拒绝打开演示文稿。</li><li><strong>编辑</strong> — 原样保留无法识别的属性和对象。调整顺序或复制幻灯片时，将属性随元素一并移动；在副本中仅重新生成 <code>id</code> 和 <code>data-overpoint-id</code>。</li><li><strong>文稿脚本</strong> — 不要改动 DOM 中的 <code>data-overpoint-…</code> 属性。<code>data-step</code> 是文稿脚本唯一需要更新的状态属性。</li></ul>
+<h3 id="版本规则">版本规则<a class="heading-anchor" href="#版本规则" aria-label="本节链接: 版本规则">#</a></h3>
+<p><code>data-overpoint-version</code> 以 <code>major.minor</code>（主版本.次版本）格式记录目标 OPHTML 规范版本：</p>
+<ul><li><strong>次版本（minor）</strong> — 可在保留命名空间内新增属性名、属性值或对象类型，同时保持既有规则不变。1.0 演示文稿本身也是有效的 1.x 演示文稿；1.0 阅读器在忽略新增特性的同时可正常放映 1.x 演示文稿。</li><li><strong>主版本（major）</strong> — 可能会改变既有规则的含义。阅读器仍会按照<a href="#7-与现有演示文稿的兼容性">第 7 节</a>中的回退识别顺序打开更高主版本的演示文稿。</li><li><strong>未声明版本</strong> — 同样按照回退识别顺序读取。</li></ul>
+<p>OverPoint 会读取 <code>data-overpoint-version</code> 并将其传递给应用内 AI 编辑器，目前不会按版本号分叉文档载入行为。</p>
+<h2 id="6-自定义幻灯片引擎-api">6. 自定义幻灯片引擎 API<a class="heading-anchor" href="#6-自定义幻灯片引擎-api" aria-label="本节链接: 6. 自定义幻灯片引擎 API">#</a></h2>
+<p>基于 Canvas、WebGL 或自定义 JavaScript 框架构建、未使用标准 <code>.slide</code> 区块结构的演示文稿，可以暴露 <code>window.OverPointDeck</code> 对象，如 <a href="../../examples/api.html"><code>api.html</code></a> 所示。只需实现你用得到的函数即可；常规 <code>.slide</code> 演示文稿可完全省略此对象。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-code">复制</button></div><pre><code>window.OverPointDeck = {
+  count: () =&gt; 24,                                // 幻灯片总数
+  state: () =&gt; ({ index: 3, step: 1, steps: 7 }), // 第 4 张幻灯片，共 7 步中的第 1 步
+  goto: (index, step) =&gt; { /* 跳转到指定幻灯片与步骤 */ },
+  next: () =&gt; { /* 前进一步 */ },
+  prev: () =&gt; { /* 后退一步 */ },
+  title: index =&gt; '幻灯片标题',
+  notes: index =&gt; '演讲者备注',
+};</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>契约约定</th></tr></thead><tbody><tr><td><code>count()</code></td><td>返回幻灯片总数。若省略，OverPoint 会先检查 <code>state().count</code>，再回退为统计 HTML 中的幻灯片元素数量。</td></tr><tr><td><code>state()</code></td><td>同步返回 <code>{ index, step, steps }</code>。幻灯片 <code>index</code> <strong>从 0 开始计数</strong>，<code>step</code> 为当前步骤，<code>steps</code> 为额外逐步展示的次数。实现 <code>state()</code> 时必须同时提供这三个字段。</td></tr><tr><td><code>goto(index, step)</code></td><td>跳转到指定的幻灯片与步骤——例如 <code>goto(1, 2)</code> 会打开第 2 张幻灯片的步骤 2。</td></tr><tr><td><code>next()</code>、<code>prev()</code></td><td>按照第 2 节的导航规则前进或后退一步。</td></tr><tr><td><code>title(index)</code>、<code>notes(index)</code></td><td>以字符串形式返回对应幻灯片的标题或演讲者备注。</td></tr></tbody></table></div>
+<ul><li><strong>异步导航</strong> — 如果 <code>goto()</code>、<code>next()</code> 或 <code>prev()</code> 以异步方式运行，请返回一个在 <code>state()</code> 已能报告新位置时完成的 Promise。下一步预览会等待该 Promise 完成后再呈现。</li><li><strong>向前兼容</strong> — OverPoint 仅调用该对象上实际定义了的函数，因此未来版本增加可选方法时不会破坏旧演示文稿。实现时请忽略未预期的参数；OverPoint 同样会忽略返回值中的未知字段。</li><li><strong>源代码编辑</strong> — 直接回写源代码编辑仍然要求 HTML 文件中存在对应的幻灯片元素。</li></ul>
+<h2 id="7-与现有演示文稿的兼容性">7. 与现有演示文稿的兼容性<a class="heading-anchor" href="#7-与现有演示文稿的兼容性" aria-label="本节链接: 7. 与现有演示文稿的兼容性">#</a></h2>
+<h3 id="识别优先级">识别优先级<a class="heading-anchor" href="#识别优先级" aria-label="本节链接: 识别优先级">#</a></h3>
+<p>OverPoint 也能识别面向其他 HTML 演示工具（如 Reveal.js 或 Swiper）编写的演示文稿。下表列出了各字段的查找顺序；当多个来源定义了同一字段时，排在前面的匹配项优先。</p>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>OverPoint 的读取顺序</th></tr></thead><tbody><tr><td>幻灯片</td><td>依次检查 <code>.reveal .slides &gt; section</code> → <code>.slide</code> → <code>[data-slide]</code> → <code>.swiper-slide</code> → 常见 <code>section</code> 布局（如 <code>main &gt; section</code> 等）。采用第一个命中的选择器，且仅统计最外层匹配元素。<code>.slide</code> 和 <code>[data-slide]</code> 至少需匹配 1 张，其余选择器至少需匹配 2 张。</td></tr><tr><td>当前幻灯片</td><td>查找唯一带有激活类名（<code>is-active</code>、<code>active</code>、<code>present</code>、<code>current</code> 等）的幻灯片；若无法唯一确定，则估算视口中可见面积最大的幻灯片。</td></tr><tr><td>标题</td><td><code>OverPointDeck.title(i)</code> → 非空的 <code>data-title</code> → 按文档顺序出现的第一个 <code>h1</code>、<code>h2</code> 或 <code>h3</code> → <code>aria-label</code>。为空时回退为幻灯片页码。</td></tr><tr><td>章节标签</td><td><code>data-sec</code> → <code>data-section</code></td></tr><tr><td>备注</td><td><code>OverPointDeck.notes(i)</code> → 幻灯片上非空的 <code>data-notes</code> → 幻灯片内部的备注元素（<code>.notes</code>、<code>.speaker-notes</code>、<code>.speakernotes</code>、<code>[data-speaker-notes]</code>、<code>[role="note"]</code>）。</td></tr><tr><td>步骤</td><td>缺少 <code>data-step</code> 时，统计 <code>.fragment.visible</code> 的数量作为当前步骤；同时缺少 <code>data-steps</code> 时，统计 <code>.fragment</code> 的总数作为总步数。</td></tr><tr><td>规范版本</td><td>读取 <code>&lt;html&gt;</code> 上的 <code>data-overpoint-version</code>，接受任意值。</td></tr><tr><td>旧版名称</td><td>将 <code>data-webpoint</code>、<code>data-webpoint-id</code>、<code>data-webpoint-version</code> 和 <code>WebPointDeck</code> 与 <code>data-overpoint</code> 及 <code>OverPointDeck</code> 等同读取。</td></tr></tbody></table></div>
+<h3 id="无法直接编辑备注的情况">无法直接编辑备注的情况<a class="heading-anchor" href="#无法直接编辑备注的情况" aria-label="本节链接: 无法直接编辑备注的情况">#</a></h3>
+<p>如果演讲者备注能显示在<strong>演讲者视图</strong>中，却无法直接手动编辑，请检查以下原因：</p>
+<ul><li>演示文稿定义了 <code>OverPointDeck.notes(i)</code>，由脚本动态提供备注，因此直接编辑被禁用。</li><li>同一张幻灯片内包含多个备注元素；OverPoint 可以合并读取它们，但无法决定写回哪一个元素。</li><li>渲染出的备注与文件中该幻灯片的备注不一致（例如脚本在运行时改写了备注，或重排了缺少 <code>id</code> 属性的幻灯片）。</li></ul>
+<p>若要启用直接编辑，请将每张幻灯片的备注合并到单个 <code>&lt;aside class="notes" hidden&gt;</code> 中，并移除冲突的 <code>data-notes</code> 属性或 <code>notes(i)</code> 函数。</p>
+<h3 id="使用-webpoint-制作的演示文稿">使用 WebPoint 制作的演示文稿<a class="heading-anchor" href="#使用-webpoint-制作的演示文稿" aria-label="本节链接: 使用 WebPoint 制作的演示文稿">#</a></h3>
+<p>OverPoint 在 0.1.1 及更早版本中曾名为 <strong>WebPoint</strong>，当时的格式属性以 <code>data-webpoint</code> 和 <code>WebPointDeck</code> 开头。既有演示文稿无需任何改动即可继续使用：OverPoint 会保留既有对象上的旧属性名，并对新添加的对象使用 <code>data-overpoint</code>，两者可在同一文件中共存。新建演示文稿请始终使用 <code>data-overpoint</code> 和 <code>OverPointDeck</code>。当 <code>OverPointDeck</code> 与 <code>WebPointDeck</code> 同时存在时，优先使用 <code>OverPointDeck</code>。</p>
+<h2 id="8-检查清单与-ai-提示词">8. 检查清单与 AI 提示词<a class="heading-anchor" href="#8-检查清单与-ai-提示词" aria-label="本节链接: 8. 检查清单与 AI 提示词">#</a></h2>
+<h3 id="放映前检查清单">放映前检查清单<a class="heading-anchor" href="#放映前检查清单" aria-label="本节链接: 放映前检查清单">#</a></h3>
+<ul class="task-list"><li><label><input type="checkbox"><span>在网页浏览器中打开文件：仅显示第一张幻灯片，且左右方向键均可正常翻页。</span></label></li><li><label><input type="checkbox"><span>确认 OverPoint 的幻灯片列表准确显示了总页数、顺序、标题和章节标签。</span></label></li><li><label><input type="checkbox"><span>确认每张幻灯片的 <code>id</code> 均唯一，且每张幻灯片的 <code>data-steps</code> 等于该页最大的 <code>data-at</code> 值。</span></label></li><li><label><input type="checkbox"><span>从列表中点选一张幻灯片（以步骤 0 打开），将带有逐步展示的幻灯片一步步翻到下一张后，按左方向键确认能回到上一张幻灯片的最后一步。</span></label></li><li><label><input type="checkbox"><span>确认下一步预览与按一次右方向键的结果一致，且导航在演示文稿的首尾两端停止。</span></label></li><li><label><input type="checkbox"><span>确认演讲者备注与当前幻灯片一一对应，且在观众屏幕和网页浏览器中保持隐藏。</span></label></li><li><label><input type="checkbox"><span>在副本中修改一条既有备注，并为没有备注的幻灯片新增一条备注；存储并重新打开后确认换行与段落保持完好。</span></label></li><li><label><input type="checkbox"><span>添加一个文本框并调整窗口大小，确认其相对位置和缩放比例保持不变。</span></label></li><li><label><input type="checkbox"><span>从计划对外分享的 <code>.html</code> 副本中移除私人演讲者备注。</span></label></li></ul>
+<h3 id="面向外部-ai-工具的提示词">面向外部 AI 工具的提示词<a class="heading-anchor" href="#面向外部-ai-工具的提示词" aria-label="本节链接: 面向外部 AI 工具的提示词">#</a></h3>
+<p>在 OverPoint 应用内，按 <strong>⌘K</strong> 即可直接使用内置 AI 面板进行编辑。若要使用外部 AI 工具（如 ChatGPT 或 Claude）生成 OPHTML 演示文稿，请附上<a href="../../examples/starter.html">入门示例</a>，说明你的演讲主题与目标听众，并附上以下提示词：</p>
+<blockquote><p>请参考所附入门示例的结构与导航脚本，创建一个遵循 OPHTML 1.0 规范的单个 UTF-8 HTML 文件。在 <code>&lt;html&gt;</code> 上保留 <code>data-overpoint-version="1.0"</code>，并将 CSS 和 JavaScript 内联在同一文件中。按放映顺序在源代码中将每张幻灯片直接编写为带有唯一 <code>id</code> 的 <code>&lt;section class="slide"&gt;</code>，且仅对当前幻灯片应用 <code>is-active</code> 类。为每张幻灯片设置标题，将演讲者备注放在每页唯一的 <code>&lt;aside class="notes" hidden&gt;</code> 中，并用 CSS（<code>.notes { display: none !important; }</code>）隐藏备注。用 <code>data-steps</code> 记录额外逐步展示的次数，用 <code>data-at</code> 记录各元素出现的步骤，用 <code>data-step</code> 记录从 0 开始的当前步骤。支持使用左右方向键每次前进或后退一步，在首尾两端停止，并支持从 <code>#1</code> 开始的 URL 哈希跳转。除入门示例中已有的属性外，不要额外添加其他 <code>data-overpoint*</code> 属性，并确保生成的文件可在网页浏览器中独立运行。</p></blockquote>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../guide/"><span class="pager-label">上一页</span><span class="pager-title">← 使用指南</span></a>
+          <a class="pager-next" href="../releases/"><span class="pager-label">下一页</span><span class="pager-title">发行说明 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">使用指南</a>
+      <a href="../releases/">发行说明</a>
+      <a class="external" href="https://github.com/OverPointApp/overpointapp.github.io/issues" target="_blank" rel="noopener">报告问题<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#external"></use></svg></a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>联系</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

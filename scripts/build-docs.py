@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Builds static web pages for OverPoint documentation and release notes.
 
-Reads the English and Korean Markdown sources in docs/ and releases/ and writes
-styled, self-contained HTML pages under guide/, ophtml/, releases/, and
-ko/{guide,ophtml,releases}/, plus redirect pages at html-format/ and
-ko/html-format/. Needs only the Python standard library.
+Reads the localized Markdown sources in docs/ and releases/ across six
+languages (en, ko, ja, zh-Hans, fr, de) and writes styled, self-contained HTML
+pages under guide/, ophtml/, releases/, and <lang>/{guide,ophtml,releases}/,
+plus redirect pages at html-format/ and ko/html-format/. Needs only the Python
+standard library.
 
     python3 scripts/build-docs.py          build all pages and validate links
     python3 scripts/build-docs.py --check  verify generated pages are up to date
@@ -41,11 +42,22 @@ CODE_LANG_NAMES = {
     "txt": "Text",
 }
 
+LANGUAGES = ("en", "ko", "ja", "zh-Hans", "fr", "de")
+
+
+def lang_prefix(lang):
+    return "" if lang == "en" else f"{lang}/"
+
+
+def lang_suffix(lang):
+    return ".md" if lang == "en" else f".{lang}.md"
+
+
 STRINGS = {
     "en": {
         "skip": "Skip to content",
         "nav_label": "Main navigation",
-        "features": "Features",
+        "features": "Create with AI",
         "guide": "User guide",
         "ophtml": "OPHTML format",
         "ophtml_short": "OPHTML format",
@@ -81,7 +93,7 @@ STRINGS = {
     "ko": {
         "skip": "본문으로 건너뛰기",
         "nav_label": "주요 메뉴",
-        "features": "주요 기능",
+        "features": "AI와 만들기",
         "guide": "사용 설명서",
         "ophtml": "OPHTML 규격",
         "ophtml_short": "OPHTML 규격",
@@ -113,6 +125,150 @@ STRINGS = {
         "releases_desc": "Mac용 OverPoint 버전별 릴리즈 노트, 다운로드, SHA-256 체크섬 안내입니다.",
         "screenshot_dialog": "OverPoint 스크린샷",
         "mac_req": "Apple Silicon · macOS 13 이상",
+    },
+    "ja": {
+        "skip": "本文へ移動",
+        "nav_label": "メインメニュー",
+        "features": "AIとつくる",
+        "guide": "ユーザーガイド",
+        "ophtml": "OPHTML仕様",
+        "ophtml_short": "OPHTML仕様",
+        "releases": "リリースノート",
+        "all_releases": "すべてのリリース",
+        "home": "ホーム",
+        "docs_heading": "ドキュメント",
+        "toc_heading": "このページの目次",
+        "lang_name": "日本語",
+        "lang_label": "言語 · 日本語",
+        "og_image": "assets/sample-ja.jpg",
+        "menu": "メニュー",
+        "report_issue": "問題を報告",
+        "contact": "お問い合わせ",
+        "enlarge": "スクリーンショットを拡大",
+        "close": "閉じる",
+        "copy": "コピー",
+        "section_link": "このセクションへのリンク",
+        "previous": "前へ",
+        "next": "次へ",
+        "latest": "最新",
+        "read_notes": "リリースノートを読む",
+        "download_dmg": "DMGをダウンロード",
+        "checksum": "SHA-256",
+        "releases_title": "リリースノート",
+        "releases_lead": "Mac版OverPointの更新内容、インストーラ、SHA-256チェックサムを確認できます。",
+        "guide_desc": "Mac版OverPointのインストール、AI連携、スライド編集、発表方法のユーザーガイドです。",
+        "format_desc": "編集とインタラクションに対応したOverPointのプレゼンテーション形式「OPHTML 1.0」仕様書です。",
+        "releases_desc": "Mac版OverPointのリリースノート、ダウンロード、SHA-256チェックサムです。",
+        "screenshot_dialog": "OverPointのスクリーンショット",
+        "mac_req": "Apple silicon · macOS 13以降",
+    },
+    "zh-Hans": {
+        "skip": "跳至正文",
+        "nav_label": "主导航",
+        "features": "与 AI 共创",
+        "guide": "使用指南",
+        "ophtml": "OPHTML 规范",
+        "ophtml_short": "OPHTML 规范",
+        "releases": "发行说明",
+        "all_releases": "全部版本",
+        "home": "首页",
+        "docs_heading": "文档",
+        "toc_heading": "本页目录",
+        "lang_name": "简体中文",
+        "lang_label": "语言 · 简体中文",
+        "og_image": "assets/sample-zh-Hans.jpg",
+        "menu": "菜单",
+        "report_issue": "报告问题",
+        "contact": "联系",
+        "enlarge": "放大截图",
+        "close": "关闭",
+        "copy": "复制",
+        "section_link": "本节链接",
+        "previous": "上一页",
+        "next": "下一页",
+        "latest": "最新",
+        "read_notes": "查看发行说明",
+        "download_dmg": "下载 DMG",
+        "checksum": "SHA-256",
+        "releases_title": "发行说明",
+        "releases_lead": "查看 Mac 版 OverPoint 的版本更新、安装包和 SHA-256 校验和。",
+        "guide_desc": "Mac 版 OverPoint 安装、AI 协作、幻灯片编辑与放映使用指南。",
+        "format_desc": "支持编辑与交互的 OverPoint 演示文稿格式 OPHTML 1.0 规范。",
+        "releases_desc": "Mac 版 OverPoint 发行说明、下载与 SHA-256 校验和。",
+        "screenshot_dialog": "OverPoint 截图",
+        "mac_req": "Apple silicon · macOS 13 或更高版本",
+    },
+    "fr": {
+        "skip": "Aller au contenu",
+        "nav_label": "Navigation principale",
+        "features": "Créer avec l’IA",
+        "guide": "Guide",
+        "ophtml": "Format OPHTML",
+        "ophtml_short": "Format OPHTML",
+        "releases": "Notes de version",
+        "all_releases": "Toutes les versions",
+        "home": "Accueil",
+        "docs_heading": "Documentation",
+        "toc_heading": "Sur cette page",
+        "lang_name": "Français",
+        "lang_label": "Langue · Français",
+        "og_image": "assets/sample-fr.jpg",
+        "menu": "Menu",
+        "report_issue": "Signaler un problème",
+        "contact": "Contact",
+        "enlarge": "Agrandir la capture",
+        "close": "Fermer",
+        "copy": "Copier",
+        "section_link": "Lien vers la section",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "latest": "Dernière",
+        "read_notes": "Lire les notes de version",
+        "download_dmg": "Télécharger le DMG",
+        "checksum": "SHA-256",
+        "releases_title": "Notes de version",
+        "releases_lead": "Mises à jour, programmes d’installation et sommes de contrôle SHA-256 d’OverPoint pour Mac.",
+        "guide_desc": "Guide d’installation, de création avec l’IA, d’édition et de présentation avec OverPoint pour Mac.",
+        "format_desc": "Spécification OPHTML 1.0 du format de présentation HTML interactif et modifiable d’OverPoint.",
+        "releases_desc": "Notes de version, téléchargements et sommes de contrôle SHA-256 d’OverPoint pour Mac.",
+        "screenshot_dialog": "Capture d’écran d’OverPoint",
+        "mac_req": "Apple silicon · macOS 13 ou ultérieur",
+    },
+    "de": {
+        "skip": "Zum Inhalt",
+        "nav_label": "Hauptnavigation",
+        "features": "Mit KI gestalten",
+        "guide": "Anleitung",
+        "ophtml": "OPHTML-Format",
+        "ophtml_short": "OPHTML-Format",
+        "releases": "Versionshinweise",
+        "all_releases": "Alle Versionen",
+        "home": "Startseite",
+        "docs_heading": "Dokumentation",
+        "toc_heading": "Auf dieser Seite",
+        "lang_name": "Deutsch",
+        "lang_label": "Sprache · Deutsch",
+        "og_image": "assets/sample-de.jpg",
+        "menu": "Menü",
+        "report_issue": "Problem melden",
+        "contact": "Kontakt",
+        "enlarge": "Bildschirmfoto vergrößern",
+        "close": "Schließen",
+        "copy": "Kopieren",
+        "section_link": "Link zum Abschnitt",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "latest": "Aktuell",
+        "read_notes": "Versionshinweise lesen",
+        "download_dmg": "DMG laden",
+        "checksum": "SHA-256",
+        "releases_title": "Versionshinweise",
+        "releases_lead": "Updates, Installationsdateien und SHA-256-Prüfsummen für OverPoint für Mac.",
+        "guide_desc": "Anleitung zur Installation, KI-Bearbeitung und Präsentation von OPHTML-Folien mit OverPoint für Mac.",
+        "format_desc": "Die OPHTML-1.0-Spezifikation für das bearbeitbare, interaktive HTML-Präsentationsformat von OverPoint.",
+        "releases_desc": "Versionshinweise, Downloads und SHA-256-Prüfsummen für OverPoint für Mac.",
+        "screenshot_dialog": "Bildschirmfoto von OverPoint",
+        "mac_req": "Apple silicon · macOS 13 oder neuer",
     },
 }
 
@@ -157,24 +313,27 @@ def rel_url(from_dir, target, frag=""):
 def map_repo_path(repo_rel, lang):
     """Maps a source-repository relative path (e.g. docs/guide.md) to a site target."""
     norm = posixpath.normpath(repo_rel).lstrip("/")
+    prefix = lang_prefix(lang)
     if norm == ".":
-        return "ko/" if lang == "ko" else ""
+        return prefix
     if norm == "docs/guide.md":
         return "guide/"
-    if norm == "docs/guide.ko.md":
-        return "ko/guide/"
+    m = re.fullmatch(r"docs/guide\.([A-Za-z-]+)\.md", norm)
+    if m and m.group(1) in LANGUAGES:
+        return f"{lang_prefix(m.group(1))}guide/"
     if norm in ("docs/ophtml.md", "docs/html-format.md"):
         return "ophtml/"
-    if norm in ("docs/ophtml.ko.md", "docs/html-format.ko.md"):
-        return "ko/ophtml/"
+    m = re.fullmatch(r"docs/(?:ophtml|html-format)\.([A-Za-z-]+)\.md", norm)
+    if m and m.group(1) in LANGUAGES:
+        return f"{lang_prefix(m.group(1))}ophtml/"
     if norm in ("releases", "releases/"):
-        return "ko/releases/" if lang == "ko" else "releases/"
+        return f"{prefix}releases/"
     m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.md", norm)
     if m:
         return f"releases/{m.group(1)}/"
-    m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.ko\.md", norm)
-    if m:
-        return f"ko/releases/{m.group(1)}/"
+    m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.([A-Za-z-]+)\.md", norm)
+    if m and m.group(2) in LANGUAGES:
+        return f"{lang_prefix(m.group(2))}releases/{m.group(1)}/"
     return norm
 
 
@@ -654,8 +813,7 @@ def render_page(
     h1_title,
     description,
     active_section,
-    alt_en_target,
-    alt_ko_target,
+    page_subpath,
     crumbs,
     lead_html,
     banner_actions_html,
@@ -666,13 +824,12 @@ def render_page(
     include_dialog=False,
 ):
     s = STRINGS[lang]
-    home_target = "ko/" if lang == "ko" else ""
-    guide_target = "ko/guide/" if lang == "ko" else "guide/"
-    format_target = "ko/ophtml/" if lang == "ko" else "ophtml/"
-    releases_index_target = "ko/releases/" if lang == "ko" else "releases/"
-    latest_release_target = (
-        f"ko/releases/{latest_version}/" if lang == "ko" else f"releases/{latest_version}/"
-    ) if latest_version else releases_index_target
+    prefix = lang_prefix(lang)
+    home_target = prefix
+    guide_target = f"{prefix}guide/"
+    format_target = f"{prefix}ophtml/"
+    releases_index_target = f"{prefix}releases/"
+    latest_release_target = f"{prefix}releases/{latest_version}/" if latest_version else releases_index_target
 
     home_href = rel_url(out_dir, home_target) + ("?lang=en" if lang == "en" else "")
     features_href = rel_url(out_dir, home_target) + ("?lang=en#features" if lang == "en" else "#features")
@@ -681,10 +838,17 @@ def render_page(
     releases_href = rel_url(out_dir, releases_index_target)
     latest_release_href = rel_url(out_dir, latest_release_target)
 
-    alt_en_href = rel_url(out_dir, alt_en_target)
-    alt_ko_href = rel_url(out_dir, alt_ko_target)
-    en_cur = ' aria-current="page"' if lang == "en" else ""
-    ko_cur = ' aria-current="page"' if lang == "ko" else ""
+    alt_hrefs = {lg: rel_url(out_dir, f"{lang_prefix(lg)}{page_subpath}") for lg in LANGUAGES}
+    hreflang_links = "\n".join(
+        f'  <link rel="alternate" hreflang="{lg}" href="{escape(alt_hrefs[lg], quote=True)}">'
+        for lg in LANGUAGES
+    ) + f'\n  <link rel="alternate" hreflang="x-default" href="{escape(alt_hrefs["en"], quote=True)}">'
+    cur_attr = ' aria-current="page"'
+    lang_menu_items = "\n".join(
+        f'          <a href="{escape(alt_hrefs[lg], quote=True)}" hreflang="{lg}" lang="{lg}"'
+        f'{cur_attr if lg == lang else ""}>{escape(STRINGS[lg]["lang_name"], quote=False)}</a>'
+        for lg in LANGUAGES
+    )
 
     favicon = rel_url(out_dir, "assets/favicon.png")
     apple_icon = rel_url(out_dir, "assets/overpoint.png")
@@ -780,9 +944,7 @@ def render_page(
   <meta property="og:description" content="{escape(description, quote=True)}">
   <meta property="og:type" content="article">
   <meta property="og:image" content="{SITE_ORIGIN}/{s["og_image"]}">
-  <link rel="alternate" hreflang="en" href="{escape(alt_en_href, quote=True)}">
-  <link rel="alternate" hreflang="ko" href="{escape(alt_ko_href, quote=True)}">
-  <link rel="alternate" hreflang="x-default" href="{escape(alt_en_href, quote=True)}">
+{hreflang_links}
   <link rel="icon" href="{escape(favicon, quote=True)}">
   <link rel="apple-touch-icon" href="{escape(apple_icon, quote=True)}">
   <link rel="stylesheet" href="{escape(site_css, quote=True)}">
@@ -802,8 +964,7 @@ def render_page(
       <details class="language">
         <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
         <div>
-          <a href="{escape(alt_en_href, quote=True)}" hreflang="en" lang="en"{en_cur}>English</a>
-          <a href="{escape(alt_ko_href, quote=True)}" hreflang="ko" lang="ko"{ko_cur}>한국어</a>
+{lang_menu_items}
         </div>
       </details>
       <button class="hamburger" type="button" aria-label="{escape(s["menu"], quote=True)}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="{icons}#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="{icons}#close"></use></svg></button>
@@ -893,10 +1054,10 @@ def build_all():
     latest = versions[0] if versions else None
     outputs = {}
 
-    for lang in ("en", "ko"):
+    for lang in LANGUAGES:
         s = STRINGS[lang]
-        prefix = "ko/" if lang == "ko" else ""
-        suffix = ".ko.md" if lang == "ko" else ".md"
+        prefix = lang_prefix(lang)
+        suffix = lang_suffix(lang)
 
         # 1. User guide
         guide_src = ROOT / "docs" / f"guide{suffix}"
@@ -909,8 +1070,7 @@ def build_all():
             h1_title=parsed["title"],
             description=s["guide_desc"],
             active_section="guide",
-            alt_en_target="guide/",
-            alt_ko_target="ko/guide/",
+            page_subpath="guide/",
             crumbs=[(s["home"], prefix), (s["guide"], None)],
             lead_html=parsed["lead"],
             banner_actions_html="",
@@ -921,7 +1081,7 @@ def build_all():
             include_dialog=True,
         )
 
-        # 2. OPHTML specification (+ redirect from legacy html-format/)
+        # 2. OPHTML specification (+ redirect from legacy html-format/ on en and ko)
         format_src = ROOT / "docs" / f"ophtml{suffix}"
         format_dir = f"{prefix}ophtml"
         parsed_fmt = parse_markdown(format_src.read_text(encoding="utf-8"), "docs", format_dir, lang)
@@ -932,8 +1092,7 @@ def build_all():
             h1_title=parsed_fmt["title"],
             description=s["format_desc"],
             active_section="ophtml",
-            alt_en_target="ophtml/",
-            alt_ko_target="ko/ophtml/",
+            page_subpath="ophtml/",
             crumbs=[(s["home"], prefix), (s["ophtml"], None)],
             lead_html=parsed_fmt["lead"],
             banner_actions_html="",
@@ -944,49 +1103,50 @@ def build_all():
             include_dialog=False,
         )
 
-        legacy_dir = f"{prefix}html-format"
-        fragment_map = (
-            {
-                "1-문서와-슬라이드": "1-파일과-문서-구조",
-                "2-발표-메모": "3-발표-메모",
-                "3-단계와-이동": "2-단계와-이동",
-                "자료-안에서-이동하기": "키보드-탐색과-url-해시",
-                "4-레이아웃과-원본-편집": "4-실행-환경과-원본-편집",
-                "overpoint의-슬라이드-추가와-삭제": "슬라이드-추가와-삭제",
-                "5-규격-확장": "5-확장성과-버전",
-                "적용-범위": "속성-적용-범위",
-                "알-수-없는-이름": "알-수-없는-이름-처리",
-                "버전": "버전-규칙",
-                "6-기존-자료와의-호환성": "7-기존-자료와의-호환성",
-                "webpoint로-만든-자료": "webpoint-자료-호환성",
-                "사용자-정의-슬라이드-엔진-연동": "6-사용자-정의-슬라이드-엔진-api",
-                "7-발표-전-점검표": "발표-전-점검표",
-                "자료-생성을-위한-요청문": "외부-ai-도구용-요청문",
-            }
-            if lang == "ko"
-            else {
-                "1-document-and-slides": "1-file-and-document-structure",
-                "2-speaker-notes": "3-speaker-notes",
-                "3-steps-and-navigation": "2-steps-and-navigation",
-                "moving-through-a-deck": "keyboard-navigation-and-url-hash",
-                "4-layout-and-source-editing": "4-runtime-and-source-editing",
-                "slides-added-and-removed-by-overpoint": "adding-and-removing-slides",
-                "5-growing-the-format": "5-extensibility-and-versioning",
-                "scopes": "attribute-scopes",
-                "versions": "version-rules",
-                "6-compatibility-with-existing-decks": "7-compatibility-with-existing-decks",
-                "integrating-a-custom-slide-engine": "6-custom-slide-engine-api",
-                "7-preflight-checklist": "preflight-checklist",
-                "prompt-for-generating-a-deck": "prompt-for-external-ai-tools",
-            }
-        )
-        outputs[pathlib.Path(legacy_dir) / "index.html"] = render_redirect(
-            lang=lang,
-            target_rel="../ophtml/",
-            canonical_url=f"{SITE_ORIGIN}/{format_dir}/",
-            title=f'{parsed_fmt["title"]} — OverPoint',
-            fragment_map=fragment_map,
-        )
+        if lang in ("en", "ko"):
+            legacy_dir = f"{prefix}html-format"
+            fragment_map = (
+                {
+                    "1-문서와-슬라이드": "1-파일과-문서-구조",
+                    "2-발표-메모": "3-발표-메모",
+                    "3-단계와-이동": "2-단계와-이동",
+                    "자료-안에서-이동하기": "키보드-탐색과-url-해시",
+                    "4-레이아웃과-원본-편집": "4-실행-환경과-원본-편집",
+                    "overpoint의-슬라이드-추가와-삭제": "슬라이드-추가와-삭제",
+                    "5-규격-확장": "5-확장성과-버전",
+                    "적용-범위": "속성-적용-범위",
+                    "알-수-없는-이름": "알-수-없는-이름-처리",
+                    "버전": "버전-규칙",
+                    "6-기존-자료와의-호환성": "7-기존-자료와의-호환성",
+                    "webpoint로-만든-자료": "webpoint-자료-호환성",
+                    "사용자-정의-슬라이드-엔진-연동": "6-사용자-정의-슬라이드-엔진-api",
+                    "7-발표-전-점검표": "발표-전-점검표",
+                    "자료-생성을-위한-요청문": "외부-ai-도구용-요청문",
+                }
+                if lang == "ko"
+                else {
+                    "1-document-and-slides": "1-file-and-document-structure",
+                    "2-speaker-notes": "3-speaker-notes",
+                    "3-steps-and-navigation": "2-steps-and-navigation",
+                    "moving-through-a-deck": "keyboard-navigation-and-url-hash",
+                    "4-layout-and-source-editing": "4-runtime-and-source-editing",
+                    "slides-added-and-removed-by-overpoint": "adding-and-removing-slides",
+                    "5-growing-the-format": "5-extensibility-and-versioning",
+                    "scopes": "attribute-scopes",
+                    "versions": "version-rules",
+                    "6-compatibility-with-existing-decks": "7-compatibility-with-existing-decks",
+                    "integrating-a-custom-slide-engine": "6-custom-slide-engine-api",
+                    "7-preflight-checklist": "preflight-checklist",
+                    "prompt-for-generating-a-deck": "prompt-for-external-ai-tools",
+                }
+            )
+            outputs[pathlib.Path(legacy_dir) / "index.html"] = render_redirect(
+                lang=lang,
+                target_rel="../ophtml/",
+                canonical_url=f"{SITE_ORIGIN}/{format_dir}/",
+                title=f'{parsed_fmt["title"]} — OverPoint',
+                fragment_map=fragment_map,
+            )
 
         # 3. Individual release notes pages + Releases index
         release_cards = []
@@ -1026,8 +1186,7 @@ def build_all():
                 h1_title=parsed_rel["title"],
                 description=strip_markdown_inline(parsed_rel["lead_raw"]) or s["releases_desc"],
                 active_section="releases",
-                alt_en_target=f"releases/{ver}/",
-                alt_ko_target=f"ko/releases/{ver}/",
+                page_subpath=f"releases/{ver}/",
                 crumbs=[(s["home"], prefix), (s["releases"], f"{prefix}releases/"), (f"v{ver}", None)],
                 lead_html=parsed_rel["lead"],
                 banner_actions_html=" ".join(actions),
@@ -1080,8 +1239,7 @@ def build_all():
             h1_title=s["releases_title"],
             description=s["releases_desc"],
             active_section="releases",
-            alt_en_target="releases/",
-            alt_ko_target="ko/releases/",
+            page_subpath="releases/",
             crumbs=[(s["home"], prefix), (s["releases"], None)],
             lead_html=escape(s["releases_lead"], quote=False),
             banner_actions_html="",
