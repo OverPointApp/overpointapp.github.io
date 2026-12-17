@@ -155,7 +155,11 @@ h2 { font-size: clamp(36px, 3.5vw, 49px); letter-spacing: -.04em; line-height: 1
 :lang(ko) h2 { font-size: clamp(32px, 3.15vw, 44px); font-weight: 690; letter-spacing: -.038em; line-height: 1.23 }
 .features, .faq { display: grid; grid-template-columns: 36% 57%; justify-content: space-between; align-items: center }
 .features { padding-block: 22px 134px; scroll-margin-top: 40px }
-.choices { margin-block: 29px }
+.feature-intro { margin-top: 18px; color: var(--body); line-height: 1.6; letter-spacing: -.014em; text-wrap: pretty }
+.feature-intro a { color: #144fdb; text-decoration: underline; text-underline-offset: .2em }
+.feature-intro a:hover { color: var(--blue) }
+html:is(:lang(ja), :lang(zh)) .feature-intro a { display: inline-block }
+.choices { margin-block: 15px 24px }
 details { border-bottom: 1px solid var(--line) }
 summary { list-style: none; display: flex; align-items: center; gap: 14px; cursor: pointer; padding: 22px 0; font-size: clamp(18px, 1.5vw, 21px); font-weight: 590; line-height: 1.32; letter-spacing: -.02em }
 summary::-webkit-details-marker { display: none }
