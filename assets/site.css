@@ -99,7 +99,7 @@ html:is(:lang(ja), :lang(zh)) :is(.summary, details p, .notes) { line-height: 1.
 }
 
 /* Browser demo and introduction film share the same width so switching feels seamless. */
-.film, .showcase { position: relative; margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 530px) * 16 / 9)); scroll-margin-top: 4vh }
+.film, .showcase { position: relative; margin-inline: auto; width: min(1020px, 86%); scroll-margin-top: 4vh }
 .console {
   --rim: #ffffff1a; --gap: clamp(12px, 1.3vw, 18px);
   background: #191c24; color: #fdfdff; border: 1px solid #131622; border-radius: 18px; overflow: hidden;
@@ -192,7 +192,6 @@ footer .wordmark { color: var(--ink); font-size: 18px; gap: 6px }
 footer .icon { margin-right: 3px }
 
 @media (max-height: 820px) and (min-width: 921px) {
-  .film, .showcase { width: min(820px, 83.5%, max(560px, (100vh - 480px) * 16 / 9)) }
   .topbar { height: 70px }
   .intro { padding-top: 24px; padding-bottom: 26px }
   h1 { font-size: min(6.25vw, 76px) }
@@ -202,6 +201,7 @@ footer .icon { margin-right: 3px }
   .requires { margin-top: 11px }
 }
 @media (max-width: 1100px) {
+  .film, .showcase { width: 89% }
   .features, .faq { grid-template-columns: 40% 55% }
   .choices p { font-size: 15px }
 }
@@ -214,7 +214,7 @@ footer .icon { margin-right: 3px }
   .language { margin-left: 19px; padding-left: 20px }
   .intro { padding-top: 55px; padding-bottom: 48px }
   .summary, :lang(ko) .summary { font-size: 17px }
-  .film, .showcase { width: min(91%, 680px) }
+  .film, .showcase { width: 91% }
   .console { --gap: 12px; border-radius: 14px }
   .toolbar { height: 46px }
   .sky { padding-bottom: 75px }
@@ -258,7 +258,7 @@ footer .icon { margin-right: 3px }
   .requires { margin-top: 13px; font-size: 12px }
   .aura { background: radial-gradient(ellipse 100% 30% at 85% 64%, #c4d4fd, transparent), radial-gradient(ellipse 110% 35% at 0 60%, #bfe3ff, transparent), linear-gradient(white 20%,#f4f8ff 40%,#fff) }
   .aura svg { height: 68%; transform: scaleX(1.7) }
-  .film, .showcase { max-width: 565px; width: 92% }
+  .film, .showcase { max-width: 680px; width: 94% }
   .console { --gap: 10px; box-shadow: 0 17px 34px -15px #0b194757, 0 0 0 4px #ffffff75; border-radius: 12px }
   .titlebar { height: 34px; padding-inline: 13px }
   .lights { gap: 5px }
