@@ -10,6 +10,8 @@ This repository hosts the OverPoint website, its documentation and its downloads
 
 Run `python3 -m http.server 8080 --bind 127.0.0.1` from this directory. Open [the home page](http://127.0.0.1:8080/) and choose a language in the header. The site reads both preview frames from the same origin, so use a local HTTP server for development.
 
+The root page uses the browser’s primary locale. For example, `fr-CA` opens `/fr/` and `zh-CN` opens `/zh-Hans/`. Redirects preserve the query string and fragment. Unsupported locales (including Traditional Chinese) and browsers with JavaScript disabled stay on the English page. To skip detection, open a language-specific path or [select English](https://overpoint.app/?lang=en).
+
 ## Live demo
 
 Each page opens its own [standalone HTML deck](docs/html-format.md) in both preview frames. The same file opens in a new tab and downloads as `Sample.html`.

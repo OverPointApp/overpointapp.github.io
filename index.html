@@ -13,13 +13,31 @@
   <meta property="og:image:alt" content="The OverPoint cover with a blue and white ring and an orange ball">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://overpoint.app/">
-  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="en" href="./?lang=en">
   <link rel="alternate" hreflang="ko" href="./ko/">
   <link rel="alternate" hreflang="ja" href="./ja/">
   <link rel="alternate" hreflang="zh-Hans" href="./zh-Hans/">
   <link rel="alternate" hreflang="fr" href="./fr/">
   <link rel="alternate" hreflang="de" href="./de/">
   <link rel="alternate" hreflang="x-default" href="./">
+  <script>
+    // Only the root page detects the browser language. Explicit language links take priority.
+    (() => {
+      if (new URLSearchParams(location.search).get('lang') === 'en') return;
+
+      let language;
+      try {
+        const locale = new Intl.Locale(navigator.languages?.[0] || navigator.language || 'en');
+        language = locale.language === 'zh' ? `zh-${locale.maximize().script}` : locale.language;
+      } catch {
+        return;
+      }
+
+      if (language === document.documentElement.lang) return;
+      const page = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
+      if (page) location.replace(page.href + location.search + location.hash);
+    })();
+  </script>
   <link rel="icon" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/overpoint.png">
   <link rel="stylesheet" href="./assets/site.css">
@@ -38,7 +56,7 @@
     <details class="language">
       <summary aria-label="Language · English"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#globe"></use></svg>English</summary>
       <div>
-        <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+        <a href="./?lang=en" hreflang="en" lang="en" aria-current="page">English</a>
         <a href="./ko/" hreflang="ko" lang="ko">한국어</a>
         <a href="./ja/" hreflang="ja" lang="ja">日本語</a>
         <a href="./zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
