@@ -1,0 +1,101 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const ko = document.documentElement.lang === 'ko';
+
+// Mobile menu and language menu toggles (matches site.js).
+const languages = $('.language');
+const menu = $('.hamburger');
+if (menu) {
+  const toggleMenu = open => {
+    menu.setAttribute('aria-expanded', String(open));
+    $('.topbar').classList.toggle('menu-open', open);
+  };
+  menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) toggleMenu(false);
+    if (languages && !languages.contains(e.target)) languages.open = false;
+  });
+  document.addEventListener('focusin', e => {
+    if (languages && !languages.contains(e.target)) languages.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && languages?.open) {
+      languages.open = false;
+      languages.querySelector('summary')?.focus();
+    }
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      toggleMenu(false);
+      menu.focus();
+    }
+  });
+}
+
+// Screenshot lightbox.
+const modal = $('dialog');
+if (modal) {
+  $$('.doc-shot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      if (!img) return;
+      const copy = img.cloneNode();
+      copy.loading = 'eager';
+      modal.querySelector('div').replaceChildren(copy);
+      modal.showModal();
+    });
+  });
+  modal.addEventListener('click', e => {
+    if (e.target === modal) modal.close();
+  });
+}
+
+// Copy buttons for code blocks.
+$$('.copy-code').forEach(btn => {
+  const label = btn.textContent;
+  let timer;
+  btn.addEventListener('click', async () => {
+    const code = btn.closest('.code-block')?.querySelector('pre code')?.textContent;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = ko ? '복사됨' : 'Copied';
+      btn.dataset.copied = 'true';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.textContent = label;
+        delete btn.dataset.copied;
+      }, 1800);
+    } catch {
+      // Clipboard API unavailable in restricted contexts.
+    }
+  });
+});
+
+// Close mobile TOC after choosing a heading.
+const mobileToc = $('.doc-toc-mobile details');
+if (mobileToc) {
+  mobileToc.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { mobileToc.open = false; });
+  });
+}
+
+// Highlight the current section in the desktop TOC.
+const tocLinks = $$('.side-toc a[href^="#"]');
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(tocLinks.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+  const headings = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
+  let active = tocLinks[0];
+  const setCurrent = link => {
+    if (!link || link === active) return;
+    active?.classList.remove('is-current');
+    link.classList.add('is-current');
+    active = link;
+  };
+  active.classList.add('is-current');
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible.length) setCurrent(byId.get(visible[0].target.id));
+  }, { rootMargin: '-24px 0px -72% 0px', threshold: 0 });
+  headings.forEach(h => observer.observe(h));
+}

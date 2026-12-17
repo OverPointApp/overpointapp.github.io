@@ -1,0 +1,1123 @@
+#!/usr/bin/env python3
+"""Builds static web pages for OverPoint documentation and release notes.
+
+Reads the English and Korean Markdown sources in docs/ and releases/ and writes
+styled, self-contained HTML pages under guide/, html-format/, releases/, and
+ko/{guide,html-format,releases}/. Needs only the Python standard library.
+
+    python3 scripts/build-docs.py          build all pages and validate links
+    python3 scripts/build-docs.py --check  verify generated pages are up to date
+"""
+from html import escape
+from html.parser import HTMLParser
+import pathlib
+import posixpath
+import re
+import struct
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE_ORIGIN = "https://overpoint.app"
+LEGACY_ORIGINS = ("https://overpoint.app", "https://overpointapp.github.io")
+GH_BLOB_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/blob/main/"
+GH_TREE_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/tree/main/"
+GH_REPO = "https://github.com/OverPointApp/overpointapp.github.io"
+GH_ISSUES = GH_REPO + "/issues"
+
+CODE_LANG_NAMES = {
+    "js": "JavaScript",
+    "javascript": "JavaScript",
+    "html": "HTML",
+    "css": "CSS",
+    "sh": "Shell",
+    "bash": "Shell",
+    "shell": "Shell",
+    "json": "JSON",
+    "text": "Text",
+    "txt": "Text",
+}
+
+STRINGS = {
+    "en": {
+        "skip": "Skip to content",
+        "nav_label": "Main navigation",
+        "features": "Features",
+        "guide": "User guide",
+        "html_format": "HTML slide format",
+        "html_format_short": "HTML format",
+        "releases": "Release notes",
+        "all_releases": "All releases",
+        "home": "Home",
+        "docs_heading": "Documentation",
+        "toc_heading": "On this page",
+        "lang_name": "English",
+        "lang_label": "Language · English",
+        "og_image": "assets/sample-en.jpg",
+        "menu": "Menu",
+        "report_issue": "Report an issue",
+        "enlarge": "Enlarge screenshot",
+        "close": "Close",
+        "copy": "Copy",
+        "section_link": "Link to section",
+        "previous": "Previous",
+        "next": "Next",
+        "latest": "Latest",
+        "read_notes": "Read release notes",
+        "download_dmg": "Download DMG",
+        "checksum": "SHA-256",
+        "releases_title": "Release notes",
+        "releases_lead": "Updates, installers, and SHA-256 checksums for OverPoint for Mac.",
+        "guide_desc": "How to install, present, edit, and author HTML slide decks with OverPoint for Mac.",
+        "format_desc": "The OverPoint HTML slide format specification (draft 1.0) for editable, interactive slide decks.",
+        "releases_desc": "Release notes, downloads, and SHA-256 checksums for OverPoint for Mac.",
+        "screenshot_dialog": "OverPoint screenshot",
+        "mac_req": "Apple silicon · macOS 13 or later",
+    },
+    "ko": {
+        "skip": "본문으로 건너뛰기",
+        "nav_label": "주요 메뉴",
+        "features": "주요 기능",
+        "guide": "사용 설명서",
+        "html_format": "HTML 슬라이드 규격",
+        "html_format_short": "HTML 규격",
+        "releases": "릴리즈 노트",
+        "all_releases": "전체 릴리즈",
+        "home": "홈",
+        "docs_heading": "문서",
+        "toc_heading": "이 페이지의 목차",
+        "lang_name": "한국어",
+        "lang_label": "언어 · 한국어",
+        "og_image": "assets/sample-ko.jpg",
+        "menu": "메뉴",
+        "report_issue": "문제 신고",
+        "enlarge": "스크린샷 확대",
+        "close": "닫기",
+        "copy": "복사",
+        "section_link": "이 섹션 링크",
+        "previous": "이전",
+        "next": "다음",
+        "latest": "최신",
+        "read_notes": "릴리즈 노트 보기",
+        "download_dmg": "DMG 다운로드",
+        "checksum": "SHA-256",
+        "releases_title": "릴리즈 노트",
+        "releases_lead": "Mac용 OverPoint의 버전별 변경 사항, 설치 파일, SHA-256 체크섬을 확인할 수 있습니다.",
+        "guide_desc": "Mac용 OverPoint 설치, 발표, 편집, 에이전트 연동, HTML 발표 자료 작성 안내서입니다.",
+        "format_desc": "편집 가능하고 상호작용하는 발표 자료를 위한 OverPoint HTML 슬라이드 규격(초안 1.0)입니다.",
+        "releases_desc": "Mac용 OverPoint 버전별 릴리즈 노트, 다운로드, SHA-256 체크섬 안내입니다.",
+        "screenshot_dialog": "OverPoint 스크린샷",
+        "mac_req": "Apple Silicon · macOS 13 이상",
+    },
+}
+
+
+def version_key(version):
+    return tuple(int(part) for part in version.split("."))
+
+
+def discover_releases():
+    versions = []
+    rel_dir = ROOT / "releases"
+    if not rel_dir.exists():
+        return versions
+    for path in rel_dir.iterdir():
+        m = re.fullmatch(r"(\d+\.\d+\.\d+)\.md", path.name)
+        if m:
+            versions.append(m.group(1))
+    versions.sort(key=version_key, reverse=True)
+    return versions
+
+
+def rel_url(from_dir, target, frag=""):
+    """Relative URL from site directory `from_dir` ('' for root) to `target`."""
+    is_dir = target == "" or target.endswith("/")
+    clean_from = from_dir.strip("/")
+    clean_target = target.strip("/")
+    if clean_from == clean_target:
+        url = "./" if is_dir else posixpath.basename(clean_target)
+    else:
+        rel = posixpath.relpath(clean_target or ".", clean_from or ".")
+        if rel == ".":
+            url = "./"
+        elif is_dir:
+            url = rel.rstrip("/") + "/"
+        else:
+            url = rel
+    if frag:
+        url += "#" + frag
+    return url
+
+
+def map_repo_path(repo_rel, lang):
+    """Maps a source-repository relative path (e.g. docs/guide.md) to a site target."""
+    norm = posixpath.normpath(repo_rel).lstrip("/")
+    if norm == ".":
+        return "ko/" if lang == "ko" else ""
+    if norm == "docs/guide.md":
+        return "guide/"
+    if norm == "docs/guide.ko.md":
+        return "ko/guide/"
+    if norm == "docs/html-format.md":
+        return "html-format/"
+    if norm == "docs/html-format.ko.md":
+        return "ko/html-format/"
+    if norm in ("releases", "releases/"):
+        return "ko/releases/" if lang == "ko" else "releases/"
+    m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.md", norm)
+    if m:
+        return f"releases/{m.group(1)}/"
+    m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.ko\.md", norm)
+    if m:
+        return f"ko/releases/{m.group(1)}/"
+    return norm
+
+
+def resolve_link(raw_url, source_dir, out_dir, lang):
+    """Rewrites a Markdown link/image URL for the static website. Returns (url, is_external)."""
+    url = raw_url.strip()
+    if not url:
+        return url, False
+    if url.startswith("#"):
+        return url, False
+
+    parsed = urlsplit(url)
+    frag = parsed.fragment
+    base = url.split("#", 1)[0]
+
+    # Legacy GitHub blob/tree links into the website repository.
+    if base.startswith(GH_BLOB_PREFIX):
+        repo_rel = base[len(GH_BLOB_PREFIX):]
+        target = map_repo_path(repo_rel, lang)
+        return rel_url(out_dir, target, frag), False
+    if base.startswith(GH_TREE_PREFIX):
+        repo_rel = base[len(GH_TREE_PREFIX):]
+        target = map_repo_path(repo_rel, lang)
+        return rel_url(out_dir, target, frag), False
+
+    # Same-site absolute URLs become relative links so local previews stay local.
+    for origin in LEGACY_ORIGINS:
+        if base == origin or base.startswith(origin + "/"):
+            site_path = base[len(origin):].lstrip("/")
+            if site_path.endswith(".md"):
+                site_path = map_repo_path(site_path, lang)
+            return rel_url(out_dir, site_path, frag), False
+
+    if parsed.scheme in ("http", "https", "mailto"):
+        return url, True
+
+    # Relative path resolved against the Markdown file's directory in the repo.
+    joined = posixpath.normpath(posixpath.join(source_dir, base))
+    target = map_repo_path(joined, lang)
+    return rel_url(out_dir, target, frag), False
+
+
+def strip_markdown_inline(text):
+    """Plain text form of inline Markdown, used for heading IDs and summaries."""
+    out = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    out = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", out)
+    out = re.sub(r"`([^`]*)`", r"\1", out)
+    out = re.sub(r"\*\*([^*]+)\*\*", r"\1", out)
+    out = re.sub(r"\*([^*]+)\*", r"\1", out)
+    out = re.sub(r"\\([\\`*_{}\[\]()#+\-.!|])", r"\1", out)
+    return out.strip()
+
+
+def slugify(text, seen):
+    """GitHub-compatible heading slug (supports Unicode / Hangul)."""
+    plain = strip_markdown_inline(text).lower()
+    chars = []
+    for ch in plain:
+        if ch.isalnum() or ch in (" ", "-", "_"):
+            chars.append(ch)
+    base = "".join(chars).strip().replace(" ", "-")
+    if not base:
+        base = "section"
+    count = seen.get(base, 0)
+    seen[base] = count + 1
+    return base if count == 0 else f"{base}-{count}"
+
+
+def image_dimensions(site_rel_path):
+    """Reads (width, height) from PNG headers without external libraries."""
+    path = ROOT / site_rel_path.lstrip("/")
+    if not path.is_file():
+        return None
+    data = path.read_bytes()[:32]
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR":
+        return struct.unpack(">II", data[16:24])
+    return None
+
+
+def find_matching_bracket(text, start):
+    """Finds the closing `]` matching `text[start] == '['`, skipping code spans."""
+    depth = 0
+    i = start
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if ch == "`":
+            ticks = 1
+            while i + ticks < n and text[i + ticks] == "`":
+                ticks += 1
+            end = text.find("`" * ticks, i + ticks)
+            if end != -1:
+                i = end + ticks
+                continue
+        if ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def render_inline(text, ctx):
+    """Renders inline Markdown (code, bold, italic, links, images, escapes) to HTML."""
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+
+        # Backslash escape
+        if ch == "\\" and i + 1 < n and text[i + 1] in r"\`*_{}[]()#+-.!|":
+            out.append(escape(text[i + 1], quote=False))
+            i += 2
+            continue
+
+        # Code span
+        if ch == "`":
+            ticks = 1
+            while i + ticks < n and text[i + ticks] == "`":
+                ticks += 1
+            end = text.find("`" * ticks, i + ticks)
+            if end != -1:
+                content = text[i + ticks:end]
+                if len(content) >= 2 and content[0] == " " and content[-1] == " " and content.strip():
+                    content = content[1:-1]
+                out.append(f"<code>{escape(content, quote=False)}</code>")
+                i = end + ticks
+                continue
+
+        # Inline image
+        if ch == "!" and i + 1 < n and text[i + 1] == "[":
+            close_b = find_matching_bracket(text, i + 1)
+            if close_b != -1 and close_b + 1 < n and text[close_b + 1] == "(":
+                close_p = text.find(")", close_b + 2)
+                if close_p != -1:
+                    alt = text[i + 2:close_b]
+                    raw_src = text[close_b + 2:close_p]
+                    src, _ = resolve_link(raw_src, ctx["source_dir"], ctx["out_dir"], ctx["lang"])
+                    out.append(f'<img src="{escape(src, quote=True)}" alt="{escape(alt, quote=True)}">')
+                    i = close_p + 1
+                    continue
+
+        # Link
+        if ch == "[":
+            close_b = find_matching_bracket(text, i)
+            if close_b != -1 and close_b + 1 < n and text[close_b + 1] == "(":
+                # Find matching ')' balancing nested parentheses
+                p = close_b + 2
+                pdepth = 1
+                while p < n and pdepth > 0:
+                    if text[p] == "(":
+                        pdepth += 1
+                    elif text[p] == ")":
+                        pdepth -= 1
+                    p += 1
+                if pdepth == 0:
+                    label = text[i + 1:close_b]
+                    raw_href = text[close_b + 2:p - 1]
+                    href, external = resolve_link(raw_href, ctx["source_dir"], ctx["out_dir"], ctx["lang"])
+                    attrs = f'href="{escape(href, quote=True)}"'
+                    if external:
+                        attrs += ' target="_blank" rel="noopener"'
+                    out.append(f"<a {attrs}>{render_inline(label, ctx)}</a>")
+                    i = p
+                    continue
+
+        # Strong **...**
+        if text.startswith("**", i):
+            end = text.find("**", i + 2)
+            if end != -1 and end > i + 2:
+                out.append(f"<strong>{render_inline(text[i + 2:end], ctx)}</strong>")
+                i = end + 2
+                continue
+
+        # Emphasis *...*
+        if ch == "*" and i + 1 < n and not text[i + 1].isspace():
+            end = text.find("*", i + 1)
+            if end != -1 and end > i + 1 and not text[end - 1].isspace():
+                out.append(f"<em>{render_inline(text[i + 1:end], ctx)}</em>")
+                i = end + 1
+                continue
+
+        out.append(escape(ch, quote=False))
+        i += 1
+
+    return "".join(out)
+
+
+def split_table_row(line):
+    """Splits a Markdown pipe table row into trimmed cell strings."""
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|") and not s.endswith(r"\|"):
+        s = s[:-1]
+    cells = []
+    buf = []
+    in_code = False
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch == "\\" and i + 1 < len(s) and s[i + 1] == "|" and not in_code:
+            buf.append("|")
+            i += 2
+            continue
+        if ch == "`":
+            in_code = not in_code
+            buf.append(ch)
+            i += 1
+            continue
+        if ch == "|" and not in_code:
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(ch)
+        i += 1
+    cells.append("".join(buf).strip())
+    return cells
+
+
+def is_table_separator(line):
+    cells = split_table_row(line)
+    if not cells:
+        return False
+    return all(re.fullmatch(r":?-{3,}:?", c) for c in cells)
+
+
+def is_lang_switcher_line(line):
+    """Detects the GitHub-only `**English** · [한국어](...)` bar under H1."""
+    return "·" in line and "English" in line and "한국어" in line
+
+
+def render_figure(alt, raw_src, ctx):
+    src, _ = resolve_link(raw_src, ctx["source_dir"], ctx["out_dir"], ctx["lang"])
+    repo_rel = posixpath.normpath(posixpath.join(ctx["source_dir"], raw_src.strip()))
+    dims = image_dimensions(repo_rel)
+    dim_attrs = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+    loading = "eager" if ctx["figure_count"] == 0 else "lazy"
+    ctx["figure_count"] += 1
+    icons = rel_url(ctx["out_dir"], "assets/icons.svg")
+    label = escape(STRINGS[ctx["lang"]]["enlarge"], quote=True)
+    return (
+        '<figure class="doc-figure">'
+        f'<button type="button" class="doc-shot" aria-label="{label}">'
+        f'<img src="{escape(src, quote=True)}" alt="{escape(alt, quote=True)}"{dim_attrs} loading="{loading}">'
+        f'<span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="{icons}#expand"></use></svg></span>'
+        "</button>"
+        "</figure>"
+    )
+
+
+def parse_markdown(md_text, source_dir, out_dir, lang):
+    """Parses Markdown into {title, lead, toc, html}."""
+    lines = md_text.replace("\r\n", "\n").split("\n")
+    ctx = {"source_dir": source_dir, "out_dir": out_dir, "lang": lang, "figure_count": 0}
+    seen_ids = {}
+    toc = []
+    blocks = []
+    title = ""
+    lead_raw = ""
+    lead_html = ""
+    i = 0
+    n = len(lines)
+    expecting_intro = True
+
+    def is_block_start(idx):
+        if idx >= n:
+            return True
+        ln = lines[idx]
+        s = ln.strip()
+        if not s:
+            return True
+        if s.startswith("```"):
+            return True
+        if re.match(r"^#{1,6}\s+", s):
+            return True
+        if s.startswith(">"):
+            return True
+        if re.match(r"^[-*]\s+", s) or re.match(r"^\d+\.\s+", s):
+            return True
+        if re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", s):
+            return True
+        if "|" in s and idx + 1 < n and is_table_separator(lines[idx + 1]):
+            return True
+        return False
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+        if not stripped:
+            i += 1
+            continue
+
+        # Fenced code block
+        fence = re.match(r"^```([A-Za-z0-9_-]*)\s*$", stripped)
+        if fence:
+            code_lang = fence.group(1).lower()
+            i += 1
+            code_lines = []
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < n:
+                i += 1
+            code_text = "\n".join(code_lines)
+            lang_label = CODE_LANG_NAMES.get(code_lang, code_lang.upper() if code_lang else "Code")
+            copy_label = escape(STRINGS[lang]["copy"], quote=False)
+            blocks.append(
+                '<div class="code-block">'
+                '<div class="code-bar">'
+                f'<span class="code-lang">{escape(lang_label, quote=False)}</span>'
+                f'<button type="button" class="copy-code">{copy_label}</button>'
+                "</div>"
+                f"<pre><code>{escape(code_text, quote=False)}</code></pre>"
+                "</div>"
+            )
+            expecting_intro = False
+            continue
+
+        # Heading
+        hm = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        if hm:
+            level = len(hm.group(1))
+            raw_heading = hm.group(2).strip()
+            if level == 1 and not title:
+                title = strip_markdown_inline(raw_heading)
+                i += 1
+                continue
+            hid = slugify(raw_heading, seen_ids)
+            plain_heading = strip_markdown_inline(raw_heading)
+            if level in (2, 3):
+                toc.append((level, hid, plain_heading))
+            sec_label = escape(f'{STRINGS[lang]["section_link"]}: {plain_heading}', quote=True)
+            blocks.append(
+                f'<h{level} id="{escape(hid, quote=True)}">'
+                f'{render_inline(raw_heading, ctx)}'
+                f'<a class="heading-anchor" href="#{escape(hid, quote=True)}" aria-label="{sec_label}">#</a>'
+                f"</h{level}>"
+            )
+            expecting_intro = False
+            i += 1
+            continue
+
+        # Standalone image paragraph
+        im = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
+        if im:
+            blocks.append(render_figure(im.group(1), im.group(2), ctx))
+            expecting_intro = False
+            i += 1
+            continue
+
+        # Pipe table
+        if "|" in stripped and i + 1 < n and is_table_separator(lines[i + 1]):
+            headers = split_table_row(lines[i])
+            i += 2
+            rows = []
+            while i < n and lines[i].strip() and "|" in lines[i]:
+                rows.append(split_table_row(lines[i]))
+                i += 1
+            th_html = "".join(f"<th>{render_inline(cell, ctx)}</th>" for cell in headers)
+            tr_html = []
+            for row in rows:
+                padded = row + [""] * max(0, len(headers) - len(row))
+                tds = "".join(f"<td>{render_inline(cell, ctx)}</td>" for cell in padded[:len(headers)])
+                tr_html.append(f"<tr>{tds}</tr>")
+            blocks.append(
+                '<div class="table-wrap"><table>'
+                f"<thead><tr>{th_html}</tr></thead>"
+                f'<tbody>{"".join(tr_html)}</tbody>'
+                "</table></div>"
+            )
+            expecting_intro = False
+            continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            q_lines = []
+            while i < n and lines[i].strip().startswith(">"):
+                q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            q_paras = [p.strip() for p in "\n".join(q_lines).split("\n\n") if p.strip()]
+            q_html = "".join(f'<p>{render_inline(" ".join(p.splitlines()), ctx)}</p>' for p in q_paras)
+            blocks.append(f"<blockquote>{q_html}</blockquote>")
+            expecting_intro = False
+            continue
+
+        # Task list or unordered list
+        if re.match(r"^[-*]\s+", stripped):
+            items = []
+            is_task = True
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                item_text = re.sub(r"^[-*]\s+", "", lines[i].strip())
+                i += 1
+                while i < n and lines[i].startswith("  ") and lines[i].strip():
+                    item_text += " " + lines[i].strip()
+                    i += 1
+                tm = re.match(r"^\[([ xX])\]\s+(.*)$", item_text)
+                if tm:
+                    items.append((tm.group(1).lower() == "x", tm.group(2)))
+                else:
+                    is_task = False
+                    items.append((None, item_text))
+            if is_task:
+                li_html = []
+                for checked, text in items:
+                    chk = " checked" if checked else ""
+                    li_html.append(
+                        f'<li><label><input type="checkbox"{chk}>'
+                        f"<span>{render_inline(text, ctx)}</span></label></li>"
+                    )
+                blocks.append(f'<ul class="task-list">{"".join(li_html)}</ul>')
+            else:
+                li_html = "".join(f"<li>{render_inline(text, ctx)}</li>" for _, text in items)
+                blocks.append(f"<ul>{li_html}</ul>")
+            expecting_intro = False
+            continue
+
+        # Ordered list
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
+                i += 1
+                while i < n and lines[i].startswith("  ") and lines[i].strip():
+                    item_text += " " + lines[i].strip()
+                    i += 1
+                items.append(item_text)
+            li_html = "".join(f"<li>{render_inline(text, ctx)}</li>" for text in items)
+            blocks.append(f"<ol>{li_html}</ol>")
+            expecting_intro = False
+            continue
+
+        # Paragraph
+        p_lines = [stripped]
+        i += 1
+        while i < n and not is_block_start(i):
+            p_lines.append(lines[i].strip())
+            i += 1
+        para = " ".join(p_lines)
+
+        # Omit the GitHub-only top language switcher (`**English** · [한국어](...)`).
+        if expecting_intro and not blocks and not lead_html and is_lang_switcher_line(para):
+            continue
+
+        # Promote the first descriptive prose paragraph under H1 to the banner lead.
+        if expecting_intro and not lead_html and " · " not in para:
+            lead_raw = para
+            lead_html = render_inline(para, ctx)
+            expecting_intro = False
+            continue
+
+        blocks.append(f"<p>{render_inline(para, ctx)}</p>")
+
+    return {
+        "title": title,
+        "lead_raw": lead_raw,
+        "lead": lead_html,
+        "toc": toc,
+        "html": "\n".join(blocks),
+    }
+
+
+def render_page(
+    *,
+    lang,
+    out_dir,
+    page_title,
+    h1_title,
+    description,
+    active_section,
+    alt_en_target,
+    alt_ko_target,
+    crumbs,
+    lead_html,
+    banner_actions_html,
+    toc,
+    article_html,
+    pager,
+    latest_version,
+    include_dialog=False,
+):
+    s = STRINGS[lang]
+    home_target = "ko/" if lang == "ko" else ""
+    guide_target = "ko/guide/" if lang == "ko" else "guide/"
+    format_target = "ko/html-format/" if lang == "ko" else "html-format/"
+    releases_index_target = "ko/releases/" if lang == "ko" else "releases/"
+    latest_release_target = (
+        f"ko/releases/{latest_version}/" if lang == "ko" else f"releases/{latest_version}/"
+    ) if latest_version else releases_index_target
+
+    home_href = rel_url(out_dir, home_target) + ("?lang=en" if lang == "en" else "")
+    features_href = rel_url(out_dir, home_target) + ("?lang=en#features" if lang == "en" else "#features")
+    guide_href = rel_url(out_dir, guide_target)
+    format_href = rel_url(out_dir, format_target)
+    releases_href = rel_url(out_dir, releases_index_target)
+    latest_release_href = rel_url(out_dir, latest_release_target)
+
+    alt_en_href = rel_url(out_dir, alt_en_target)
+    alt_ko_href = rel_url(out_dir, alt_ko_target)
+    en_cur = ' aria-current="page"' if lang == "en" else ""
+    ko_cur = ' aria-current="page"' if lang == "ko" else ""
+
+    favicon = rel_url(out_dir, "assets/favicon.png")
+    apple_icon = rel_url(out_dir, "assets/overpoint.png")
+    site_css = rel_url(out_dir, "assets/site.css")
+    docs_css = rel_url(out_dir, "assets/docs.css")
+    docs_js = rel_url(out_dir, "assets/docs.js")
+    icons = rel_url(out_dir, "assets/icons.svg")
+    canonical = f"{SITE_ORIGIN}/{out_dir.strip('/')}/" if out_dir.strip("/") else f"{SITE_ORIGIN}/"
+
+    nav_guide_cur = ' aria-current="page"' if active_section == "guide" else ""
+    nav_format_cur = ' aria-current="page"' if active_section == "html-format" else ""
+    nav_rel_cur = ' aria-current="page"' if active_section == "releases" else ""
+
+    crumb_parts = []
+    for idx, (label, target) in enumerate(crumbs):
+        if idx > 0:
+            crumb_parts.append('<span class="sep" aria-hidden="true">/</span>')
+        if target is None:
+            crumb_parts.append(f"<span>{escape(label, quote=False)}</span>")
+        else:
+            crumb_url = home_href if target == home_target else rel_url(out_dir, target)
+            crumb_parts.append(f'<a href="{escape(crumb_url, quote=True)}">{escape(label, quote=False)}</a>')
+    crumbs_html = "".join(crumb_parts)
+
+    toc_items_html = "\n".join(
+        f'          <li class="level-{level}"><a href="#{escape(hid, quote=True)}">{escape(text, quote=False)}</a></li>'
+        for level, hid, text in toc
+    )
+
+    desktop_toc_block = ""
+    mobile_toc_block = ""
+    if toc:
+        desktop_toc_block = (
+            '\n      <div class="side-group">\n'
+            f'        <p class="side-heading">{escape(s["toc_heading"], quote=False)}</p>\n'
+            '        <ul class="side-toc">\n'
+            f"{toc_items_html}\n"
+            "        </ul>\n"
+            "      </div>"
+        )
+        mobile_toc_block = (
+            '\n        <div class="doc-toc-mobile">\n'
+            "          <details>\n"
+            f'            <summary>{escape(s["toc_heading"], quote=False)}<svg aria-hidden="true" class="icon"><use href="{icons}#plus"></use></svg></summary>\n'
+            "            <ul>\n"
+            f"{toc_items_html}\n"
+            "            </ul>\n"
+            "          </details>\n"
+            "        </div>"
+        )
+
+    pager_html = ""
+    if pager:
+        prev_item, next_item = pager
+        parts = []
+        if prev_item:
+            plabel, ptarget = prev_item
+            parts.append(
+                f'          <a class="pager-prev" href="{escape(rel_url(out_dir, ptarget), quote=True)}">'
+                f'<span class="pager-label">{escape(s["previous"], quote=False)}</span>'
+                f'<span class="pager-title">← {escape(plabel, quote=False)}</span></a>'
+            )
+        if next_item:
+            nlabel, ntarget = next_item
+            parts.append(
+                f'          <a class="pager-next" href="{escape(rel_url(out_dir, ntarget), quote=True)}">'
+                f'<span class="pager-label">{escape(s["next"], quote=False)}</span>'
+                f'<span class="pager-title">{escape(nlabel, quote=False)} →</span></a>'
+            )
+        pager_html = '\n        <div class="doc-pager" role="navigation" aria-label="Document navigation">\n' + "\n".join(parts) + "\n        </div>"
+
+    lead_block = f'\n        <p class="doc-lead">{lead_html}</p>' if lead_html else ""
+    actions_block = f'\n        <div class="doc-banner-actions">{banner_actions_html}</div>' if banner_actions_html else ""
+    dialog_block = ""
+    if include_dialog:
+        dialog_block = (
+            f'\n  <dialog aria-label="{escape(s["screenshot_dialog"], quote=True)}">\n'
+            f'    <form method="dialog"><button type="submit" aria-label="{escape(s["close"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#close"></use></svg></button></form>\n'
+            "    <div></div>\n"
+            "  </dialog>"
+        )
+
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(page_title, quote=False)}</title>
+  <meta name="description" content="{escape(description, quote=True)}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{escape(canonical, quote=True)}">
+  <meta property="og:title" content="{escape(page_title, quote=True)}">
+  <meta property="og:description" content="{escape(description, quote=True)}">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{SITE_ORIGIN}/{s["og_image"]}">
+  <link rel="alternate" hreflang="en" href="{escape(alt_en_href, quote=True)}">
+  <link rel="alternate" hreflang="ko" href="{escape(alt_ko_href, quote=True)}">
+  <link rel="alternate" hreflang="x-default" href="{escape(alt_en_href, quote=True)}">
+  <link rel="icon" href="{escape(favicon, quote=True)}">
+  <link rel="apple-touch-icon" href="{escape(apple_icon, quote=True)}">
+  <link rel="stylesheet" href="{escape(site_css, quote=True)}">
+  <link rel="stylesheet" href="{escape(docs_css, quote=True)}">
+  <script src="{escape(docs_js, quote=True)}" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">{escape(s["skip"], quote=False)}</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="{escape(home_href, quote=True)}" class="wordmark"><img src="{escape(apple_icon, quote=True)}" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="{escape(s["nav_label"], quote=True)}">
+        <a href="{escape(features_href, quote=True)}">{escape(s["features"], quote=False)}</a>
+        <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
+        <a href="{escape(latest_release_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
+        <a class="repo" href="{GH_REPO}" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="{icons}#github"></use></svg>GitHub</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
+        <div>
+          <a href="{escape(alt_en_href, quote=True)}" hreflang="en" lang="en"{en_cur}>English</a>
+          <a href="{escape(alt_ko_href, quote=True)}" hreflang="ko" lang="ko"{ko_cur}>한국어</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="{escape(s["menu"], quote=True)}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="{icons}#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="{icons}#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs">{crumbs_html}</div>
+        <h1>{escape(h1_title, quote=False)}</h1>{lead_block}{actions_block}
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="{escape(s["docs_heading"], quote=True)}">
+        <div class="side-group">
+          <p class="side-heading">{escape(s["docs_heading"], quote=False)}</p>
+          <ul class="side-nav">
+            <li><a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a></li>
+            <li><a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["html_format"], quote=False)}</a></li>
+            <li><a href="{escape(releases_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a></li>
+          </ul>
+        </div>{desktop_toc_block}
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
+            <a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["html_format_short"], quote=False)}</a>
+            <a href="{escape(releases_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
+          </div>{mobile_toc_block}
+        </div>
+        <div class="doc-prose">
+{article_html}
+        </div>{pager_html}
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="{escape(home_href, quote=True)}"><img src="{escape(apple_icon, quote=True)}" alt="" width="34" height="34">OverPoint</a>
+      <a href="{escape(guide_href, quote=True)}">{escape(s["guide"], quote=False)}</a>
+      <a href="{escape(format_href, quote=True)}">{escape(s["html_format_short"], quote=False)}</a>
+      <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
+      <a href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}</a>
+      <a href="{GH_REPO}" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="{icons}#github"></use></svg>GitHub</a>
+    </footer>
+  </div>{dialog_block}
+</body>
+</html>
+"""
+
+
+def build_all():
+    """Returns dict mapping relative output Path -> rendered HTML content."""
+    versions = discover_releases()
+    latest = versions[0] if versions else None
+    outputs = {}
+
+    for lang in ("en", "ko"):
+        s = STRINGS[lang]
+        prefix = "ko/" if lang == "ko" else ""
+        suffix = ".ko.md" if lang == "ko" else ".md"
+
+        # 1. User guide
+        guide_src = ROOT / "docs" / f"guide{suffix}"
+        guide_dir = f"{prefix}guide"
+        parsed = parse_markdown(guide_src.read_text(encoding="utf-8"), "docs", guide_dir, lang)
+        outputs[pathlib.Path(guide_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=guide_dir,
+            page_title=f'{parsed["title"]} — OverPoint',
+            h1_title=parsed["title"],
+            description=s["guide_desc"],
+            active_section="guide",
+            alt_en_target="guide/",
+            alt_ko_target="ko/guide/",
+            crumbs=[(s["home"], prefix), (s["guide"], None)],
+            lead_html=parsed["lead"],
+            banner_actions_html="",
+            toc=parsed["toc"],
+            article_html=parsed["html"],
+            pager=(None, (s["html_format"], f"{prefix}html-format/")),
+            latest_version=latest,
+            include_dialog=True,
+        )
+
+        # 2. HTML slide format
+        format_src = ROOT / "docs" / f"html-format{suffix}"
+        format_dir = f"{prefix}html-format"
+        parsed_fmt = parse_markdown(format_src.read_text(encoding="utf-8"), "docs", format_dir, lang)
+        outputs[pathlib.Path(format_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=format_dir,
+            page_title=f'{parsed_fmt["title"]} — OverPoint',
+            h1_title=parsed_fmt["title"],
+            description=s["format_desc"],
+            active_section="html-format",
+            alt_en_target="html-format/",
+            alt_ko_target="ko/html-format/",
+            crumbs=[(s["home"], prefix), (s["html_format"], None)],
+            lead_html=parsed_fmt["lead"],
+            banner_actions_html="",
+            toc=parsed_fmt["toc"],
+            article_html=parsed_fmt["html"],
+            pager=((s["guide"], f"{prefix}guide/"), (s["releases"], f"{prefix}releases/")),
+            latest_version=latest,
+            include_dialog=False,
+        )
+
+        # 3. Individual release notes pages + Releases index
+        release_cards = []
+        for idx, ver in enumerate(versions):
+            rel_src = ROOT / "releases" / f"{ver}{suffix}"
+            if not rel_src.exists():
+                rel_src = ROOT / "releases" / f"{ver}.md"
+            rel_dir = f"{prefix}releases/{ver}"
+            parsed_rel = parse_markdown(rel_src.read_text(encoding="utf-8"), "releases", rel_dir, lang)
+
+            dmg_rel = f"downloads/OverPoint-{ver}.dmg"
+            sha_rel = f"downloads/OverPoint-{ver}.dmg.sha256"
+            icons_rel = rel_url(rel_dir, "assets/icons.svg")
+            actions = []
+            if (ROOT / dmg_rel).is_file():
+                actions.append(
+                    f'<a class="button primary" href="{escape(rel_url(rel_dir, dmg_rel), quote=True)}">'
+                    f'<svg aria-hidden="true" class="icon"><use href="{icons_rel}#apple"></use></svg>'
+                    f'{escape(s["download_dmg"], quote=False)} ({ver})</a>'
+                )
+            if (ROOT / sha_rel).is_file():
+                actions.append(
+                    f'<a class="button secondary" href="{escape(rel_url(rel_dir, sha_rel), quote=True)}">'
+                    f'<svg aria-hidden="true" class="icon"><use href="{icons_rel}#down"></use></svg>'
+                    f'{escape(s["checksum"], quote=False)}</a>'
+                )
+
+            older_ver = versions[idx + 1] if idx + 1 < len(versions) else None
+            newer_ver = versions[idx - 1] if idx > 0 else None
+            prev_link = (f"OverPoint {newer_ver}", f"{prefix}releases/{newer_ver}/") if newer_ver else (s["all_releases"], f"{prefix}releases/")
+            next_link = (f"OverPoint {older_ver}", f"{prefix}releases/{older_ver}/") if older_ver else (s["guide"], f"{prefix}guide/")
+
+            outputs[pathlib.Path(rel_dir) / "index.html"] = render_page(
+                lang=lang,
+                out_dir=rel_dir,
+                page_title=f'{parsed_rel["title"]} — {s["releases"]} — OverPoint',
+                h1_title=parsed_rel["title"],
+                description=strip_markdown_inline(parsed_rel["lead_raw"]) or s["releases_desc"],
+                active_section="releases",
+                alt_en_target=f"releases/{ver}/",
+                alt_ko_target=f"ko/releases/{ver}/",
+                crumbs=[(s["home"], prefix), (s["releases"], f"{prefix}releases/"), (f"v{ver}", None)],
+                lead_html=parsed_rel["lead"],
+                banner_actions_html=" ".join(actions),
+                toc=parsed_rel["toc"],
+                article_html=parsed_rel["html"],
+                pager=(prev_link, next_link),
+                latest_version=latest,
+                include_dialog=False,
+            )
+
+            # Build card entry for the releases index page
+            idx_dir = f"{prefix}releases"
+            idx_icons = rel_url(idx_dir, "assets/icons.svg")
+            idx_ctx = {"source_dir": "releases", "out_dir": idx_dir, "lang": lang, "figure_count": 0}
+            badge = f'<span class="doc-badge">{escape(s["latest"], quote=False)}</span>' if idx == 0 else ""
+            card_links = [
+                f'<a class="release-card-link" href="{escape(rel_url(idx_dir, f"{prefix}releases/{ver}/"), quote=True)}">'
+                f'{escape(s["read_notes"], quote=False)}'
+                f'<svg aria-hidden="true" class="icon"><use href="{idx_icons}#arrow"></use></svg></a>'
+            ]
+            if (ROOT / dmg_rel).is_file():
+                card_links.append(
+                    f'<a class="release-card-link" href="{escape(rel_url(idx_dir, dmg_rel), quote=True)}">'
+                    f'<svg aria-hidden="true" class="icon"><use href="{idx_icons}#down"></use></svg>'
+                    f'OverPoint-{ver}.dmg</a>'
+                )
+            if (ROOT / sha_rel).is_file():
+                card_links.append(
+                    f'<a class="release-card-link" href="{escape(rel_url(idx_dir, sha_rel), quote=True)}">'
+                    f'{escape(s["checksum"], quote=False)}</a>'
+                )
+            card_lead_html = render_inline(parsed_rel["lead_raw"], idx_ctx) if parsed_rel["lead_raw"] else ""
+            card_lead = f"<p>{card_lead_html}</p>" if card_lead_html else ""
+            release_cards.append(
+                '<section class="release-card">'
+                '<div class="release-card-head">'
+                f'<h2><a class="release-card-link" href="{escape(rel_url(idx_dir, f"{prefix}releases/{ver}/"), quote=True)}">{escape(parsed_rel["title"], quote=False)}</a></h2>'
+                f"{badge}"
+                "</div>"
+                f"{card_lead}"
+                f'<div class="release-card-links">{"".join(card_links)}</div>'
+                "</section>"
+            )
+
+        idx_dir = f"{prefix}releases"
+        outputs[pathlib.Path(idx_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=idx_dir,
+            page_title=f'{s["releases_title"]} — OverPoint',
+            h1_title=s["releases_title"],
+            description=s["releases_desc"],
+            active_section="releases",
+            alt_en_target="releases/",
+            alt_ko_target="ko/releases/",
+            crumbs=[(s["home"], prefix), (s["releases"], None)],
+            lead_html=escape(s["releases_lead"], quote=False),
+            banner_actions_html="",
+            toc=[],
+            article_html='<div class="release-list">\n' + "\n".join(release_cards) + "\n</div>",
+            pager=((s["html_format"], f"{prefix}html-format/"), (s["guide"], f"{prefix}guide/")),
+            latest_version=latest,
+            include_dialog=False,
+        )
+
+    return outputs
+
+
+class PageInspector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.refs = []
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        if "id" in attr_map and attr_map["id"]:
+            self.ids.add(attr_map["id"])
+        for key in ("href", "src"):
+            if key in attr_map and attr_map[key]:
+                if tag == "use":
+                    continue
+                self.refs.append((tag, key, attr_map[key]))
+
+
+def validate_site(generated_paths):
+    """Validates internal links, heading fragments, and absence of GitHub blob doc links."""
+    home_pages = [
+        ROOT / "index.html",
+        ROOT / "ko" / "index.html",
+        ROOT / "ja" / "index.html",
+        ROOT / "zh-Hans" / "index.html",
+        ROOT / "fr" / "index.html",
+        ROOT / "de" / "index.html",
+    ]
+    pages_to_check = [p for p in home_pages if p.is_file()] + [ROOT / p for p in generated_paths]
+    parsed_pages = {}
+    errors = []
+
+    for path in pages_to_check:
+        if not path.is_file():
+            errors.append(f"Missing page: {path.relative_to(ROOT)}")
+            continue
+        inspector = PageInspector()
+        inspector.feed(path.read_text(encoding="utf-8"))
+        parsed_pages[path.resolve()] = inspector
+
+    for path, inspector in parsed_pages.items():
+        rel_page = path.relative_to(ROOT)
+        page_dir = path.parent
+        for tag, attr, raw in inspector.refs:
+            if GH_BLOB_PREFIX in raw or GH_TREE_PREFIX in raw:
+                errors.append(f"{rel_page}: still links to GitHub source view: {raw}")
+                continue
+            parsed = urlsplit(raw)
+            if parsed.scheme in ("http", "https", "mailto", "data"):
+                continue
+            frag = unquote(parsed.fragment)
+            base = unquote(parsed.path)
+            if not base:
+                target_file = path
+            else:
+                candidate = (page_dir / base).resolve()
+                if candidate.is_dir():
+                    target_file = candidate / "index.html"
+                else:
+                    target_file = candidate
+            if not target_file.exists():
+                errors.append(f"{rel_page}: broken {attr} -> {raw} (missing {target_file})")
+                continue
+            if frag and target_file in parsed_pages:
+                if frag not in parsed_pages[target_file].ids:
+                    errors.append(f"{rel_page}: broken fragment #{frag} in {raw}")
+
+    return errors
+
+
+def main():
+    check_only = "--check" in sys.argv
+    outputs = build_all()
+    stale = []
+
+    for rel_path, content in sorted(outputs.items()):
+        dest = ROOT / rel_path
+        existing = dest.read_text(encoding="utf-8") if dest.is_file() else None
+        if check_only:
+            if existing != content:
+                stale.append(str(rel_path))
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
+
+    if check_only and stale:
+        for item in stale:
+            print(f"Out of date: {item}", file=sys.stderr)
+        print("Run `python3 scripts/build-docs.py` to regenerate documentation pages.", file=sys.stderr)
+        return 1
+
+    errors = validate_site(list(outputs.keys()))
+    if errors:
+        for err in errors:
+            print(f"ERROR: {err}", file=sys.stderr)
+        return 1
+
+    action = "Checked" if check_only else "Built"
+    print(f"{action} {len(outputs)} documentation pages with 0 broken links.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
