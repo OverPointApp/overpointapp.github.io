@@ -37,9 +37,6 @@ img, iframe, svg { display: block; flex-shrink: 0 }
 nav { gap: clamp(24px, 2.8vw, 42px) }
 nav a, .language summary, footer a { min-height: 42px; gap: 4px; transition: color .18s }
 nav a:hover, .language summary:hover, footer a:hover { color: var(--blue) }
-nav a:not(.repo) .icon { width: 13px; height: 13px; stroke-width: 2; color: #788293 }
-.repo { gap: 7px }
-.repo .icon { width: 19px; height: 19px }
 .language { position: relative; border: 0; padding-left: 27px; margin-left: 26px; font-size: 14px }
 .language::before { content: ""; position: absolute; left: 0; top: 12px; height: 18px; width: 1px; background: #dce0e7 }
 .language summary { padding: 0; gap: 7px; font: inherit; letter-spacing: inherit }

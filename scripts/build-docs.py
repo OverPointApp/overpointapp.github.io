@@ -791,7 +791,6 @@ def render_page(
         <a href="{escape(features_href, quote=True)}">{escape(s["features"], quote=False)}</a>
         <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
         <a href="{escape(latest_release_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
-        <a class="repo" href="{GH_REPO}" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="{icons}#github"></use></svg>GitHub</a>
       </nav>
       <details class="language">
         <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="{icons}#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
@@ -846,7 +845,6 @@ def render_page(
       <a href="{escape(format_href, quote=True)}">{escape(s["html_format_short"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
       <a href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}</a>
-      <a href="{GH_REPO}" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="{icons}#github"></use></svg>GitHub</a>
     </footer>
   </div>{dialog_block}
 </body>
