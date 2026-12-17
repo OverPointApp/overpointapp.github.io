@@ -51,6 +51,20 @@ modal.addEventListener('click', e => {
   if (e.target === modal) modal.close();
 });
 
+// The cover shows one large play button. The browser's own controls take over from there.
+const film = $('.player video');
+if (film) {
+  const play = $('.player button');
+  film.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', () => film.play());
+  film.addEventListener('play', () => {
+    film.controls = true;
+    if (document.activeElement === play) film.focus();
+    play.hidden = true;
+  }, { once: true });
+}
+
 function setupTimer() {
   let elapsed = 0;
   let started = 0;

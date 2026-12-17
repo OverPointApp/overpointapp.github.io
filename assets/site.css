@@ -168,6 +168,16 @@ iframe, .drawing, .end { width: 100%; height: 100%; position: absolute; inset: 0
   .side .stage { flex: none }
 }
 
+/* Introduction film. Only the pages that have one include this section. */
+.film { text-align: center; width: min(1050px, 83.5%); margin-inline: auto; padding-bottom: 134px; scroll-margin-top: 40px }
+.film p { color: var(--body); font-size: clamp(16px, 1.42vw, 19px); line-height: 1.58; letter-spacing: -.023em; margin-top: 14px; text-wrap: balance }
+.player { position: relative; margin-top: 36px; border-radius: 18px; overflow: hidden; background: #0d1226; box-shadow: 0 32px 60px -22px #0b194765, 0 14px 25px -13px #13192f47 }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16/9 }
+.player button { position: absolute; inset: 0; width: 100% }
+.player button:focus-visible { outline-offset: -6px; border-radius: 18px }
+.player button .icon { position: absolute; left: 6.25%; top: 64%; width: 88px; height: 88px; padding: 27px 24px 27px 30px; border-radius: 50%; color: white; fill: currentColor; background: #1358ed; box-shadow: 0 10px 30px #0006; transition: transform .2s }
+.player button:hover .icon { transform: scale(1.07) }
+
 /* Native app screenshots and questions */
 h2 { font-size: clamp(36px, 3.5vw, 49px); letter-spacing: -.04em; line-height: 1.1; font-weight: 660; text-wrap: balance }
 :lang(ko) h2 { font-size: clamp(32px, 3.15vw, 44px); font-weight: 690; letter-spacing: -.038em; line-height: 1.23 }
@@ -245,6 +255,7 @@ footer .icon { margin-right: 3px }
   .switch { gap: 12px }
   .note-label { margin-top: 0 }
   .sky { padding-bottom: 75px }
+  .film { width: 91%; padding-bottom: 80px }
   .features { grid-template-columns: 1fr; padding-bottom: 80px; gap: 32px }
   .features, .faq { max-width: 680px }
   .choices { margin-block: 15px 22px }
@@ -312,6 +323,9 @@ footer .icon { margin-right: 3px }
   .tool .icon { width: 16px; height: 16px }
   .caption { margin-top: 20px; flex-direction: column; gap: 2px; text-align: center; font-size: 13px }
   .caption .hint { min-height: 20px }
+  .film { max-width: 565px; width: 92%; padding-bottom: 64px }
+  .player { margin-top: 24px; border-radius: 12px }
+  .player button .icon { width: 48px; height: 48px; padding: 14px 13px 14px 16px }
   .features, .faq { width: 88%; padding-block: 10px 70px; scroll-margin-top: 8px }
   .faq { padding-top: 56px }
   .choices p { margin-left: 0 }

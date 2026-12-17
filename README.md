@@ -35,6 +35,7 @@ The main frame controls the slide and step. The other frame shows the next revea
 - The user guide and the HTML slide format are in `docs/`, each in English and Korean, with the pictures they use. Edit both languages together.
 - Maintain the six `Sample*.html` files in the app’s `Examples/` directory. Copy them into `examples/` when updating the demo between releases. Keep the slide IDs, step counts and `OverPointDeck` methods consistent across languages.
 - Social previews in `assets/sample-<language>.jpg` are 1200 × 675 captures of each cover with reduced motion enabled.
+- Only the Korean page has the introduction film, because its captions are in Korean. The film is `assets/film-ko.mp4` and its cover is `assets/film-ko.jpg`.
 
 ## Before publishing
 
