@@ -169,7 +169,7 @@ iframe, .drawing, .end { width: 100%; height: 100%; position: absolute; inset: 0
 }
 
 /* Introduction film. It stands in for the demo until someone asks for the demo, and fits the first screen. */
-.film { margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 450px) * 16 / 9)) }
+.film { margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 510px) * 16 / 9)) }
 .player { position: relative; border-radius: 18px; overflow: hidden; background: #0d1226; box-shadow: 0 32px 60px -22px #0b194765, 0 14px 25px -13px #13192f47, 0 0 0 6px #ffffff59, 0 0 0 7px #ffffff70 }
 .player video { display: block; width: 100%; height: auto; aspect-ratio: 16/9 }
 .player button { position: absolute; inset: 0; width: 100% }
@@ -220,6 +220,7 @@ footer .wordmark { color: var(--ink); font-size: 18px; gap: 6px }
 footer .icon { margin-right: 3px }
 
 @media (max-height: 820px) and (min-width: 921px) {
+  .film { width: min(820px, 83.5%, max(560px, (100vh - 450px) * 16 / 9)) }
   .topbar { height: 74px }
   .intro { padding-top: 34px; padding-bottom: 39px }
   h1 { font-size: min(6.25vw, 76px) }
