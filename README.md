@@ -1,8 +1,8 @@
 # OverPoint for Mac
 
-**[Download OverPoint](https://overpoint.app/)** · [User guide](https://overpoint.app/guide/) · [HTML slide format](https://overpoint.app/html-format/) · [Release notes](https://overpoint.app/releases/) · [Report an issue](https://github.com/OverPointApp/overpointapp.github.io/issues)
+**[Download OverPoint](https://overpoint.app/)** · [User guide](https://overpoint.app/guide/) · [OPHTML format](https://overpoint.app/ophtml/) · [Release notes](https://overpoint.app/releases/) · [Report an issue](https://github.com/OverPointApp/overpointapp.github.io/issues)
 
-**[OverPoint 다운로드](https://overpoint.app/ko/)** · [사용 설명서](https://overpoint.app/ko/guide/) · [HTML 슬라이드 규격](https://overpoint.app/ko/html-format/) · [릴리즈 노트](https://overpoint.app/ko/releases/) · [문제 신고](https://github.com/OverPointApp/overpointapp.github.io/issues)
+**[OverPoint 다운로드](https://overpoint.app/ko/)** · [사용 설명서](https://overpoint.app/ko/guide/) · [OPHTML 규격](https://overpoint.app/ko/ophtml/) · [릴리즈 노트](https://overpoint.app/ko/releases/) · [문제 신고](https://github.com/OverPointApp/overpointapp.github.io/issues)
 
 This repository hosts the OverPoint website, its documentation and its downloads. GitHub Pages serves the root of `main` over HTTPS. It needs no build tools or external scripts.
 
@@ -14,7 +14,7 @@ The root page uses the browser’s primary locale. For example, `fr-CA` opens `/
 
 ## Live demo
 
-Each page shows its own [standalone HTML deck](docs/html-format.md) in a single slide-show window (`OverPoint.ophtml`) with step navigation, a laser pointer (`⌘L`), and a drawing pen (`⌘P`). The same file opens in a new tab and downloads as `Sample.html`.
+Each page shows its own [standalone OPHTML deck](docs/ophtml.md) in a single slide-show window (`OverPoint.ophtml`) with step navigation, a laser pointer (`⌘L`), and a drawing pen (`⌘P`). The same file opens in a new tab and downloads as `Sample.html`.
 
 | Language | Page | Deck |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ On pages without an introduction film, the demo button jumps to the coffee price
 - Keep all six pages, including the language menu and alternate links, in sync. They share `assets/site.css` and `assets/site.js`.
 - The app’s release workflow publishes each new version here. It adds the DMG and its checksum to `downloads/` and the notes to `releases/`, copies the app’s sample decks to `examples/`, runs `scripts/build-docs.py` to build the release note web pages, then updates the DMG links, version label and release notes links on every page. Keep the form of those links and the label, because the workflow looks for them.
 - `downloads/latest.json` tells installed copies of OverPoint which version to download. Do not edit it or a published DMG by hand.
-- The user guide and the HTML slide format sources are in `docs/`, each in English and Korean, with the pictures they use. Edit both languages together, then run `python3 scripts/build-docs.py` to regenerate the web pages under `guide/`, `html-format/`, `releases/`, and `ko/`. Run `python3 scripts/build-docs.py --check` to verify that generated pages and internal links are up to date.
+- The user guide and the OPHTML format sources are in `docs/`, each in English and Korean, with the pictures they use. Edit both languages together, then run `python3 scripts/build-docs.py` to regenerate the web pages under `guide/`, `ophtml/`, `html-format/`, `releases/`, and `ko/`. Run `python3 scripts/build-docs.py --check` to verify that generated pages and internal links are up to date.
 - Maintain the six `Sample*.html` files in the app’s `Examples/` directory. Copy them into `examples/` when updating the demo between releases. Keep the slide IDs, step counts and `OverPointDeck` methods consistent across languages.
 - Social previews in `assets/sample-<language>.jpg` are 1200 × 675 captures of each cover with reduced motion enabled.
 - Only the Korean page has the introduction film, because its captions are in Korean. Both desktop and mobile use the 16:9 `assets/film-ko.mp4` and its cover `assets/film-ko.jpg`. It shares the same width as the slide-show demo and stands in for it until a visitor presses the demo button, which then switches to playing the film again; the demo frame loads only when opened.

@@ -2,14 +2,16 @@
 """Builds static web pages for OverPoint documentation and release notes.
 
 Reads the English and Korean Markdown sources in docs/ and releases/ and writes
-styled, self-contained HTML pages under guide/, html-format/, releases/, and
-ko/{guide,html-format,releases}/. Needs only the Python standard library.
+styled, self-contained HTML pages under guide/, ophtml/, releases/, and
+ko/{guide,ophtml,releases}/, plus redirect pages at html-format/ and
+ko/html-format/. Needs only the Python standard library.
 
     python3 scripts/build-docs.py          build all pages and validate links
     python3 scripts/build-docs.py --check  verify generated pages are up to date
 """
 from html import escape
 from html.parser import HTMLParser
+import json
 import pathlib
 import posixpath
 import re
@@ -45,8 +47,8 @@ STRINGS = {
         "nav_label": "Main navigation",
         "features": "Features",
         "guide": "User guide",
-        "html_format": "HTML slide format",
-        "html_format_short": "HTML format",
+        "ophtml": "OPHTML format",
+        "ophtml_short": "OPHTML format",
         "releases": "Release notes",
         "all_releases": "All releases",
         "home": "Home",
@@ -70,8 +72,8 @@ STRINGS = {
         "checksum": "SHA-256",
         "releases_title": "Release notes",
         "releases_lead": "Updates, installers, and SHA-256 checksums for OverPoint for Mac.",
-        "guide_desc": "How to install, present, edit, and author HTML slide decks with OverPoint for Mac.",
-        "format_desc": "The OverPoint HTML slide format specification (draft 1.0) for editable, interactive slide decks.",
+        "guide_desc": "How to install, present, edit, and author OPHTML slide decks with OverPoint for Mac.",
+        "format_desc": "The OPHTML 1.0 specification for OverPoint’s editable, interactive HTML presentation format.",
         "releases_desc": "Release notes, downloads, and SHA-256 checksums for OverPoint for Mac.",
         "screenshot_dialog": "OverPoint screenshot",
         "mac_req": "Apple silicon · macOS 13 or later",
@@ -81,8 +83,8 @@ STRINGS = {
         "nav_label": "주요 메뉴",
         "features": "주요 기능",
         "guide": "사용 설명서",
-        "html_format": "HTML 슬라이드 규격",
-        "html_format_short": "HTML 규격",
+        "ophtml": "OPHTML 규격",
+        "ophtml_short": "OPHTML 규격",
         "releases": "릴리즈 노트",
         "all_releases": "전체 릴리즈",
         "home": "홈",
@@ -106,8 +108,8 @@ STRINGS = {
         "checksum": "SHA-256",
         "releases_title": "릴리즈 노트",
         "releases_lead": "Mac용 OverPoint의 버전별 변경 사항, 설치 파일, SHA-256 체크섬을 확인할 수 있습니다.",
-        "guide_desc": "Mac용 OverPoint 설치, 발표, 편집, 에이전트 연동, HTML 발표 자료 작성 안내서입니다.",
-        "format_desc": "편집 가능하고 상호작용하는 발표 자료를 위한 OverPoint HTML 슬라이드 규격(초안 1.0)입니다.",
+        "guide_desc": "Mac용 OverPoint 설치, 발표, 편집, 에이전트 연동, OPHTML 발표 자료 작성 안내서입니다.",
+        "format_desc": "OverPoint의 편집 가능하고 상호작용하는 프레젠테이션을 위한 OPHTML 규격(초안 1.0)입니다.",
         "releases_desc": "Mac용 OverPoint 버전별 릴리즈 노트, 다운로드, SHA-256 체크섬 안내입니다.",
         "screenshot_dialog": "OverPoint 스크린샷",
         "mac_req": "Apple Silicon · macOS 13 이상",
@@ -161,10 +163,10 @@ def map_repo_path(repo_rel, lang):
         return "guide/"
     if norm == "docs/guide.ko.md":
         return "ko/guide/"
-    if norm == "docs/html-format.md":
-        return "html-format/"
-    if norm == "docs/html-format.ko.md":
-        return "ko/html-format/"
+    if norm in ("docs/ophtml.md", "docs/html-format.md"):
+        return "ophtml/"
+    if norm in ("docs/ophtml.ko.md", "docs/html-format.ko.md"):
+        return "ko/ophtml/"
     if norm in ("releases", "releases/"):
         return "ko/releases/" if lang == "ko" else "releases/"
     m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.md", norm)
@@ -666,7 +668,7 @@ def render_page(
     s = STRINGS[lang]
     home_target = "ko/" if lang == "ko" else ""
     guide_target = "ko/guide/" if lang == "ko" else "guide/"
-    format_target = "ko/html-format/" if lang == "ko" else "html-format/"
+    format_target = "ko/ophtml/" if lang == "ko" else "ophtml/"
     releases_index_target = "ko/releases/" if lang == "ko" else "releases/"
     latest_release_target = (
         f"ko/releases/{latest_version}/" if lang == "ko" else f"releases/{latest_version}/"
@@ -693,7 +695,7 @@ def render_page(
     canonical = f"{SITE_ORIGIN}/{out_dir.strip('/')}/" if out_dir.strip("/") else f"{SITE_ORIGIN}/"
 
     nav_guide_cur = ' aria-current="page"' if active_section == "guide" else ""
-    nav_format_cur = ' aria-current="page"' if active_section == "html-format" else ""
+    nav_format_cur = ' aria-current="page"' if active_section == "ophtml" else ""
     nav_rel_cur = ' aria-current="page"' if active_section == "releases" else ""
 
     crumb_parts = []
@@ -822,7 +824,7 @@ def render_page(
           <p class="side-heading">{escape(s["docs_heading"], quote=False)}</p>
           <ul class="side-nav">
             <li><a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a></li>
-            <li><a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["html_format"], quote=False)}</a></li>
+            <li><a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["ophtml"], quote=False)}</a></li>
             <li><a href="{escape(releases_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a></li>
           </ul>
         </div>{desktop_toc_block}
@@ -832,7 +834,7 @@ def render_page(
         <div class="doc-mobile-bar">
           <div class="doc-pills">
             <a href="{escape(guide_href, quote=True)}"{nav_guide_cur}>{escape(s["guide"], quote=False)}</a>
-            <a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["html_format_short"], quote=False)}</a>
+            <a href="{escape(format_href, quote=True)}"{nav_format_cur}>{escape(s["ophtml_short"], quote=False)}</a>
             <a href="{escape(releases_href, quote=True)}"{nav_rel_cur}>{escape(s["releases"], quote=False)}</a>
           </div>{mobile_toc_block}
         </div>
@@ -852,6 +854,34 @@ def render_page(
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
+</body>
+</html>
+"""
+
+
+def render_redirect(lang, target_rel, canonical_url, title, fragment_map):
+    """Generates a lightweight HTML redirect page that preserves and remaps URL fragments."""
+    label = "OPHTML 규격으로 이동" if lang == "ko" else "Continue to the OPHTML format"
+    mapping_json = json.dumps(fragment_map, ensure_ascii=False)
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <title>{escape(title, quote=False)}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{escape(canonical_url, quote=True)}">
+  <noscript><meta http-equiv="refresh" content="0; url={escape(target_rel, quote=True)}"></noscript>
+  <script>
+    (() => {{
+      const map = {mapping_json};
+      const raw = decodeURIComponent(location.hash.slice(1));
+      const next = raw ? "#" + encodeURIComponent(map[raw] || raw) : "";
+      location.replace({json.dumps(target_rel)} + next);
+    }})();
+  </script>
+</head>
+<body>
+  <p><a href="{escape(target_rel, quote=True)}">{escape(label, quote=False)}</a></p>
 </body>
 </html>
 """
@@ -886,14 +916,14 @@ def build_all():
             banner_actions_html="",
             toc=parsed["toc"],
             article_html=parsed["html"],
-            pager=(None, (s["html_format"], f"{prefix}html-format/")),
+            pager=(None, (s["ophtml"], f"{prefix}ophtml/")),
             latest_version=latest,
             include_dialog=True,
         )
 
-        # 2. HTML slide format
-        format_src = ROOT / "docs" / f"html-format{suffix}"
-        format_dir = f"{prefix}html-format"
+        # 2. OPHTML specification (+ redirect from legacy html-format/)
+        format_src = ROOT / "docs" / f"ophtml{suffix}"
+        format_dir = f"{prefix}ophtml"
         parsed_fmt = parse_markdown(format_src.read_text(encoding="utf-8"), "docs", format_dir, lang)
         outputs[pathlib.Path(format_dir) / "index.html"] = render_page(
             lang=lang,
@@ -901,10 +931,10 @@ def build_all():
             page_title=f'{parsed_fmt["title"]} — OverPoint',
             h1_title=parsed_fmt["title"],
             description=s["format_desc"],
-            active_section="html-format",
-            alt_en_target="html-format/",
-            alt_ko_target="ko/html-format/",
-            crumbs=[(s["home"], prefix), (s["html_format"], None)],
+            active_section="ophtml",
+            alt_en_target="ophtml/",
+            alt_ko_target="ko/ophtml/",
+            crumbs=[(s["home"], prefix), (s["ophtml"], None)],
             lead_html=parsed_fmt["lead"],
             banner_actions_html="",
             toc=parsed_fmt["toc"],
@@ -912,6 +942,50 @@ def build_all():
             pager=((s["guide"], f"{prefix}guide/"), (s["releases"], f"{prefix}releases/")),
             latest_version=latest,
             include_dialog=False,
+        )
+
+        legacy_dir = f"{prefix}html-format"
+        fragment_map = (
+            {
+                "1-문서와-슬라이드": "1-파일과-문서-구조",
+                "2-발표-메모": "3-발표-메모",
+                "3-단계와-이동": "2-단계와-이동",
+                "자료-안에서-이동하기": "키보드-탐색과-url-해시",
+                "4-레이아웃과-원본-편집": "4-실행-환경과-원본-편집",
+                "overpoint의-슬라이드-추가와-삭제": "슬라이드-추가와-삭제",
+                "5-규격-확장": "5-확장성과-버전",
+                "적용-범위": "속성-적용-범위",
+                "알-수-없는-이름": "알-수-없는-이름-처리",
+                "버전": "버전-규칙",
+                "6-기존-자료와의-호환성": "7-기존-자료와의-호환성",
+                "webpoint로-만든-자료": "webpoint-자료-호환성",
+                "사용자-정의-슬라이드-엔진-연동": "6-사용자-정의-슬라이드-엔진-api",
+                "7-발표-전-점검표": "발표-전-점검표",
+                "자료-생성을-위한-요청문": "외부-ai-도구용-요청문",
+            }
+            if lang == "ko"
+            else {
+                "1-document-and-slides": "1-file-and-document-structure",
+                "2-speaker-notes": "3-speaker-notes",
+                "3-steps-and-navigation": "2-steps-and-navigation",
+                "moving-through-a-deck": "keyboard-navigation-and-url-hash",
+                "4-layout-and-source-editing": "4-runtime-and-source-editing",
+                "slides-added-and-removed-by-overpoint": "adding-and-removing-slides",
+                "5-growing-the-format": "5-extensibility-and-versioning",
+                "scopes": "attribute-scopes",
+                "versions": "version-rules",
+                "6-compatibility-with-existing-decks": "7-compatibility-with-existing-decks",
+                "integrating-a-custom-slide-engine": "6-custom-slide-engine-api",
+                "7-preflight-checklist": "preflight-checklist",
+                "prompt-for-generating-a-deck": "prompt-for-external-ai-tools",
+            }
+        )
+        outputs[pathlib.Path(legacy_dir) / "index.html"] = render_redirect(
+            lang=lang,
+            target_rel="../ophtml/",
+            canonical_url=f"{SITE_ORIGIN}/{format_dir}/",
+            title=f'{parsed_fmt["title"]} — OverPoint',
+            fragment_map=fragment_map,
         )
 
         # 3. Individual release notes pages + Releases index
@@ -1013,7 +1087,7 @@ def build_all():
             banner_actions_html="",
             toc=[],
             article_html='<div class="release-list">\n' + "\n".join(release_cards) + "\n</div>",
-            pager=((s["html_format"], f"{prefix}html-format/"), (s["guide"], f"{prefix}guide/")),
+            pager=((s["ophtml"], f"{prefix}ophtml/"), (s["guide"], f"{prefix}guide/")),
             latest_version=latest,
             include_dialog=False,
         )

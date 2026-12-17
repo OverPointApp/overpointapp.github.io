@@ -10,7 +10,7 @@ Mac에서 HTML 슬라이드를 만들고 편집하고 발표할 수 있습니다
 
 ![왼쪽에 현재 슬라이드, 오른쪽에 다음 단계와 발표 메모, 아래에 타이머가 있는 발표자 화면](presenter.png)
 
-[발표하기](#사용법) · [단축키](#단축키) · [슬라이드 편집](#고치기) · [발표 자료 만들기](#발표-자료-만들기) · [HTML 규격](html-format.ko.md)
+[발표하기](#사용법) · [단축키](#단축키) · [슬라이드 편집](#고치기) · [발표 자료 만들기](#발표-자료-만들기) · [OPHTML 규격](ophtml.ko.md)
 
 OverPoint는 Swift와 WebKit으로 만든 네이티브 앱입니다. 별도의 도구 없이 슬라이드를 편집하고 발표할 수 있습니다. 글을 다듬거나 배치를 바꿀 때 도움이 필요하면 Claude Code나 Codex를 연결할 수 있습니다.
 
@@ -209,7 +209,7 @@ Keynote, Pages, Numbers, 이전 형식의 `.ppt` 파일은 PDF나 `.pptx`로 내
 
 같은 발표 자료를 다른 언어로도 볼 수 있습니다. [日本語](../examples/Sample.ja.html) · [简体中文](../examples/Sample.zh-Hans.html) · [Français](../examples/Sample.fr.html) · [Deutsch](../examples/Sample.de.html)
 
-[OverPoint HTML 슬라이드 규격 초안 1.0](html-format.ko.md)에 발표 메모, 탐색, 편집, 호환성, 발표 전 점검표가 있습니다.
+[OPHTML 규격(초안 1.0)](ophtml.ko.md)에 파일 구조, 단계와 이동, 발표 메모, 편집 모델, API, 호환성, 발표 전 점검표가 있습니다.
 
 | 항목 | 작성 방법 |
 | --- | --- |
@@ -230,7 +230,7 @@ AI 도구로 자료를 만들 때는 시작용 파일을 첨부하고 아래 요
 
 ### 다른 구조의 자료와 `OverPointDeck`
 
-자료가 자체 슬라이드 구조를 사용한다면 `window.OverPointDeck`을 제공하세요. 필요한 함수만 구현하면 됩니다. 나머지는 OverPoint의 [HTML 인식 규칙](html-format.ko.md#6-기존-자료와의-호환성)을 따릅니다. [API 예제](../examples/api.ko.html)에서 실제 코드를 확인할 수 있습니다.
+자료가 자체 슬라이드 구조를 사용한다면 `window.OverPointDeck`을 제공하세요. 필요한 함수만 구현하면 됩니다. 나머지는 OverPoint의 [자동 인식 규칙](ophtml.ko.md#7-기존-자료와의-호환성)을 따릅니다. [API 예제](../examples/api.ko.html)에서 실제 코드를 확인할 수 있습니다.
 
 ```js
 window.OverPointDeck = {

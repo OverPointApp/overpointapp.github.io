@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPHTML format — OverPoint</title>
+  <meta name="description" content="The OPHTML 1.0 specification for OverPoint’s editable, interactive HTML presentation format.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/ophtml/">
+  <meta property="og:title" content="OPHTML format — OverPoint">
+  <meta property="og:description" content="The OPHTML 1.0 specification for OverPoint’s editable, interactive HTML presentation format.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-en.jpg">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ko" href="../ko/ophtml/">
+  <link rel="alternate" hreflang="x-default" href="./">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/overpoint.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script src="../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../?lang=en" class="wordmark"><img src="../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="../?lang=en#features">Features</a>
+        <a href="../guide/">User guide</a>
+        <a href="../releases/0.2.2/">Release notes</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Language · English"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#globe"></use></svg>English</summary>
+        <div>
+          <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../ko/ophtml/" hreflang="ko" lang="ko">한국어</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../?lang=en">Home</a><span class="sep" aria-hidden="true">/</span><span>OPHTML format</span></div>
+        <h1>OPHTML format</h1>
+        <p class="doc-lead"><strong>OPHTML</strong> is OverPoint’s HTML-based presentation format. Each deck is a single UTF-8 HTML file (<code>.ophtml</code>) that opens in OverPoint on macOS and runs directly in any web browser when saved or copied as <code>.html</code>.</p>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="Documentation">
+        <div class="side-group">
+          <p class="side-heading">Documentation</p>
+          <ul class="side-nav">
+            <li><a href="../guide/">User guide</a></li>
+            <li><a href="./" aria-current="page">OPHTML format</a></li>
+            <li><a href="../releases/">Release notes</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">On this page</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#1-file-and-document-structure">1. File and document structure</a></li>
+          <li class="level-3"><a href="#file-and-metadata">File and metadata</a></li>
+          <li class="level-3"><a href="#slide-structure">Slide structure</a></li>
+          <li class="level-2"><a href="#2-steps-and-navigation">2. Steps and navigation</a></li>
+          <li class="level-3"><a href="#step-attributes">Step attributes</a></li>
+          <li class="level-3"><a href="#keyboard-navigation-and-url-hash">Keyboard navigation and URL hash</a></li>
+          <li class="level-3"><a href="#next-preview-behavior">Next preview behavior</a></li>
+          <li class="level-2"><a href="#3-speaker-notes">3. Speaker notes</a></li>
+          <li class="level-3"><a href="#authoring-rules">Authoring rules</a></li>
+          <li class="level-3"><a href="#saving-edits-and-sharing">Saving edits and sharing</a></li>
+          <li class="level-2"><a href="#4-runtime-and-source-editing">4. Runtime and source editing</a></li>
+          <li class="level-3"><a href="#three-views-and-synchronization">Three views and synchronization</a></li>
+          <li class="level-3"><a href="#editor-objects">Editor objects</a></li>
+          <li class="level-3"><a href="#adding-and-removing-slides">Adding and removing slides</a></li>
+          <li class="level-2"><a href="#5-extensibility-and-versioning">5. Extensibility and versioning</a></li>
+          <li class="level-3"><a href="#reserved-names">Reserved names</a></li>
+          <li class="level-3"><a href="#attribute-scopes">Attribute scopes</a></li>
+          <li class="level-3"><a href="#unknown-names">Unknown names</a></li>
+          <li class="level-3"><a href="#version-rules">Version rules</a></li>
+          <li class="level-2"><a href="#6-custom-slide-engine-api">6. Custom slide engine API</a></li>
+          <li class="level-2"><a href="#7-compatibility-with-existing-decks">7. Compatibility with existing decks</a></li>
+          <li class="level-3"><a href="#detection-order">Detection order</a></li>
+          <li class="level-3"><a href="#when-notes-cannot-be-edited">When notes cannot be edited</a></li>
+          <li class="level-3"><a href="#decks-made-with-webpoint">Decks made with WebPoint</a></li>
+          <li class="level-2"><a href="#8-checklist-and-ai-prompt">8. Checklist and AI prompt</a></li>
+          <li class="level-3"><a href="#preflight-checklist">Preflight checklist</a></li>
+          <li class="level-3"><a href="#prompt-for-external-ai-tools">Prompt for external AI tools</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../guide/">User guide</a>
+            <a href="./" aria-current="page">OPHTML format</a>
+            <a href="../releases/">Release notes</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>On this page<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#1-file-and-document-structure">1. File and document structure</a></li>
+          <li class="level-3"><a href="#file-and-metadata">File and metadata</a></li>
+          <li class="level-3"><a href="#slide-structure">Slide structure</a></li>
+          <li class="level-2"><a href="#2-steps-and-navigation">2. Steps and navigation</a></li>
+          <li class="level-3"><a href="#step-attributes">Step attributes</a></li>
+          <li class="level-3"><a href="#keyboard-navigation-and-url-hash">Keyboard navigation and URL hash</a></li>
+          <li class="level-3"><a href="#next-preview-behavior">Next preview behavior</a></li>
+          <li class="level-2"><a href="#3-speaker-notes">3. Speaker notes</a></li>
+          <li class="level-3"><a href="#authoring-rules">Authoring rules</a></li>
+          <li class="level-3"><a href="#saving-edits-and-sharing">Saving edits and sharing</a></li>
+          <li class="level-2"><a href="#4-runtime-and-source-editing">4. Runtime and source editing</a></li>
+          <li class="level-3"><a href="#three-views-and-synchronization">Three views and synchronization</a></li>
+          <li class="level-3"><a href="#editor-objects">Editor objects</a></li>
+          <li class="level-3"><a href="#adding-and-removing-slides">Adding and removing slides</a></li>
+          <li class="level-2"><a href="#5-extensibility-and-versioning">5. Extensibility and versioning</a></li>
+          <li class="level-3"><a href="#reserved-names">Reserved names</a></li>
+          <li class="level-3"><a href="#attribute-scopes">Attribute scopes</a></li>
+          <li class="level-3"><a href="#unknown-names">Unknown names</a></li>
+          <li class="level-3"><a href="#version-rules">Version rules</a></li>
+          <li class="level-2"><a href="#6-custom-slide-engine-api">6. Custom slide engine API</a></li>
+          <li class="level-2"><a href="#7-compatibility-with-existing-decks">7. Compatibility with existing decks</a></li>
+          <li class="level-3"><a href="#detection-order">Detection order</a></li>
+          <li class="level-3"><a href="#when-notes-cannot-be-edited">When notes cannot be edited</a></li>
+          <li class="level-3"><a href="#decks-made-with-webpoint">Decks made with WebPoint</a></li>
+          <li class="level-2"><a href="#8-checklist-and-ai-prompt">8. Checklist and AI prompt</a></li>
+          <li class="level-3"><a href="#preflight-checklist">Preflight checklist</a></li>
+          <li class="level-3"><a href="#prompt-for-external-ai-tools">Prompt for external AI tools</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<p><strong>Draft 1.0</strong> · <a href="../examples/starter.html">Starter deck</a> · <a href="../examples/demo.html">Interactive example</a> · <a href="../examples/api.html">JavaScript API example</a></p>
+<p>Standard HTML, CSS, and JavaScript inside the document handle layout, animation, 3D graphics, video, audio, navigation, and step reveals. The OPHTML format defines the minimal conventions OverPoint and AI tools rely on to identify slides, steps, speaker notes, and editor objects—and to write edits back to the source file safely.</p>
+<ul><li><strong>Quick start</strong> — Copy <a href="../examples/starter.html"><code>starter.html</code></a>, then duplicate or reorder whole <code>&lt;section&gt;</code> elements inside <code>&lt;main&gt;</code>. Its script keeps the page numbers and total slide count in sync. You can also choose <strong>File → New</strong> in OverPoint to create a blank OPHTML 1.0 deck.</li><li><strong>Rule levels</strong> — <strong>Required</strong> rules define a new, editable OPHTML deck. <strong>Recommended</strong> practices make navigation, manual editing, and AI edits more reliable. <strong>Optional</strong> attributes add extra metadata when useful.</li><li><strong>Compatibility and growth</strong> — OverPoint also opens <a href="#7-compatibility-with-existing-decks">existing HTML decks</a> on a best-effort basis and does not enforce every rule when loading a file. Follow the extension rules in <a href="#5-extensibility-and-versioning">Section 5</a> so decks authored today remain valid in later versions.</li></ul>
+<h2 id="1-file-and-document-structure">1. File and document structure<a class="heading-anchor" href="#1-file-and-document-structure" aria-label="Link to section: 1. File and document structure">#</a></h2>
+<h3 id="file-and-metadata">File and metadata<a class="heading-anchor" href="#file-and-metadata" aria-label="Link to section: File and metadata">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Required</td><td>File</td><td>Save as a UTF-8 HTML document. New decks default to <code>.ophtml</code>, which opens in OverPoint on double-click in Finder. OverPoint also opens <code>.html</code>, <code>.htm</code>, and <code>.xhtml</code>. Save or share an <code>.html</code> copy for viewing directly in a browser.</td></tr><tr><td>Required</td><td>Document head</td><td>Include <code>&lt;meta charset="utf-8"&gt;</code> and a descriptive <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code>.</td></tr><tr><td>Recommended</td><td>Single file</td><td>Keep CSS and JavaScript inline in the same HTML file so the deck runs standalone in a browser and works cleanly with the in-app AI editor (which operates on a single HTML copy).</td></tr><tr><td>Recommended</td><td>Format version</td><td>Declare the target OPHTML version on <code>&lt;html&gt;</code>, such as <code>&lt;html lang="en" data-overpoint-version="1.0"&gt;</code>. See <a href="#version-rules">Version rules</a>.</td></tr></tbody></table></div>
+<h3 id="slide-structure">Slide structure<a class="heading-anchor" href="#slide-structure" aria-label="Link to section: Slide structure">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Required</td><td>Slide elements</td><td>Write one <code>&lt;section class="slide"&gt;…&lt;/section&gt;</code> per slide directly in the source, in presentation order. Include at least one slide and do not nest slides inside one another.</td></tr><tr><td>Required</td><td>Current slide</td><td>Exactly one slide must carry the <code>is-active</code> class after initialization and after every move. Use CSS so only that slide is visible and interactive.</td></tr><tr><td>Required</td><td>Slide title</td><td>Give each slide a heading (<code>h1</code>, <code>h2</code>, or <code>h3</code>) or set <code>data-title</code>. Use <code>data-title</code> when the slide list should show a shorter label.</td></tr><tr><td>Recommended</td><td>Container</td><td>Place all slides as direct children of a single <code>&lt;main&gt;</code> element.</td></tr><tr><td>Recommended</td><td>Slide identity (<code>id</code>)</td><td>Give each slide a document-wide unique <code>id</code> starting with a letter, and preserve it when reordering or renaming slides. Internal links (<code>&lt;a href="#time-plan"&gt;</code>) and source edits rely on <code>id</code> to stay attached to the right slide.</td></tr><tr><td>Optional</td><td>Section label</td><td>Set <code>data-section="Agenda"</code> on each slide that should display a section label beside its title in the slide list.</td></tr></tbody></table></div>
+<p>The following slide renders “How should we use 20 minutes?” on screen and appears in the slide list as “Time plan” under the “Agenda” section. See the <a href="../examples/starter.html">starter deck</a> for the full CSS and navigation script.</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">HTML</span><button type="button" class="copy-code">Copy</button></div><pre><code>&lt;section class="slide" id="time-plan" data-section="Agenda" data-title="Time plan"
+         data-steps="2" data-step="0"&gt;
+  &lt;h2&gt;How should we use 20 minutes?&lt;/h2&gt;
+  &lt;p data-at="1" hidden&gt;First 5 min — Write down the question in one sentence.&lt;/p&gt;
+  &lt;p data-at="2" hidden&gt;Next 15 min — Compare options, name an owner and set a deadline.&lt;/p&gt;
+  &lt;aside class="notes" hidden&gt;
+    &lt;p&gt;Ask the team how they would divide the time.&lt;br&gt;Wait for an answer before revealing the first step.&lt;/p&gt;
+    &lt;p&gt;At the second step, ask someone to own the decision.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/section&gt;</code></pre></div>
+<p>Use <code>h1</code> for cover slides and <code>h2</code> for content slides if that suits your design. Covers and closing slides count just like any other slide. You may add extra classes such as <code>cover</code> for styling.</p>
+<h2 id="2-steps-and-navigation">2. Steps and navigation<a class="heading-anchor" href="#2-steps-and-navigation" aria-label="Link to section: 2. Steps and navigation">#</a></h2>
+<h3 id="step-attributes">Step attributes<a class="heading-anchor" href="#step-attributes" aria-label="Link to section: Step attributes">#</a></h3>
+<p>A step reveals additional content within the same slide. <strong>Step 0 is the initial view.</strong> A slide with <code>data-steps="2"</code> has three states: step 0 (initial view), step 1 (first reveal), and step 2 (second reveal).</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th><th>Set by</th></tr></thead><tbody><tr><td><code>data-steps</code></td><td>Number of additional reveals, <code>N</code>. Use <code>0</code> or omit the attribute on slides without reveals.</td><td>Author</td></tr><tr><td><code>data-step</code></td><td>Current step, an integer from <code>0</code> through <code>N</code>. Update it on the current slide whenever the step changes.</td><td>Deck script</td></tr><tr><td><code>data-at</code></td><td>Step at which an element first appears. The element remains visible while the current step is at least this number. Multiple elements can share a step.</td><td>Author</td></tr></tbody></table></div>
+<p>OverPoint reads <code>data-step</code> and <code>data-steps</code> to track position and render the Next preview, while the deck’s own script shows and hides elements. The starter script sets <code>hidden</code> on every element whose <code>data-at</code> exceeds the current step.</p>
+<p><strong>Recommended</strong> — Put <code>data-at</code> on every revealed element and keep <code>data-steps</code> equal to the highest <code>data-at</code> on the slide. Because the markup states each element’s reveal step explicitly, editors and AI tools can add or reorder reveals without parsing the deck’s script. Decks with custom reveal logic may omit <code>data-at</code>.</p>
+<h3 id="keyboard-navigation-and-url-hash">Keyboard navigation and URL hash<a class="heading-anchor" href="#keyboard-navigation-and-url-hash" aria-label="Link to section: Keyboard navigation and URL hash">#</a></h3>
+<p>The deck’s script must follow these rules so navigation behaves identically in OverPoint and in a browser:</p>
+<ol><li><strong>Right Arrow (Required)</strong> — Advance one step. At the last step, open the next slide at step 0.</li><li><strong>Left Arrow (Required)</strong> — Move back one step. At step 0, open the previous slide at its last step.</li><li><strong>Stop at both ends (Required)</strong> — Do not wrap from the last slide back to the first; wrapping prevents OverPoint from detecting the end of the deck.</li><li><strong>Update state immediately (Required)</strong> — Update visible content, <code>is-active</code>, and <code>data-step</code> together as soon as a move starts, even if a visual transition is still playing.</li><li><strong>Sync URL hash (Recommended)</strong> — Use one-based slide numbers starting at <code>#1</code>. Read <code>location.hash</code> on load and on <code>hashchange</code>, open that slide at step 0, and keep the hash in sync as slides change so OverPoint can jump directly to distant slides. Supporting slide <code>id</code> hashes such as <code>#time-plan</code> also enables links between slides (writing the slide number back to the URL after jumping).</li></ol>
+<p>Handle keyboard navigation on <code>keydown</code>:</p>
+<ul><li>Allow synthetic keyboard events even when <code>event.isTrusted</code> is <code>false</code>, since OverPoint replays arrow keys programmatically.</li><li>Do not intercept form controls (<code>input</code>, <code>textarea</code>, <code>select</code>, <code>button</code>, <code>[contenteditable]</code>), IME text composition (<code>event.isComposing</code>), or modifier shortcuts (<code>metaKey</code>, <code>ctrlKey</code>, <code>altKey</code>).</li><li>Optionally map <code>Space</code>, <code>PageDown</code>, and <code>ArrowDown</code> to the next step, <code>PageUp</code> and <code>ArrowUp</code> to the previous step, and <code>Home</code>/<code>End</code> to the first and last positions.</li></ul>
+<h3 id="next-preview-behavior">Next preview behavior<a class="heading-anchor" href="#next-preview-behavior" aria-label="Link to section: Next preview behavior">#</a></h3>
+<p>OverPoint’s <strong>Next</strong> preview shows the result of pressing Right Arrow once. Here are all five positions in the <a href="../examples/starter.html">starter deck</a>:</p>
+<div class="table-wrap"><table><thead><tr><th>Position</th><th>Current view</th><th>Next preview</th></tr></thead><tbody><tr><td>Slide 1</td><td>Cover</td><td>Slide 2 with its question and introduction</td></tr><tr><td>Slide 2 · 0/2</td><td>Question and introduction</td><td>First 5 min revealed</td></tr><tr><td>Slide 2 · 1/2</td><td>First 5 min revealed</td><td>Next 15 min revealed</td></tr><tr><td>Slide 2 · 2/2</td><td>Both time blocks</td><td>Slide 3, the closing slide</td></tr><tr><td>Slide 3</td><td>Closing slide</td><td>End of deck message</td></tr></tbody></table></div>
+<h2 id="3-speaker-notes">3. Speaker notes<a class="heading-anchor" href="#3-speaker-notes" aria-label="Link to section: 3. Speaker notes">#</a></h2>
+<h3 id="authoring-rules">Authoring rules<a class="heading-anchor" href="#authoring-rules" aria-label="Link to section: Authoring rules">#</a></h3>
+<p>Speaker notes belong to a slide and stay the same across all steps of that slide.</p>
+<ul><li><strong>Required</strong> — Place notes inside a single <code>&lt;aside class="notes"&gt;</code> within the slide. Omit the element when there are no notes; OverPoint creates it automatically when you first type a note.</li><li><strong>Required</strong> — Hide notes in the browser and audience view with the CSS rule below so it also covers notes added later by the editor.</li><li><strong>Recommended</strong> — Add the <code>hidden</code> attribute when writing notes by hand. Use plain text for a single line, <code>&lt;br&gt;</code> for a line break, and <code>&lt;p&gt;</code> for paragraphs (raw line breaks in HTML source collapse into spaces). OverPoint keeps any note marked <code>hidden</code> out of sight in all slide views, even when a stylesheet rule such as <code>aside { display: block !important }</code> would otherwise override <code>hidden</code>.</li></ul>
+<div class="code-block"><div class="code-bar"><span class="code-lang">CSS</span><button type="button" class="copy-code">Copy</button></div><pre><code>.notes { display: none !important; }</code></pre></div>
+<p>In Presenter View, the notes from the Section 1 example appear as three lines across two paragraphs:</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Text</span><button type="button" class="copy-code">Copy</button></div><pre><code>Ask the team how they would divide the time.
+Wait for an answer before revealing the first step.
+
+At the second step, ask someone to own the decision.</code></pre></div>
+<h3 id="saving-edits-and-sharing">Saving edits and sharing<a class="heading-anchor" href="#saving-edits-and-sharing" aria-label="Link to section: Saving edits and sharing">#</a></h3>
+<ul><li><strong>Saving edits</strong> — OverPoint rebuilds the body of an edited note from plain text: a single line becomes escaped text, and multiple lines use <code>&lt;p&gt;</code> and <code>&lt;br&gt;</code>. OverPoint can display bullets from a list, but editing the note text can discard the original list markup, links, and inline emphasis.</li><li><strong>Sharing a deck</strong> — Hidden notes stay in the file source. Before sharing an <code>.html</code> copy with an audience or publishing it on the web, make a copy and remove any private notes.</li></ul>
+<h2 id="4-runtime-and-source-editing">4. Runtime and source editing<a class="heading-anchor" href="#4-runtime-and-source-editing" aria-label="Link to section: 4. Runtime and source editing">#</a></h2>
+<h3 id="three-views-and-synchronization">Three views and synchronization<a class="heading-anchor" href="#three-views-and-synchronization" aria-label="Link to section: Three views and synchronization">#</a></h3>
+<p>OverPoint loads the same OPHTML document in three web views—<strong>presenter</strong>, <strong>audience</strong>, and <strong>next</strong> preview. Keep the slide count and order identical across all three views.</p>
+<ul><li><strong>Layout and aspect ratio</strong> — The starter deck fits a 16∶9 stage inside the window with margins where needed, though any aspect ratio works. Give each slide <code>position: relative</code> or <code>position: absolute</code> filling the stage so editor objects stay anchored to that slide.</li><li><strong>Responsive scaling</strong> — Slide contents should maintain their proportions at any window size. Either size the stage’s <code>font-size</code> in viewport units (<code>min(1vw, 1.77778vh)</code> for 16∶9) with <code>em</code> inside, or scale a fixed-<code>px</code> stage as a single unit.</li><li><strong>Deterministic rendering and pointer sync</strong> — Avoid changing slide order or structure based on the current time or unseeded randomness. For interactive effects that should appear on both screens, handle pointer events in JavaScript rather than relying on CSS <code>:hover</code> alone.</li><li><strong>Media and preview animations</strong> — Audio plays only from the audience view; presenter and next views are automatically muted. In the Next preview, transitions and infinite looping animations are settled so the preview stays steady.</li><li><strong>Source alignment and editability</strong> — Write every slide’s opening and closing tags directly in the file. Dynamically creating, removing, or reordering slides at runtime can prevent the editor from matching slides to source (update charts and dynamic widgets inside existing slides instead). Saving edits requires a writable local UTF-8 file; web URLs open for presentation only. Because the in-app AI editor works on a copy of the HTML file alone, keep any CSS or JavaScript it should edit inside that file.</li></ul>
+<h3 id="editor-objects">Editor objects<a class="heading-anchor" href="#editor-objects" aria-label="Link to section: Editor objects">#</a></h3>
+<p>An editor object is an element inside a slide that OverPoint creates and tracks in the source file using two attributes:</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>data-overpoint</code></td><td>Object kind. Version 1.0 defines <code>text</code> (text box), <code>picture</code> (embedded picture), and <code>image</code> (placeholder describing a picture to add later). Later versions may add kinds.</td></tr><tr><td><code>data-overpoint-id</code></td><td>Document-wide unique identifier used to locate the object again in source.</td></tr></tbody></table></div>
+<p>OverPoint positions editor objects absolutely within their slide, storing <code>left</code>, <code>top</code>, and <code>width</code> as percentages in the <code>style</code> attribute. An <code>image</code> placeholder also stores <code>height</code> as a percentage.</p>
+<ul><li><strong>Type size</strong> — A new text box or placeholder starts at the slide’s body text size, reusing the deck’s <code>p</code> or <code>li</code> declaration when it produces the same size (for example <code>2.25em</code>, <code>2.1vw</code>, or <code>40px</code> on a stage scaled as a unit). Otherwise OverPoint uses <code>em</code> when slide text scales with the window, and <code>px</code> only for fixed-size text.</li><li><strong>Pictures (<code>picture</code>)</strong> — Contains one <code>&lt;img&gt;</code> whose <code>src</code> is a <code>data:</code> URL so the deck remains a single file. Height follows width automatically.</li><li><strong>Headings</strong> — A text box can be a heading element. The title OverPoint adds to a new slide is an <code>&lt;h2&gt;</code> (or the heading level used on other slides) and is also a <code>data-overpoint="text"</code> object.</li><li><strong>Extra properties and preservation</strong> — Any kind-specific properties belong in <code>data-overpoint-…</code> attributes on that element. Reserve these attributes for editor objects: preserve their IDs and positions when editing, assign new unique IDs when duplicating, and strip <code>data-overpoint*</code> attributes when replacing an <code>image</code> placeholder with finished content. If an OverPoint version does not recognize an object kind, it displays the element as drawn, disables direct editing on it, and leaves its source untouched.</li></ul>
+<h3 id="adding-and-removing-slides">Adding and removing slides<a class="heading-anchor" href="#adding-and-removing-slides" aria-label="Link to section: Adding and removing slides">#</a></h3>
+<ul><li><strong>Adding a slide</strong> — OverPoint inserts the new slide directly after the current one, using the current slide’s tag and the classes shared by every slide in the file (without <code>is-active</code>) so the deck’s CSS and script recognize it. It assigns a unique <code>slide-N</code> <code>id</code> and a title <code>text</code> object, then reloads the deck because deck scripts usually count slides at load time. If the deck does not count the new element as a slide, OverPoint leaves the file unchanged and reports why.</li><li><strong>Removing a slide</strong> — OverPoint removes the slide element and its preceding line break, refusing to remove the last remaining slide. If the removed slide carried the file’s only <code>is-active</code>, OverPoint moves <code>is-active</code> to the next slide (or the previous slide at the end of the deck) so exactly one slide still starts active, then reloads the deck.</li><li><strong>New deck template</strong> — <strong>File → New</strong> creates a minimal OPHTML 1.0 deck containing a cover slide with editable title and subtitle text boxes, a base stylesheet for headings and body text, and the Section 2 navigation script.</li></ul>
+<h2 id="5-extensibility-and-versioning">5. Extensibility and versioning<a class="heading-anchor" href="#5-extensibility-and-versioning" aria-label="Link to section: 5. Extensibility and versioning">#</a></h2>
+<p>These rules ensure that OPHTML decks authored today remain valid in future versions and that current versions of OverPoint can present decks written for later versions. They apply to OverPoint, authors, and every tool that edits a deck, including AI editors.</p>
+<h3 id="reserved-names">Reserved names<a class="heading-anchor" href="#reserved-names" aria-label="Link to section: Reserved names">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Reserved for OPHTML</th><th>Used in 1.0</th></tr></thead><tbody><tr><td><code>data-overpoint</code> and every attribute beginning with <code>data-overpoint-</code></td><td><code>data-overpoint</code>, <code>data-overpoint-id</code>, <code>data-overpoint-version</code></td></tr><tr><td>Global <code>window.OverPointDeck</code></td><td>The <a href="#6-custom-slide-engine-api">custom slide engine API</a></td></tr><tr><td>Globals beginning with <code>__overpoint</code> or <code>__OVERPOINT</code>, and elements named <code>overpoint-…</code></td><td>Runtime objects injected while displaying a deck (never saved to the file)</td></tr></tbody></table></div>
+<p>The short names introduced in 1.0 stay unchanged: classes <code>slide</code>, <code>is-active</code>, <code>notes</code>, and attributes <code>data-title</code>, <code>data-section</code>, <code>data-steps</code>, <code>data-step</code>, <code>data-at</code>. <strong>Every name added after 1.0 begins with <code>data-overpoint-</code>.</strong> No later version assigns meaning to any other class or attribute, leaving every other name free for your own markup (for custom data, choose your own prefix such as <code>data-acme-…</code>).</p>
+<h3 id="attribute-scopes">Attribute scopes<a class="heading-anchor" href="#attribute-scopes" aria-label="Link to section: Attribute scopes">#</a></h3>
+<p>Every OPHTML attribute lives on the element it describes across three scopes:</p>
+<div class="table-wrap"><table><thead><tr><th>Scope</th><th>Element</th><th>Defined in 1.0</th></tr></thead><tbody><tr><td>Deck</td><td><code>&lt;html&gt;</code></td><td><code>data-overpoint-version</code></td></tr><tr><td>Slide</td><td>Slide element</td><td><code>id</code>, <code>data-title</code>, <code>data-section</code>, <code>data-steps</code>, <code>data-step</code></td></tr><tr><td>Object / element</td><td>Element inside a slide</td><td><code>data-at</code>, <code>data-overpoint</code>, <code>data-overpoint-id</code></td></tr></tbody></table></div>
+<p>Future versions extend OPHTML by adding attributes in one of these scopes or introducing new <a href="#editor-objects">editor object</a> kinds. Values are plain-text whole numbers, keywords, or short strings; boolean switches are enabled by attribute presence, like <code>hidden</code>.</p>
+<h3 id="unknown-names">Unknown names<a class="heading-anchor" href="#unknown-names" aria-label="Link to section: Unknown names">#</a></h3>
+<ul><li><strong>Reading</strong> — Ignore any unknown <code>data-overpoint-…</code> attribute, attribute value, or object kind. Never reject a deck because of an unrecognized extension.</li><li><strong>Editing</strong> — Preserve unrecognized attributes and objects verbatim. Move attributes with their element when reordering or copying slides; change only <code>id</code> and <code>data-overpoint-id</code> in copies.</li><li><strong>Deck script</strong> — Leave <code>data-overpoint-…</code> attributes untouched in the DOM. <code>data-step</code> is the one attribute a deck script updates.</li></ul>
+<h3 id="version-rules">Version rules<a class="heading-anchor" href="#version-rules" aria-label="Link to section: Version rules">#</a></h3>
+<p><code>data-overpoint-version</code> records the target OPHTML specification version as <code>major.minor</code>:</p>
+<ul><li><strong>Minor version</strong> — May add names inside the reserved namespace, values, or object kinds while keeping existing rules intact. A 1.0 deck is a valid 1.x deck, and a 1.0 reader presents a 1.x deck while ignoring additions.</li><li><strong>Major version</strong> — May change the meaning of existing rules. A reader still opens a higher major version using the fallback detection order in <a href="#7-compatibility-with-existing-decks">Section 7</a>.</li><li><strong>Missing version</strong> — Read using the same fallback detection order.</li></ul>
+<p>OverPoint reads <code>data-overpoint-version</code> and passes it to the in-app AI editor. It does not currently branch loading behavior by version.</p>
+<h2 id="6-custom-slide-engine-api">6. Custom slide engine API<a class="heading-anchor" href="#6-custom-slide-engine-api" aria-label="Link to section: 6. Custom slide engine API">#</a></h2>
+<p>Decks built on canvas, WebGL, or custom JavaScript frameworks that do not use standard <code>.slide</code> sections can expose <code>window.OverPointDeck</code>, as demonstrated in <a href="../examples/api.html"><code>api.html</code></a>. Implement only the functions you need; conventional <code>.slide</code> decks can omit this object completely.</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-code">Copy</button></div><pre><code>window.OverPointDeck = {
+  count: () =&gt; 24,                                // Total number of slides
+  state: () =&gt; ({ index: 3, step: 1, steps: 7 }), // Fourth slide, step 1 of 7
+  goto: (index, step) =&gt; { /* Move to this slide and step */ },
+  next: () =&gt; { /* Advance one step */ },
+  prev: () =&gt; { /* Move back one step */ },
+  title: index =&gt; 'Slide title',
+  notes: index =&gt; 'Speaker notes',
+};</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Contract</th></tr></thead><tbody><tr><td><code>count()</code></td><td>Return the slide count. If omitted, OverPoint checks <code>state().count</code>, then falls back to counting slide elements in the HTML.</td></tr><tr><td><code>state()</code></td><td>Return <code>{ index, step, steps }</code> synchronously. Slide <code>index</code> is <strong>zero-based</strong>, <code>step</code> is the current step, and <code>steps</code> is the number of additional reveals. Supply all three fields when implementing <code>state()</code>.</td></tr><tr><td><code>goto(index, step)</code></td><td>Jump to the requested slide and step—for example, <code>goto(1, 2)</code> selects the second slide at step 2.</td></tr><tr><td><code>next()</code>, <code>prev()</code></td><td>Move forward or backward one step following the rules in Section 2.</td></tr><tr><td><code>title(index)</code>, <code>notes(index)</code></td><td>Return the slide title or speaker notes as a string.</td></tr></tbody></table></div>
+<ul><li><strong>Async navigation</strong> — If <code>goto()</code>, <code>next()</code>, or <code>prev()</code> runs asynchronously, return a Promise that resolves once <code>state()</code> reports the new position. The Next preview waits for that Promise to settle.</li><li><strong>Forward compatibility</strong> — OverPoint invokes only functions defined on the object, so future versions can add optional methods without breaking older decks. Ignore unexpected arguments; OverPoint likewise ignores unknown fields in return values.</li><li><strong>Source editing</strong> — Direct source edits still require corresponding slide elements in the HTML file.</li></ul>
+<h2 id="7-compatibility-with-existing-decks">7. Compatibility with existing decks<a class="heading-anchor" href="#7-compatibility-with-existing-decks" aria-label="Link to section: 7. Compatibility with existing decks">#</a></h2>
+<h3 id="detection-order">Detection order<a class="heading-anchor" href="#detection-order" aria-label="Link to section: Detection order">#</a></h3>
+<p>OverPoint also recognizes decks authored for other HTML presentation tools (such as Reveal.js or Swiper). The table below shows its lookup order; when multiple sources define the same field, an earlier match masks later ones.</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>How OverPoint reads it</th></tr></thead><tbody><tr><td>Slides</td><td>Checks <code>.reveal .slides &gt; section</code> → <code>.slide</code> → <code>[data-slide]</code> → <code>.swiper-slide</code> → common <code>section</code> layouts (<code>main &gt; section</code>, etc.). Uses the first matching selector and counts outermost matches only. <code>.slide</code> and <code>[data-slide]</code> require at least one match; all others require at least two.</td></tr><tr><td>Current slide</td><td>Looks for a single slide carrying an active class (<code>is-active</code>, <code>active</code>, <code>present</code>, <code>current</code>, etc.). Otherwise estimates the slide covering the largest visible area in the viewport.</td></tr><tr><td>Title</td><td><code>OverPointDeck.title(i)</code> → nonempty <code>data-title</code> → first <code>h1</code>, <code>h2</code>, or <code>h3</code> in document order → <code>aria-label</code>. Falls back to the slide number when empty.</td></tr><tr><td>Section label</td><td><code>data-sec</code> → <code>data-section</code></td></tr><tr><td>Notes</td><td><code>OverPointDeck.notes(i)</code> → nonempty <code>data-notes</code> on the slide → note elements inside the slide (<code>.notes</code>, <code>.speaker-notes</code>, <code>.speakernotes</code>, <code>[data-speaker-notes]</code>, <code>[role="note"]</code>).</td></tr><tr><td>Steps</td><td>When <code>data-step</code> is absent, counts <code>.fragment.visible</code> as the current step. When <code>data-steps</code> is also absent, counts <code>.fragment</code> for the total.</td></tr><tr><td>Format version</td><td>Reads <code>data-overpoint-version</code> on <code>&lt;html&gt;</code>; any value is accepted.</td></tr><tr><td>Legacy names</td><td>Reads <code>data-webpoint</code>, <code>data-webpoint-id</code>, <code>data-webpoint-version</code>, and <code>WebPointDeck</code> identically to <code>data-overpoint</code> and <code>OverPointDeck</code>.</td></tr></tbody></table></div>
+<h3 id="when-notes-cannot-be-edited">When notes cannot be edited<a class="heading-anchor" href="#when-notes-cannot-be-edited" aria-label="Link to section: When notes cannot be edited">#</a></h3>
+<p>If speaker notes appear in Presenter View but cannot be edited directly, check for these causes:</p>
+<ul><li>The deck defines <code>OverPointDeck.notes(i)</code>, which supplies notes programmatically and disables direct editing.</li><li>A slide contains multiple note elements; OverPoint can read them together but cannot choose which element to rewrite.</li><li>The rendered note differs from the note in the file for that slide (for example, when a script rewrites notes at runtime or reorders slides that lack <code>id</code> attributes).</li></ul>
+<p>To enable direct editing, consolidate notes into a single <code>&lt;aside class="notes" hidden&gt;</code> per slide and remove competing <code>data-notes</code> attributes or <code>notes(i)</code> functions.</p>
+<h3 id="decks-made-with-webpoint">Decks made with WebPoint<a class="heading-anchor" href="#decks-made-with-webpoint" aria-label="Link to section: Decks made with WebPoint">#</a></h3>
+<p>OverPoint was named <strong>WebPoint</strong> through version 0.1.1, and format attributes began with <code>data-webpoint</code> and <code>WebPointDeck</code>. Existing decks need no changes: OverPoint leaves legacy attribute names intact on existing objects and uses <code>data-overpoint</code> for newly added ones, so both can coexist in one file. Always use <code>data-overpoint</code> and <code>OverPointDeck</code> in new decks. When both <code>OverPointDeck</code> and <code>WebPointDeck</code> exist, <code>OverPointDeck</code> takes precedence.</p>
+<h2 id="8-checklist-and-ai-prompt">8. Checklist and AI prompt<a class="heading-anchor" href="#8-checklist-and-ai-prompt" aria-label="Link to section: 8. Checklist and AI prompt">#</a></h2>
+<h3 id="preflight-checklist">Preflight checklist<a class="heading-anchor" href="#preflight-checklist" aria-label="Link to section: Preflight checklist">#</a></h3>
+<ul class="task-list"><li><label><input type="checkbox"><span>Open the file in a web browser: only the first slide is visible and both arrow keys work.</span></label></li><li><label><input type="checkbox"><span>Verify that OverPoint’s slide list shows the right slide count, order, titles, and section labels.</span></label></li><li><label><input type="checkbox"><span>Confirm that every slide <code>id</code> is unique and each slide’s <code>data-steps</code> equals its highest <code>data-at</code>.</span></label></li><li><label><input type="checkbox"><span>Select a slide from the list (opens at step 0), step past a slide with reveals into the next slide, then press Left Arrow to confirm it returns to the previous slide’s final step.</span></label></li><li><label><input type="checkbox"><span>Verify that the Next preview matches pressing Right Arrow once, and that navigation stops at both ends of the deck.</span></label></li><li><label><input type="checkbox"><span>Confirm that speaker notes match the current slide and stay hidden on the audience screen and in the browser.</span></label></li><li><label><input type="checkbox"><span>In a copy, edit an existing note and add a note to a slide without one; save and reopen to verify line breaks and paragraphs.</span></label></li><li><label><input type="checkbox"><span>Add a text box and resize the window to verify its relative position and scale stay intact.</span></label></li><li><label><input type="checkbox"><span>Remove private speaker notes from any <code>.html</code> copy intended for external sharing.</span></label></li></ul>
+<h3 id="prompt-for-external-ai-tools">Prompt for external AI tools<a class="heading-anchor" href="#prompt-for-external-ai-tools" aria-label="Link to section: Prompt for external AI tools">#</a></h3>
+<p>Inside OverPoint, press <strong>⌘K</strong> to edit directly with the built-in AI panel. When generating an OPHTML deck with an external AI tool (such as ChatGPT or Claude), attach the <a href="../examples/starter.html">starter deck</a>, describe your topic and audience, and include this prompt:</p>
+<blockquote><p>Create a single UTF-8 HTML file following OPHTML 1.0 using the structure and navigation script in the attached starter deck. Keep <code>data-overpoint-version="1.0"</code> on <code>&lt;html&gt;</code> and keep CSS and JavaScript inline in the file. Write each slide directly in the source as a <code>&lt;section class="slide"&gt;</code> with a unique <code>id</code>, applying <code>is-active</code> only to the current slide. Give each slide a title, put speaker notes in one <code>&lt;aside class="notes" hidden&gt;</code> per slide, and hide notes with CSS (<code>.notes { display: none !important; }</code>). Record additional reveals in <code>data-steps</code>, each element’s reveal step in <code>data-at</code>, and the zero-based current step in <code>data-step</code>. Move one step at a time with Right Arrow and Left Arrow, stop at both ends, and support <code>#1</code>-based URL hash links. Add no <code>data-overpoint*</code> attributes beyond those in the starter deck, and ensure the file runs standalone in a web browser.</p></blockquote>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../guide/"><span class="pager-label">Previous</span><span class="pager-title">← User guide</span></a>
+          <a class="pager-next" href="../releases/"><span class="pager-label">Next</span><span class="pager-title">Release notes →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../?lang=en"><img src="../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../guide/">User guide</a>
+      <a href="../releases/">Release notes</a>
+      <a class="external" href="https://github.com/OverPointApp/overpointapp.github.io/issues" target="_blank" rel="noopener">Report an issue<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#external"></use></svg></a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#mail"></use></svg><span>Contact</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OverPoint user guide — OverPoint</title>
-  <meta name="description" content="How to install, present, edit, and author HTML slide decks with OverPoint for Mac.">
+  <meta name="description" content="How to install, present, edit, and author OPHTML slide decks with OverPoint for Mac.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://overpoint.app/guide/">
   <meta property="og:title" content="OverPoint user guide — OverPoint">
-  <meta property="og:description" content="How to install, present, edit, and author HTML slide decks with OverPoint for Mac.">
+  <meta property="og:description" content="How to install, present, edit, and author OPHTML slide decks with OverPoint for Mac.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://overpoint.app/assets/sample-en.jpg">
   <link rel="alternate" hreflang="en" href="./">
@@ -56,7 +56,7 @@
           <p class="side-heading">Documentation</p>
           <ul class="side-nav">
             <li><a href="./" aria-current="page">User guide</a></li>
-            <li><a href="../html-format/">HTML slide format</a></li>
+            <li><a href="../ophtml/">OPHTML format</a></li>
             <li><a href="../releases/">Release notes</a></li>
           </ul>
         </div>
@@ -88,7 +88,7 @@
         <div class="doc-mobile-bar">
           <div class="doc-pills">
             <a href="./" aria-current="page">User guide</a>
-            <a href="../html-format/">HTML format</a>
+            <a href="../ophtml/">OPHTML format</a>
             <a href="../releases/">Release notes</a>
           </div>
         <div class="doc-toc-mobile">
@@ -120,7 +120,7 @@
 <p><strong><a href="../">Download OverPoint for Mac</a></strong> · Apple silicon · macOS 13 or later</p>
 <p><a href="#installation-and-first-launch">Installation and first launch</a> · <a href="../releases/">Release notes</a> · <a href="https://github.com/OverPointApp/overpointapp.github.io/issues" target="_blank" rel="noopener">Report an issue (GitHub)</a> · Contact: <a href="mailto:overpoint@overpoint.app">overpoint@overpoint.app</a></p>
 <figure class="doc-figure"><button type="button" class="doc-shot" aria-label="Enlarge screenshot"><img src="../docs/presenter-en.png" alt="Presenter View with the live slide on the left, the next reveal and notes on the right, and the timer below" width="2880" height="1800" loading="eager"><span class="zoom-hint" aria-hidden="true"><svg class="icon"><use href="../assets/icons.svg#expand"></use></svg></span></button></figure>
-<p><a href="#present-a-deck">Present a deck</a> · <a href="#keyboard-shortcuts">Keyboard shortcuts</a> · <a href="#edit-slides">Edit slides</a> · <a href="#author-html-decks">Author HTML decks</a> · <a href="../html-format/">HTML format</a></p>
+<p><a href="#present-a-deck">Present a deck</a> · <a href="#keyboard-shortcuts">Keyboard shortcuts</a> · <a href="#edit-slides">Edit slides</a> · <a href="#author-html-decks">Author HTML decks</a> · <a href="../ophtml/">OPHTML format</a></p>
 <p>OverPoint is a native Swift and WebKit app. You can present and edit slides without installing any other tools. For help rewriting slides or changing layouts, you can optionally connect Claude Code or Codex.</p>
 <h2 id="installation-and-first-launch">Installation and first launch<a class="heading-anchor" href="#installation-and-first-launch" aria-label="Link to section: Installation and first launch">#</a></h2>
 <p>OverPoint requires an <strong>Apple silicon Mac</strong> (M1 or later) running <strong>macOS 13 Ventura or later</strong>.</p>
@@ -186,13 +186,13 @@
 <p>Copy the starter deck to make an editable presentation. Each example is a self-contained HTML file you can open in OverPoint or a browser.</p>
 <div class="table-wrap"><table><thead><tr><th>Example</th><th>English</th><th>한국어</th></tr></thead><tbody><tr><td>Starter deck with speaker notes and two reveals</td><td><a href="../examples/starter.html">starter.html</a></td><td><a href="../examples/starter.ko.html">starter.ko.html</a></td></tr><tr><td>Interactive chart, slider, and button</td><td><a href="../examples/demo.html">demo.html</a></td><td><a href="../examples/demo.ko.html">demo.ko.html</a></td></tr><tr><td>Custom navigation with the JavaScript API</td><td><a href="../examples/api.html">api.html</a></td><td><a href="../examples/api.ko.html">api.ko.html</a></td></tr><tr><td>Twelve-slide OverPoint tour with real-time 3D scenes, step animations, and a live price simulation</td><td><a href="../examples/Sample.en.html">Sample.en.html</a></td><td><a href="../examples/Sample.html">Sample.html</a></td></tr></tbody></table></div>
 <p>The tour is also available in <a href="../examples/Sample.ja.html">Japanese</a>, <a href="../examples/Sample.zh-Hans.html">Simplified Chinese</a>, <a href="../examples/Sample.fr.html">French</a> and <a href="../examples/Sample.de.html">German</a>.</p>
-<p>The <a href="../html-format/">OverPoint HTML slide format (draft 1.0)</a> covers speaker notes, navigation, editing, compatibility, and a preflight checklist.</p>
+<p>The <a href="../ophtml/">OPHTML format (draft 1.0)</a> covers document structure, steps and navigation, speaker notes, editing, the JavaScript API, compatibility, and a preflight checklist.</p>
 <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Authoring rule</th></tr></thead><tbody><tr><td>Slides</td><td>Write one <code>&lt;section class="slide"&gt;</code> per slide in document order, each with a unique <code>id</code>. Apply <code>is-active</code> only to the current slide.</td></tr><tr><td>Steps</td><td>Set <code>data-steps</code> to the number of additional reveals and <code>data-at</code> on each element to the step at which it appears. Update <code>data-step</code> from 0 as the slide advances.</td></tr><tr><td>Speaker notes</td><td>Put at most one <code>&lt;aside class="notes" hidden&gt;</code> in each slide. Hide <code>.notes</code> with CSS as well.</td></tr><tr><td>Title and section</td><td>Use <code>data-title</code> or the first <code>h1</code>, <code>h2</code> or <code>h3</code>. Use <code>data-section</code> for the optional label in the slide list.</td></tr><tr><td>Editable objects</td><td>Preserve <code>data-overpoint="text"</code> for text boxes, <code>data-overpoint="picture"</code> for embedded pictures, <code>data-overpoint="image"</code> for placeholders, and each object's unique <code>data-overpoint-id</code>.</td></tr><tr><td>Navigation</td><td>Handle Right Arrow and Left Arrow in the deck script. Move one step at a time and stop at both ends.</td></tr><tr><td>Direct links</td><td>Keep the slide number in the URL, starting at <code>#1</code>. Handle <code>hashchange</code> so OverPoint can jump directly to a slide.</td></tr><tr><td>Version and growth</td><td>Declare <code>data-overpoint-version="1.0"</code> on <code>&lt;html&gt;</code>. Later features use only names that begin with <code>data-overpoint-</code>. Keep the ones you do not recognize.</td></tr></tbody></table></div>
 <p>If OverPoint cannot identify the slides, it still synchronizes the two live views. Speaker notes and the Next preview will be empty.</p>
 <p>When generating a deck with an AI tool, attach the starter file and include this prompt.</p>
 <blockquote><p>Create a single UTF-8 HTML file that runs in a browser. Keep the starter deck's navigation script. Use one <code>&lt;section class="slide"&gt;</code> per slide, each with a unique <code>id</code>, and mark only the current slide with <code>is-active</code>. Put speaker notes in one <code>&lt;aside class="notes" hidden&gt;</code> per slide and hide them with CSS. Track the number of reveals in <code>data-steps</code>, the step at which each element appears in <code>data-at</code> and the zero-based current step in <code>data-step</code>. Support both arrow keys and slide links starting at <code>#1</code>.</p></blockquote>
 <h3 id="custom-decks-with-overpointdeck">Custom decks with <code>OverPointDeck</code><a class="heading-anchor" href="#custom-decks-with-overpointdeck" aria-label="Link to section: Custom decks with OverPointDeck">#</a></h3>
-<p>If your deck uses its own slide structure, expose <code>window.OverPointDeck</code>. Implement the functions you need. For the rest, OverPoint falls back to its <a href="../html-format/#6-compatibility-with-existing-decks">HTML detection rules</a>. See the <a href="../examples/api.html">working API example</a>.</p>
+<p>If your deck uses its own slide structure, expose <code>window.OverPointDeck</code>. Implement the functions you need. For the rest, OverPoint falls back to its <a href="../ophtml/#7-compatibility-with-existing-decks">detection rules</a>. See the <a href="../examples/api.html">working API example</a>.</p>
 <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-code">Copy</button></div><pre><code>window.OverPointDeck = {
   count: () =&gt; 24,                                // Total number of slides
   state: () =&gt; ({ index: 3, step: 1, steps: 7 }), // Fourth slide, first of seven reveals
@@ -211,7 +211,7 @@
 <ul><li>CSS <code>:hover</code> effects alone do not transfer between views. Use JavaScript pointer handlers for effects such as tooltips.</li><li>Time-dependent content and random numbers can differ across views. Use a fixed sequence for reproducible charts.</li><li>Audio plays only in the audience view. The presenter and preview views are muted.</li><li>Input inside a cross-origin <code>&lt;iframe&gt;</code> does not transfer.</li><li>From a local deck, external links open in your default browser and links to other HTML files open as decks. During a presentation, OverPoint follows links in place and returns to the original deck afterwards.</li><li>A native 3840 × 2160 audience viewport requires another full-resolution rendering for the presenter. On a 4K display, try the “Looks like 1920 × 1080” setting to reduce the load.</li></ul>
         </div>
         <div class="doc-pager" role="navigation" aria-label="Document navigation">
-          <a class="pager-next" href="../html-format/"><span class="pager-label">Next</span><span class="pager-title">HTML slide format →</span></a>
+          <a class="pager-next" href="../ophtml/"><span class="pager-label">Next</span><span class="pager-title">OPHTML format →</span></a>
         </div>
       </article>
     </div>

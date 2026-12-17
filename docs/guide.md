@@ -10,7 +10,7 @@ Create, edit, and present HTML slides on a Mac. Your audience sees the slides fu
 
 ![Presenter View with the live slide on the left, the next reveal and notes on the right, and the timer below](presenter-en.png)
 
-[Present a deck](#present-a-deck) · [Keyboard shortcuts](#keyboard-shortcuts) · [Edit slides](#edit-slides) · [Author HTML decks](#author-html-decks) · [HTML format](html-format.md)
+[Present a deck](#present-a-deck) · [Keyboard shortcuts](#keyboard-shortcuts) · [Edit slides](#edit-slides) · [Author HTML decks](#author-html-decks) · [OPHTML format](ophtml.md)
 
 OverPoint is a native Swift and WebKit app. You can present and edit slides without installing any other tools. For help rewriting slides or changing layouts, you can optionally connect Claude Code or Codex.
 
@@ -208,7 +208,7 @@ Copy the starter deck to make an editable presentation. Each example is a self-c
 
 The tour is also available in [Japanese](../examples/Sample.ja.html), [Simplified Chinese](../examples/Sample.zh-Hans.html), [French](../examples/Sample.fr.html) and [German](../examples/Sample.de.html).
 
-The [OverPoint HTML slide format (draft 1.0)](html-format.md) covers speaker notes, navigation, editing, compatibility, and a preflight checklist.
+The [OPHTML format (draft 1.0)](ophtml.md) covers document structure, steps and navigation, speaker notes, editing, the JavaScript API, compatibility, and a preflight checklist.
 
 | Feature | Authoring rule |
 | --- | --- |
@@ -229,7 +229,7 @@ When generating a deck with an AI tool, attach the starter file and include this
 
 ### Custom decks with `OverPointDeck`
 
-If your deck uses its own slide structure, expose `window.OverPointDeck`. Implement the functions you need. For the rest, OverPoint falls back to its [HTML detection rules](html-format.md#6-compatibility-with-existing-decks). See the [working API example](../examples/api.html).
+If your deck uses its own slide structure, expose `window.OverPointDeck`. Implement the functions you need. For the rest, OverPoint falls back to its [detection rules](ophtml.md#7-compatibility-with-existing-decks). See the [working API example](../examples/api.html).
 
 ```js
 window.OverPointDeck = {
