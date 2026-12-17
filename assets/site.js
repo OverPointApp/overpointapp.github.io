@@ -51,16 +51,36 @@ modal.addEventListener('click', e => {
   if (e.target === modal) modal.close();
 });
 
-// The cover shows one large play button. The browser's own controls take over from there.
-const film = $('.player video');
+// Where there is a film, it takes the demo's place until the visitor asks for the demo.
+const film = $('.film');
 if (film) {
-  const play = $('.player button');
-  film.controls = false;
+  const video = film.querySelector('video');
+  const play = film.querySelector('button');
+  const demo = $('#demo');
+  function swap(showDemo) {
+    video.pause();
+    film.hidden = showDemo;
+    demo.hidden = !showDemo;
+    if (showDemo) demo.querySelectorAll('iframe').forEach(frame => { frame.loading = 'eager'; });
+  }
+  // The demo frames wait until now to load. The link sets #demo, so setupPresenter starts the demo when they are ready.
+  $('#try').addEventListener('click', () => swap(true));
+  $('.watch').addEventListener('click', e => {
+    e.preventDefault();
+    swap(false);
+    history.replaceState(null, '', '#film');
+    film.scrollIntoView({ block: 'center' });
+    (play.hidden ? video : play).focus({ preventScroll: true });
+  });
+  if (location.hash === '#demo') swap(true);
+
+  // The cover shows one large play button. The browser's own controls take over from there.
+  video.controls = false;
   play.hidden = false;
-  play.addEventListener('click', () => film.play());
-  film.addEventListener('play', () => {
-    film.controls = true;
-    if (document.activeElement === play) film.focus();
+  play.addEventListener('click', () => video.play());
+  video.addEventListener('play', () => {
+    video.controls = true;
+    if (document.activeElement === play) video.focus();
     play.hidden = true;
   }, { once: true });
 }

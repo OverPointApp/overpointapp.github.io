@@ -68,7 +68,17 @@
         <p class="requires"><a href="./releases/0.2.1/">v0.2.1</a> <span>·</span> Apple silicon <span>·</span> macOS 13 이상</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="발표자 화면 체험">
+      <section class="film" id="film" aria-label="소개 영상">
+        <div class="player">
+          <video controls playsinline preload="none" poster="../assets/film-ko.jpg" width="1920" height="1080" aria-label="1분 소개 영상. 음악과 화면 자막이 나오고 음성 설명은 없습니다.">
+            <source src="../assets/film-ko.mp4" type="video/mp4">
+            <a href="../assets/film-ko.mp4">영상 내려받기</a>
+          </video>
+          <button type="button" aria-label="영상 재생" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="showcase" id="demo" aria-label="발표자 화면 체험" hidden>
         <div class="console" tabindex="0" role="group" aria-label="좌우 방향키로 단계별 이동">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -79,7 +89,7 @@
             <div class="current">
               <div class="section-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#slide"></use></svg>현재 슬라이드<span class="count" aria-live="polite">1 / 12</span></div>
               <div class="stage">
-                <iframe src="../examples/Sample.html" title="현재 슬라이드. 방향키로 이동하세요." id="current"></iframe>
+                <iframe loading="lazy" src="../examples/Sample.html" title="현재 슬라이드. 방향키로 이동하세요." id="current"></iframe>
                 <canvas class="drawing" aria-hidden="true"></canvas>
               </div>
             </div>
@@ -89,7 +99,7 @@
                 <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>청중 화면</button>
               </div>
               <div class="stage" aria-hidden="true" inert>
-                <iframe src="../examples/Sample.html#2" title="미리보기" id="preview" tabindex="-1"></iframe>
+                <iframe loading="lazy" src="../examples/Sample.html#2" title="미리보기" id="preview" tabindex="-1"></iframe>
                 <canvas class="drawing" aria-hidden="true"></canvas>
                 <span class="end" hidden>마지막 슬라이드입니다</span>
               </div>
@@ -117,23 +127,12 @@
         </div>
         <div class="caption">
           <span class="hint" data-price="커피값을 바꾸며 두 화면에서 손님 수와 매출이 어떻게 달라지는지 보세요." aria-live="polite">좌우 화살표로 한 단계씩 넘겨 보세요.</span>
+          <a href="#film" class="watch"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>소개 영상 보기</a>
           <a href="../examples/Sample.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>예제 다운로드</a>
         </div>
         <noscript><a href="../examples/Sample.html">예제 발표 열기</a></noscript>
       </section>
     </div>
-
-    <section class="film" id="film" aria-labelledby="film-heading">
-      <h2 id="film-heading">1분 만에 보는 OverPoint</h2>
-      <p>말 한마디로 장면을 만드는 순간부터 무대에서 발표하는 순간까지 담았습니다.</p>
-      <div class="player">
-        <video controls playsinline preload="none" poster="../assets/film-ko.jpg" width="1920" height="1080" aria-label="OverPoint 소개 영상. 음악과 화면 자막이 나오고 음성 설명은 없습니다.">
-          <source src="../assets/film-ko.mp4" type="video/mp4">
-          <a href="../assets/film-ko.mp4">영상 내려받기</a>
-        </video>
-        <button type="button" aria-label="영상 재생" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg></button>
-      </div>
-    </section>
 
     <section class="features wrap" id="features" aria-labelledby="feature-heading">
       <div class="feature-copy">
