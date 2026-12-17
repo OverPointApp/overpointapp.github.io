@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OverPoint — 在 Mac 上制作交互式 HTML 幻灯片</title>
+  <title>OverPoint — 在 Mac 上和 AI 一起制作演示文稿</title>
   <meta name="description" content="摆脱模板的束缚，呈现你脑海中的画面。与 AI 对话创作，亲手打磨细节，直接演示。">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="OverPoint — 和 AI 一起，让演示更生动。">
@@ -30,7 +30,7 @@
   <header class="topbar wrap" id="top">
     <a href="#top" class="wordmark"><img src="../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
     <nav id="nav" aria-label="主导航">
-      <a href="#features">功能</a>
+      <a href="#features">与 AI 共创</a>
       <a href="../guide/">使用指南</a>
       <a href="../releases/0.2.2/">发行说明</a>
     </nav>
@@ -92,7 +92,7 @@
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="拖动滑块改变咖啡价格，实时查看客流与营收的变化。" aria-live="polite">使用方向键逐步浏览幻灯片。</span>
+          <span class="hint" data-price="拖动滑块改变咖啡价格，实时查看客流与营收的变化。" aria-live="polite">按左右方向键，看看如何与 AI 一起制作幻灯片。</span>
           <a href="../examples/Sample.zh-Hans.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>下载示例</a>
         </div>
         <noscript><a href="../examples/Sample.zh-Hans.html">打开示例</a></noscript>
@@ -101,22 +101,22 @@
 
     <section class="features wrap" id="features" aria-labelledby="feature-heading">
       <div class="feature-copy">
-        <h2 id="feature-heading">探索 OverPoint</h2>
+        <h2 id="feature-heading">和 AI 一起准备演讲</h2>
         <div class="choices">
           <details open name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#edit"></use></svg>直接在幻灯片上编辑<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
-            <p>点击文字进行修改，拖动图片调整位置，随时添加幻灯片。也可以请 Claude Code 或 Codex 调整布局，直接查看修改过程。</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#edit"></use></svg>把想法告诉 AI<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+            <p>“把这份报告整理成五分钟的演讲，先讲最出人意料的发现。”写下想法或附上 PDF、PPTX 文件，AI 制作时你就能逐页预览。</p>
           </details>
           <details name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>提前查看下一步<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
-            <p>预览即将出现的内容，查看备注和计时器。在当前幻灯片上拖动滑块，观众也能看到大屏幕上的图表同步变化。</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>按自己的节奏讲故事<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+            <p>“每点击一次，就让这幅图多显示一个步骤。”把想要的效果告诉 AI，再亲手把文字改成自己的说法。排练时，你可以一边看演讲者备注，一边预览接下来要展示的内容。</p>
           </details>
           <details name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg>边讲边标注<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
-            <p>用激光笔指向细节，或用画笔圈出重点。标注会同时显示在两块屏幕上，原文件保持不变。</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg>做完就能上台演示<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+            <p>和 AI 做好幻灯片，就可以直接开讲。有人提问时，随时回到对应的画面，现场操作给大家看，或用画笔圈出重点。</p>
           </details>
         </div>
-        <a class="text-link" href="../guide/">阅读使用指南<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#arrow"></use></svg></a>
+        <a class="text-link" href="../examples/Sample.zh-Hans.html#talk" target="_blank" rel="noopener">看看如何与 AI 一起修改幻灯片<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#external"></use></svg></a>
       </div>
       <div class="screenshots">
         <button type="button" aria-label="放大截图">
@@ -132,28 +132,37 @@
       <h2 id="faq-heading">常见问题</h2>
       <div>
         <details>
-          <summary>我的 Mac 能使用 OverPoint 吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
-          <p>需要配备 Apple 芯片（M1 或更新型号）并运行 macOS 13 Ventura 或更高版本的 Mac。打开 DMG，把 OverPoint 拖入“应用程序”文件夹，然后从那里启动。</p>
-          <a href="../releases/0.2.2/">发行说明和校验和<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#arrow"></use></svg></a>
+          <summary>可以连接哪些 AI 工具？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+          <p>按 ⌘K 打开对话框，选择 Claude Code、Codex 或 Antigravity CLI 并登录。使用 AI 时会占用相应账号的额度。即使不连接 AI，也可以自己制作、编辑和放映幻灯片。</p>
+          <a href="../guide/#set-up-claude-code-codex-or-antigravity">如何连接 AI 工具（英文）<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#arrow"></use></svg></a>
         </details>
         <details>
-          <summary>可以打开现有的 HTML 演示文稿吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+          <summary>不会写代码，也能修改 AI 制作的幻灯片吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+          <p>可以。选中文本框，告诉 AI “把这个标题缩短到一行”，OverPoint 会把你选中的对象信息一起发给 AI。等 AI 完成修改后，你可以直接编辑文字、移动图片，也可以按 ⌘Z 撤销 AI 的改动。</p>
+        </details>
+        <details>
+          <summary>哪些内容会发送给 AI 服务？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+          <p>发送请求时，你选择的 AI 服务会收到当前演示文稿的副本和随请求附上的文件。副本包含尚未保存的修改。发送前请检查是否有敏感信息。</p>
+        </details>
+        <details>
+          <summary>可以打开其他 AI 工具制作的 HTML 幻灯片吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
           <p>可以打开 .html、.htm 和 .ophtml 文件，也可以载入网址。要使用幻灯片列表、编辑和下一步预览功能，演示文稿的结构需要能被 OverPoint 识别。</p>
           <a href="../html-format/">HTML 幻灯片格式<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#arrow"></use></svg></a>
-        </details>
-        <details>
-          <summary>必须使用 AI 助手吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
-          <p>不需要。只用 OverPoint 就能制作、编辑和放映幻灯片。你也可以连接 Claude Code 或 Codex，让它们帮忙修改文字和调整布局。</p>
         </details>
         <details>
           <summary>如何分享演示文稿？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
           <p>将副本保存为 .html 文件，即可用浏览器打开。请一并发送链接到的图片和脚本。HTML 中包含演讲者备注，分享前请删除不想公开的内容。</p>
         </details>
+        <details>
+          <summary>我的 Mac 能使用 OverPoint 吗？<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#plus"></use></svg></summary>
+          <p>需要配备 Apple 芯片（M1 或更新型号）并运行 macOS 13 Ventura 或更高版本的 Mac。打开 DMG，把 OverPoint 拖入“应用程序”文件夹，然后从那里启动。</p>
+          <a href="../releases/0.2.2/">发行说明和校验和<svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#arrow"></use></svg></a>
+        </details>
       </div>
     </section>
     <section class="closing" aria-label="下载 OverPoint">
       <img src="../assets/overpoint.png" width="98" height="98" alt="" loading="lazy">
-      <h2>Mac 版 OverPoint</h2>
+      <h2>下一场演讲，和 AI 一起准备。</h2>
       <p>Apple silicon <span>·</span> macOS 13 或更高版本</p>
       <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>下载 Mac 版</a>
     </section>

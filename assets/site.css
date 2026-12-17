@@ -166,7 +166,8 @@ details[open] summary .icon:last-child { transform: rotate(45deg) }
 .choices details[open] summary { cursor: default; color: var(--blue) }
 details p { color: var(--body); font-size: 16px; line-height: 1.6; letter-spacing: -.014em; margin: -7px 30px 21px 0 }
 .choices p { margin-left: clamp(36px, 1.8vw + 14px, 39px); margin-right: 3px }
-.text-link { color: #144fdb }
+.text-link { color: #144fdb; white-space: normal }
+html:lang(ja) :is(.features, .closing) h2 { word-break: keep-all }
 .screenshots { padding: 8% 6%; background: radial-gradient(ellipse at 5% 0%, #e5f8ff, transparent 65%), linear-gradient(120deg,#d4e6ff 0%,#a8c2fc 48%,#d5d6ff); border-radius: 24px }
 .screenshots button { display: block; width: 100%; cursor: zoom-in; position: relative }
 .screenshots img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: contain; filter: drop-shadow(0 10px 15px #23398130) }

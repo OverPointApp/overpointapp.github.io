@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OverPoint — Interactive HTML slides for Mac</title>
+  <title>OverPoint — Create presentations with AI on Mac</title>
   <meta name="description" content="Go beyond templates. Create exactly what you have in mind. Chat with AI to build your slides, then refine and present them in one place.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="OverPoint — Bring presentations to life with AI.">
@@ -48,7 +48,7 @@
   <header class="topbar wrap" id="top">
     <a href="#top" class="wordmark"><img src="./assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#features">Features</a>
+      <a href="#features">Create with AI</a>
       <a href="./guide/">User guide</a>
       <a href="./releases/0.2.2/">Release notes</a>
     </nav>
@@ -110,7 +110,7 @@
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="Drag the coffee price slider to see customer count and revenue update live." aria-live="polite">Use the arrows to advance one step at a time.</span>
+          <span class="hint" data-price="Drag the coffee price slider to see customer count and revenue update live." aria-live="polite">Use the arrow keys to see how to build slides with AI.</span>
           <a href="./examples/Sample.en.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#down"></use></svg>Download sample deck</a>
         </div>
         <noscript><a href="./examples/Sample.en.html">Open the demo deck</a></noscript>
@@ -119,22 +119,22 @@
 
     <section class="features wrap" id="features" aria-labelledby="feature-heading">
       <div class="feature-copy">
-        <h2 id="feature-heading">Inside OverPoint</h2>
+        <h2 id="feature-heading">Build your talk with AI</h2>
         <div class="choices">
           <details open name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#edit"></use></svg>Edit right on the slide<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
-            <p>Click text to rewrite it, drag an image into place, or add a slide. You can also ask Claude Code or Codex to change the layout and watch the edit take shape.</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#edit"></use></svg>Give AI a starting point<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+            <p>“Turn this report into a five-minute talk. Open with the most surprising result.” Describe your idea or attach a PDF or PPTX file. You can preview the slides as AI builds them.</p>
           </details>
           <details name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#display"></use></svg>See what’s next<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
-            <p>Preview the next reveal, read your notes, and track the time. Move a slider on the current slide and the audience sees the chart update on the big screen.</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#display"></use></svg>Set the pace<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+            <p>“Reveal this diagram one step at a time as I click.” Tell AI how the story should unfold, then edit the wording yourself. Rehearse with your notes and a preview of what comes next.</p>
           </details>
           <details name="screen">
-            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pen"></use></svg>Draw while you present<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
-            <p>Point to a detail with the laser or circle it with the pen. Both screens show your marks, and the original file stays untouched.</p>
+            <summary><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pen"></use></svg>Present without exporting<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+            <p>Present the slides you built with AI right from OverPoint. When a question comes up, revisit the scene, give a live demonstration, or circle a detail with the pen.</p>
           </details>
         </div>
-        <a class="text-link" href="./guide/">Read the user guide<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#arrow"></use></svg></a>
+        <a class="text-link" href="./examples/Sample.en.html#talk" target="_blank" rel="noopener">See how to edit slides with AI<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#external"></use></svg></a>
       </div>
       <div class="screenshots">
         <button type="button" aria-label="Enlarge screenshot">
@@ -150,28 +150,37 @@
       <h2 id="faq-heading">Common questions</h2>
       <div>
         <details>
-          <summary>Will OverPoint run on my Mac?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
-          <p>OverPoint requires a Mac with Apple silicon (M1 or newer) running macOS 13 Ventura or later. Open the DMG, drag OverPoint into Applications, then launch it from there.</p>
-          <a href="./releases/0.2.2/">Release notes and checksum<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#arrow"></use></svg></a>
+          <summary>Which AI tools can I use?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+          <p>Press ⌘K to open the chat, choose Claude Code, Codex, or Antigravity CLI, and sign in. Your account’s usage limits apply. You can also create, edit, and present slides without connecting an AI tool.</p>
+          <a href="./guide/#set-up-claude-code-codex-or-antigravity">Connect an AI tool<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#arrow"></use></svg></a>
         </details>
         <details>
-          <summary>Can I open an existing HTML presentation?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+          <summary>Can I edit AI-generated slides without coding?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+          <p>Yes. Select a text box and ask, “Make this title fit on one line.” OverPoint tells the AI what you selected. Once the edit is done, you can change the text or move images yourself. You can undo AI edits with ⌘Z.</p>
+        </details>
+        <details>
+          <summary>What gets sent to the AI service?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+          <p>When you send a request, the service you chose receives a copy of your presentation, including unsaved edits, and any files you attached. Check for sensitive information before sending.</p>
+        </details>
+        <details>
+          <summary>Can I open HTML slides made with another AI tool?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
           <p>Open .html, .htm or .ophtml files, or load a URL. For the slide list, editing and next-step previews to work, the app needs to recognize the deck’s structure.</p>
           <a href="./html-format/">HTML slide format<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#arrow"></use></svg></a>
-        </details>
-        <details>
-          <summary>Do I need an AI assistant?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
-          <p>No. You can create, edit and present slides with OverPoint alone. If you use Claude Code or Codex, you can connect it to help with text and layout.</p>
         </details>
         <details>
           <summary>How do I share a deck?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
           <p>Save a copy with the .html extension to open it in a browser. Include any linked images or scripts. Remove private speaker notes before sharing, as the HTML file contains them.</p>
         </details>
+        <details>
+          <summary>Will OverPoint run on my Mac?<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#plus"></use></svg></summary>
+          <p>OverPoint requires a Mac with Apple silicon (M1 or newer) running macOS 13 Ventura or later. Open the DMG, drag OverPoint into Applications, then launch it from there.</p>
+          <a href="./releases/0.2.2/">Release notes and checksum<svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#arrow"></use></svg></a>
+        </details>
       </div>
     </section>
     <section class="closing" aria-label="Download OverPoint">
       <img src="./assets/overpoint.png" width="98" height="98" alt="" loading="lazy">
-      <h2>OverPoint for Mac</h2>
+      <h2>Start your next presentation with AI</h2>
       <p>Apple silicon <span>·</span> macOS 13 or later</p>
       <a class="button primary" href="./downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#apple"></use></svg>Download for Mac</a>
     </section>
