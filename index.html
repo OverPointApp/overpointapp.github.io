@@ -13,29 +13,35 @@
   <meta property="og:image:alt" content="The OverPoint cover with a ring of blue and white blocks and an orange ball">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://overpoint.app/">
-  <link rel="alternate" hreflang="en" href="./?lang=en">
-  <link rel="alternate" hreflang="ko" href="./ko/">
-  <link rel="alternate" hreflang="ja" href="./ja/">
-  <link rel="alternate" hreflang="zh-Hans" href="./zh-Hans/">
-  <link rel="alternate" hreflang="fr" href="./fr/">
-  <link rel="alternate" hreflang="de" href="./de/">
-  <link rel="alternate" hreflang="x-default" href="./">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/">
   <script>
     // Only the root page detects the browser language. Explicit language links take priority.
     (() => {
       if (new URLSearchParams(location.search).get('lang') === 'en') return;
 
-      let language;
-      try {
-        const locale = new Intl.Locale(navigator.languages?.[0] || navigator.language || 'en');
-        language = locale.language === 'zh' ? `zh-${locale.maximize().script}` : locale.language;
-      } catch {
-        return;
-      }
+      const locales = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+      for (const tag of locales) {
+        let language;
+        try {
+          const locale = new Intl.Locale(tag);
+          language = locale.language === 'zh' ? `zh-${locale.maximize().script}` : locale.language;
+        } catch {
+          continue;
+        }
 
-      if (language === document.documentElement.lang) return;
-      const page = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
-      if (page) location.replace(page.href + location.search + location.hash);
+        if (language === document.documentElement.lang) return;
+        const selector = window.CSS?.escape ? CSS.escape(language) : language.replace(/[^A-Za-z0-9-]/g, '');
+        if (document.querySelector(`link[rel="alternate"][hreflang="${selector}"]`)) {
+          location.replace(`./${language}/${location.search}${location.hash}`);
+          return;
+        }
+      }
     })();
   </script>
   <link rel="icon" href="./assets/favicon.png">

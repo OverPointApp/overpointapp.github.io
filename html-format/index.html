@@ -9,8 +9,10 @@
   <script>
     (() => {
       const map = {"1-document-and-slides": "1-file-and-document-structure", "2-speaker-notes": "3-speaker-notes", "3-steps-and-navigation": "2-steps-and-navigation", "moving-through-a-deck": "keyboard-navigation-and-url-hash", "4-layout-and-source-editing": "4-runtime-and-source-editing", "slides-added-and-removed-by-overpoint": "adding-and-removing-slides", "5-growing-the-format": "5-extensibility-and-versioning", "scopes": "attribute-scopes", "versions": "version-rules", "6-compatibility-with-existing-decks": "7-compatibility-with-existing-decks", "integrating-a-custom-slide-engine": "6-custom-slide-engine-api", "7-preflight-checklist": "preflight-checklist", "prompt-for-generating-a-deck": "prompt-for-external-ai-tools"};
-      const raw = decodeURIComponent(location.hash.slice(1));
-      const next = raw ? "#" + encodeURIComponent(map[raw] || raw) : "";
+      let raw = location.hash.slice(1);
+      try { raw = decodeURIComponent(raw); } catch {}
+      const mapped = map[raw];
+      const next = mapped ? "#" + encodeURIComponent(mapped) : location.hash;
       location.replace("../ophtml/" + next);
     })();
   </script>

@@ -2,7 +2,6 @@
 <html lang="en" data-overpoint-version="1.0">
 <head>
   <meta charset="utf-8">
-  <link rel="alternate" hreflang="ko" href="starter.ko.html">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The 20-minute meeting</title>
   <style>
@@ -28,6 +27,15 @@
     .part b { display: inline-block; width: 6.5em; color: #2355cd; }
     #page { position: absolute; bottom: 1.8em; right: 4em; font-size: 1.5em;
             color: #8193b1; font-variant-numeric: tabular-nums; }
+
+    /* Printed or saved as a PDF, every slide gets a page of its own. */
+    @page { size: 1280px 720px; margin: 0; }
+    @media print {
+      body { display: block; height: auto; place-items: start; }
+      main { width: 1280px; aspect-ratio: auto; font-size: 12.8px; print-color-adjust: exact; }
+      .slide { position: relative; height: 720px; break-after: page; }
+      #page { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -41,7 +49,7 @@
     <aside class="notes" hidden>Ask the team to recall a decision they put off at the last meeting.</aside>
   </section>
 
-  <section class="slide" id="time-plan" data-section="Agenda" data-steps="2" data-step="0">
+  <section class="slide" id="time-plan" data-title="Time plan" data-section="Agenda" data-steps="2" data-step="0">
     <div class="label">Time plan</div>
     <h2>How should we use 20 minutes?</h2>
     <p>Read the brief in advance. Use the meeting to decide.</p>
@@ -66,15 +74,16 @@
   const steps = i => Number(slides[i].dataset.steps || 0);
   let index = 0, step = 0;
 
+  function setStep(slide, k) {
+    slide.dataset.step = String(k);
+    slide.querySelectorAll('[data-at]').forEach(el => { el.hidden = Number(el.dataset.at) > k; });
+  }
+
   function show(i, k = 0) {
     index = Math.max(0, Math.min(i, slides.length - 1));
     step = Math.max(0, Math.min(k, steps(index)));
     slides.forEach((s, j) => s.classList.toggle('is-active', j === index));
-    const current = slides[index];
-    current.dataset.step = String(step);
-    current.querySelectorAll('[data-at]').forEach(el => {
-      el.hidden = Number(el.dataset.at) > step;
-    });
+    setStep(slides[index], step);
     document.getElementById('page').textContent = (index + 1) + ' / ' + slides.length;
     const hash = '#' + (index + 1);
     if (location.hash !== hash) {
@@ -111,6 +120,13 @@
   }
   addEventListener('hashchange', readHash);
   readHash();
+
+  // For printing, all slides are shown at once, each at its last step.
+  addEventListener('beforeprint', () => slides.forEach((s, i) => {
+    s.classList.add('is-active');
+    setStep(s, steps(i));
+  }));
+  addEventListener('afterprint', () => show(index, step));
 </script>
 </body>
 </html>

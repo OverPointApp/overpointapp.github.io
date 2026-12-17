@@ -71,7 +71,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
   </div>
   <aside class="notes" hidden>
     <p>This slide has two reveals. The Next preview at the top right stays one step ahead.</p>
-    <ul><li>Press → once to show the audience card.</li><li>Press → again to show the presenter card.</li></ul>
+    <p>Press → once to show the audience card.<br>Press → again to show the presenter card.</p>
   </aside>
 </section>
 
@@ -96,7 +96,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
     <li>Put speaker notes inside <code>&lt;aside class="notes"&gt;</code>.</li>
     <li>Use ← and → to navigate. Keep the slide number in the URL, starting at <code>#1</code>.</li>
   </ul>
-  <aside class="notes" hidden>You can use Examples/demo.html as a template. For other slide structures, see “Custom slide engine API” in the OPHTML format.</aside>
+  <aside class="notes" hidden>Use Examples/starter.html as the template for a new deck. For other slide structures, see “Custom slide engine API” in the OPHTML format.</aside>
 </section>
 
 <section class="slide cover" id="closing" data-title="Closing">
@@ -144,8 +144,8 @@ function prev() { const s = slides[cur], k = +(s.dataset.step || 0); if (k > 0) 
 addEventListener('keydown', e => {
   if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
-  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
   else if (e.key === 'End') go(slides.length - 1, stepsOf(slides[slides.length - 1]));
 });

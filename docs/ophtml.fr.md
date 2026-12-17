@@ -8,7 +8,7 @@
 
 Le HTML, le CSS et le JavaScript standards contenus dans le document gèrent la mise en page, les animations, la 3D, la vidéo, l’audio, la navigation et les apparitions par étapes. Le format OPHTML définit les conventions minimales sur lesquelles s’appuient OverPoint et les outils d’IA pour repérer les diapositives, les étapes, les notes du présentateur et les objets de l’éditeur — et pour réécrire les modifications dans le fichier source en toute sécurité.
 
-- **Démarrage rapide** — Copiez [`starter.html`](../examples/starter.html), puis dupliquez ou réordonnez des éléments `<section>` entiers à l’intérieur de `<main>`. Son script maintient automatiquement les numéros de page et le nombre total de diapositives à jour. Vous pouvez aussi choisir **Fichier → Nouveau** dans OverPoint pour créer une présentation OPHTML 1.0 vierge.
+- **Démarrage rapide** — Copiez [`starter.html`](../examples/starter.html), puis dupliquez ou réordonnez des éléments `<section>` entiers à l’intérieur de `<main>`. Son code complet figure aussi à la [section 9](#9-code-complet-de-la-présentation-de-départ). Son script maintient automatiquement les numéros de page et le nombre total de diapositives à jour. Vous pouvez aussi choisir **Fichier → Nouveau** dans OverPoint pour créer une présentation OPHTML 1.0 vierge.
 - **Niveaux de règles** — Les règles **Obligatoire** définissent une nouvelle présentation OPHTML modifiable. Les pratiques **Recommandé** rendent la navigation, l’édition manuelle et les retouches par l’IA plus fiables. Les attributs **Facultatif** ajoutent des métadonnées utiles au besoin.
 - **Compatibilité et évolution** — OverPoint ouvre également les [présentations HTML existantes](#7-compatibilité-avec-les-présentations-existantes) au mieux de ses possibilités et n’impose pas toutes les règles au chargement d’un fichier. Respectez les règles d’extension de la [section 5](#5-extensibilité-et-gestion-des-versions) afin que les présentations créées aujourd’hui restent valides dans les versions ultérieures.
 
@@ -21,6 +21,7 @@ Le HTML, le CSS et le JavaScript standards contenus dans le document gèrent la 
 | Obligatoire | Fichier | Enregistrez le document en HTML encodé en UTF-8. Les nouvelles présentations utilisent par défaut l’extension `.ophtml`, qui s’ouvre dans OverPoint d’un double-clic dans le Finder. OverPoint ouvre aussi les fichiers `.html`, `.htm` et `.xhtml`. Enregistrez ou partagez une copie `.html` pour une consultation directe dans un navigateur. |
 | Obligatoire | En-tête du document | Incluez `<meta charset="utf-8">` ainsi qu’une balise `<title>` descriptive à l’intérieur de `<head>`. |
 | Recommandé | Fichier unique | Gardez le CSS et le JavaScript intégrés dans le même fichier HTML afin que la présentation fonctionne de manière autonome dans un navigateur et s’édite proprement avec l’éditeur IA intégré (qui travaille sur une copie unique du fichier HTML). |
+| Recommandé | Images et médias | Intégrez les images sous forme d’URL `data:`, réduites à environ 2 000 pixels sur le grand côté. Conservez les longues vidéos et les longs enregistrements audio dans des fichiers séparés, dans le dossier de la présentation ou l’un de ses sous-dossiers (OverPoint ne peut pas lire les fichiers situés ailleurs), faites-y référence par un chemin relatif tel que `media/intro.mp4` et déplacez-les avec la présentation. |
 | Recommandé | Version du format | Déclarez la version OPHTML visée sur `<html>`, par exemple `<html lang="fr" data-overpoint-version="1.0">`. Voir [Règles de version](#règles-de-version). |
 
 ### Structure des diapositives
@@ -36,7 +37,7 @@ Le HTML, le CSS et le JavaScript standards contenus dans le document gèrent la 
 
 Une présentation dotée d’un [moteur de diapositives personnalisé](#6-api-de-moteur-de-diapositives-personnalisé) peut dessiner ses diapositives sans ces éléments. `window.OverPointDeck` fournit alors le nombre de diapositives, la position, les étapes, les titres et les notes à la place des éléments et attributs des sections 1 à 3, et les touches fléchées suivent toujours la section 2. OverPoint présente normalement une telle présentation, mais ses diapositives ne peuvent pas être modifiées à la main.
 
-La diapositive suivante affiche « Comment utiliser nos 20 minutes ? » à l’écran et apparaît dans la liste des diapositives sous le titre « Répartition du temps », dans la section « Ordre du jour ». Consultez la [présentation de départ](../examples/starter.html) pour voir la feuille de style CSS et le script de navigation complets.
+La diapositive suivante affiche « Comment utiliser nos 20 minutes ? » à l’écran et apparaît dans la liste des diapositives sous le titre « Répartition du temps », dans la section « Ordre du jour ». Consultez la [section 9](#9-code-complet-de-la-présentation-de-départ) pour voir la feuille de style CSS et le script de navigation complets.
 
 ```html
 <section class="slide" id="time-plan" data-section="Ordre du jour" data-title="Répartition du temps"
@@ -57,17 +58,32 @@ Utilisez `h1` pour la couverture et `h2` pour les diapositives de contenu si cel
 
 ### Attributs d’étape
 
-Une étape dévoile du contenu supplémentaire au sein d’une même diapositive. **L’étape 0 correspond à l’état initial.** Une diapositive dotée de `data-steps="2"` possède trois états : étape 0 (vue initiale), étape 1 (première apparition) et étape 2 (deuxième apparition).
+Une étape dévoile du contenu supplémentaire au sein d’une même diapositive ou en modifie l’apparence. **L’étape 0 correspond à l’état initial.** Une diapositive dotée de `data-steps="2"` possède trois états : étape 0 (vue initiale), étape 1 (première apparition) et étape 2 (deuxième apparition).
 
 | Attribut | Signification | Défini par |
 | --- | --- | --- |
-| `data-steps` | Nombre d’apparitions supplémentaires, `N`. Utilisez `0` ou omettez l’attribut sur les diapositives sans étapes. | Auteur |
+| `data-steps` | Nombre d’étapes après la vue initiale, `N`. Utilisez `0` ou omettez l’attribut sur les diapositives sans étapes. | Auteur |
 | `data-step` | Étape actuelle, entier compris entre `0` et `N`. Mettez-le à jour sur la diapositive active à chaque changement d’étape. | Script de la présentation |
 | `data-at` | Étape à laquelle un élément apparaît pour la première fois. L’élément reste visible tant que l’étape actuelle est supérieure ou égale à ce nombre. Plusieurs éléments peuvent partager la même étape. | Auteur |
 
 OverPoint lit `data-step` et `data-steps` pour suivre la position et afficher l’aperçu Suivante, tandis que le script de la présentation se charge d’afficher et de masquer les éléments. Le script de départ applique l’attribut `hidden` à tout élément dont `data-at` est strictement supérieur à l’étape actuelle.
 
-**Recommandé** — Placez `data-at` sur chaque élément dévoilé progressivement et maintenez `data-steps` égal à la valeur maximale de `data-at` sur la diapositive. Comme le balisage indique explicitement l’étape d’apparition de chaque élément, les éditeurs et les outils d’IA peuvent ajouter ou réordonner des étapes sans analyser le script de la présentation. Les présentations dotées d’une logique d’apparition personnalisée peuvent omettre `data-at`.
+**Recommandé** — Placez `data-at` sur chaque élément dévoilé progressivement. `data-steps` est alors égal à la valeur maximale de `data-at` sur la diapositive, ou supérieur si [le CSS utilise des étapes ultérieures](#mise-en-évidence-et-remplacement-par-étape). Comme le balisage indique explicitement l’étape d’apparition de chaque élément, les éditeurs et les outils d’IA peuvent ajouter ou réordonner des étapes sans analyser le script de la présentation. Les présentations dotées d’une logique d’apparition personnalisée peuvent omettre `data-at`.
+
+### Mise en évidence et remplacement par étape
+
+`data-at` ne fait qu’ajouter du contenu. Pour mettre en évidence, remplacer ou masquer un élément à une étape donnée, utilisez l’attribut `data-step` de la diapositive dans un sélecteur CSS. Le script de la présentation tient déjà cet attribut à jour : aucun autre script ni attribut n’est nécessaire.
+
+```css
+/* Met en évidence la première ligne à l’étape 1 et la deuxième à l’étape 2. */
+#results[data-step="1"] .first,
+#results[data-step="2"] .second { background: #fff1c2; }
+
+/* N’affiche l’indice qu’à l’étape 1. */
+#results:not([data-step="1"]) .hint { visibility: hidden; }
+```
+
+Comptez aussi ces étapes dans `data-steps` : cette diapositive exige `data-steps="2"` même si aucun de ses éléments ne porte `data-at`.
 
 ### Navigation au clavier et fragment d’URL
 
@@ -82,7 +98,7 @@ Le script de la présentation doit respecter ces règles afin que la navigation 
 Gérez la navigation au clavier sur l’événement `keydown` :
 
 - Autorisez les événements clavier synthétiques même lorsque `event.isTrusted` vaut `false`, car OverPoint rejoue les touches fléchées par programmation.
-- N’interceptez pas les champs de formulaire (`input`, `textarea`, `select`, `button`, `[contenteditable]`), la composition de texte via un éditeur de méthode de saisie (`event.isComposing`), ni les raccourcis utilisant une touche de modification (`metaKey`, `ctrlKey`, `altKey`).
+- N’interceptez pas les champs de formulaire (`input`, `textarea`, `select`, `button`, `[contenteditable]`), la composition de texte via un éditeur de méthode de saisie (`event.isComposing`), les raccourcis utilisant une touche de modification (`metaKey`, `ctrlKey`, `altKey`), ni la touche `Enter`, qui ouvre le lien ayant le focus.
 - Vous pouvez associer `Space`, `PageDown` et `ArrowDown` à l’étape suivante, `PageUp` et `ArrowUp` à l’étape précédente, ainsi que `Home` et `End` à la première et à la dernière position.
 
 ### Comportement de l’aperçu Suivante
@@ -123,7 +139,7 @@ Attendre une réponse avant d’afficher la première étape.
 ### Enregistrement des modifications et partage
 
 - **Enregistrement des modifications** — OverPoint reconstruit le contenu d’une note modifiée à partir de texte brut : une seule ligne devient du texte échappé, et plusieurs lignes utilisent `<p>` et `<br>`. OverPoint peut afficher les puces d’une liste existante, mais la modification du texte de la note peut supprimer le balisage de liste d’origine, les liens et la mise en forme en ligne.
-- **Partage d’une présentation** — Les notes masquées demeurent dans le code source du fichier. Avant d’envoyer une copie `.html` à un auditoire ou de la publier sur le Web, créez une copie et supprimez-en toute note privée.
+- **Partage d’une présentation** — Les notes masquées demeurent dans le code source du fichier. Avant d’envoyer un fichier `.html` à un auditoire ou de le publier sur le Web, choisissez **Fichier → Exporter en HTML sans les notes…** dans OverPoint pour créer une copie sans les notes. Lorsqu’un script fournit les notes (par exemple `OverPointDeck.notes`), elles ne peuvent pas être retirées du fichier ; OverPoint ne crée alors pas de copie et vous en indique la raison. Un [PDF](#impression-et-pdf) ne contient pas les notes.
 
 ## 4. Exécution et édition du code source
 
@@ -134,9 +150,18 @@ OverPoint charge le même document OPHTML dans trois vues web : **présentateur*
 - **Mise en page et format d’image** — La présentation de départ ajuste une scène au format 16∶9 dans la fenêtre avec des marges si nécessaire, mais n’importe quel format d’image fonctionne. Donnez à chaque diapositive `position: relative` ou `position: absolute` sur toute la surface de la scène afin que les objets de l’éditeur restent ancrés à cette diapositive.
 - **Mise à l’échelle adaptative** — Le contenu d’une diapositive doit conserver ses proportions quelle que soit la taille de la fenêtre. Définissez par exemple la propriété `font-size` de la scène en unités de fenêtre (`min(1vw, 1.77778vh)` pour du 16∶9) avec des dimensions internes en `em`, ou redimensionnez d’un seul bloc une scène de taille fixe en `px`.
 - **Rendu déterministe et synchronisation du pointeur** — Évitez de modifier l’ordre ou la structure des diapositives selon l’heure courante ou un tirage aléatoire sans graine fixe. Pour les effets interactifs devant apparaître simultanément sur les deux écrans, gérez les événements de pointeur en JavaScript plutôt que de compter uniquement sur la pseudo-classe CSS `:hover`.
+- **Script exécuté trois fois** — Chaque vue exécute le script de la présentation de son côté, et toutes trois partagent le même `localStorage`. Évitez tout ce qui ne doit se produire qu’une fois, comme l’envoi de données à un serveur ou l’incrémentation d’un total enregistré.
 - **Médias et animations dans l’aperçu** — Le son n’est joué que par la vue du public ; la vue du présentateur et l’aperçu Suivante sont automatiquement coupés. Dans l’aperçu Suivante, les transitions et les animations en boucle infinie sont stabilisées pour que l’aperçu reste fixe. Dans cet aperçu, `matchMedia('(prefers-reduced-motion: reduce)')` correspond également : un script qui respecte ce réglage peut donc afficher directement l’état final.
 - **Plein écran** — Lorsqu’une présentation appelle `requestFullscreen()`, par exemple depuis son propre bouton plein écran, OverPoint lance le diaporama. L’appel n’a aucun effet pendant le diaporama. Dans un navigateur web, il fonctionne comme d’habitude.
 - **Alignement avec le code source et modifiabilité** — Écrivez les balises ouvrante et fermante de chaque diapositive directement dans le fichier. Créer, supprimer ou réordonner dynamiquement des diapositives à l’exécution peut empêcher l’éditeur de faire correspondre les diapositives au code source (mettez plutôt à jour vos graphiques et composants dynamiques à l’intérieur de diapositives existantes). L’enregistrement de modifications exige un fichier local UTF-8 accessible en écriture ; les adresses web s’ouvrent uniquement en mode présentation. Comme l’éditeur IA intégré travaille sur une copie isolée du fichier HTML, conservez dans ce même fichier tout le CSS et le JavaScript qu’il doit pouvoir modifier.
+
+### Impression et PDF
+
+**Recommandé** — Faites en sorte que chaque diapositive occupe sa propre page à l’impression. Un navigateur n’imprime que ce qui est visible : sans une telle règle, seule la diapositive active est imprimée. La [présentation de départ](#9-code-complet-de-la-présentation-de-départ) utilise `@page` et `@media print` dans son CSS et, lors de l’événement `beforeprint`, affiche toutes les diapositives, chacune à sa dernière étape.
+
+Dans OverPoint, **Fichier → Exporter en PDF…** place chaque diapositive sur sa propre page, à sa dernière étape, même dans une présentation sans règles d’impression. Les notes du présentateur n’y figurent pas.
+
+Pour créer un PDF dans un navigateur web, ouvrez la copie `.html`, choisissez **Imprimer**, puis enregistrez au format PDF. Les notes du présentateur ne sont pas imprimées. Si le navigateur n’adopte pas le format de page de la présentation, choisissez un papier en orientation paysage.
 
 ### Objets de l’éditeur
 
@@ -149,6 +174,7 @@ Un objet de l’éditeur est un élément placé à l’intérieur d’une diapo
 
 OverPoint positionne les objets de l’éditeur en absolu dans leur diapositive, en enregistrant `left`, `top` et `width` en pourcentages dans l’attribut `style`. Un espace réservé `image` enregistre également `height` en pourcentage.
 
+- **Contenu de la diapositive et objets** — Rédigez le contenu d’une diapositive en HTML ordinaire (titres, paragraphes, listes, tableaux), mis en page par le CSS de la présentation. Dans OverPoint, un double-clic permet de réécrire sur place un titre, un paragraphe, un élément de liste ou une cellule de tableau qui ne contient que du texte. Le texte mêlé à d’autres éléments, comme `<strong>` ou `<br>`, et celui que produit un script se modifient avec l’éditeur IA intégré ou dans le code source. Seuls les objets de l’éditeur peuvent être déplacés, redimensionnés et supprimés à la main. Ne transformez pas pour autant tout le contenu en objets : un objet reste à sa position fixe, si bien que la mise en page ne s’adapte plus lorsque le texte change.
 - **Corps du texte** — Une nouvelle zone de texte ou un nouvel espace réservé reprend la taille du texte courant de la diapositive, en réutilisant la déclaration `p` ou `li` de la présentation lorsqu’elle produit la même taille (par exemple `2.25em`, `2.1vw`, ou `40px` sur une scène redimensionnée d’un bloc). Sinon, OverPoint utilise `em` lorsque le texte s’adapte à la fenêtre, et `px` uniquement pour du texte de taille fixe.
 - **Images (`picture`)** — Contient une unique balise `<img>` dont l’attribut `src` est une URL `data:` afin que la présentation tienne toujours en un seul fichier. La hauteur suit automatiquement la largeur.
 - **Titres** — Une zone de texte peut être un élément de titre. Le titre qu’OverPoint ajoute à une nouvelle diapositive est un `<h2>` (ou le niveau de titre utilisé sur les autres diapositives) et constitue lui aussi un objet `data-overpoint="text"`.
@@ -158,7 +184,7 @@ OverPoint positionne les objets de l’éditeur en absolu dans leur diapositive,
 
 - **Ajout d’une diapositive** — OverPoint insère la nouvelle diapositive juste après la diapositive active, en reprenant la balise de celle-ci ainsi que les classes communes à toutes les diapositives du fichier (sans `is-active`) afin que le CSS et le script de la présentation la reconnaissent. Il lui attribue un `id` unique `slide-N` et un objet `text` de titre, puis recharge la présentation car les scripts comptent généralement les diapositives au chargement. Si la présentation ne comptabilise pas le nouvel élément comme une diapositive, OverPoint laisse le fichier inchangé et en indique la raison.
 - **Suppression d’une diapositive** — OverPoint retire l’élément de diapositive ainsi que le saut de ligne qui le précède, et refuse de supprimer la dernière diapositive restante. Si la diapositive supprimée portait l’unique classe `is-active` du fichier, OverPoint déplace `is-active` sur la diapositive suivante (ou sur la précédente en fin de présentation) afin qu’exactement une diapositive reste active au démarrage, puis recharge la présentation.
-- **Modèle de nouvelle présentation** — **Fichier → Nouveau** crée une présentation OPHTML 1.0 minimale contenant une diapositive de couverture dotée de zones de texte modifiables pour le titre et le sous-titre, une feuille de style de base pour les titres et le corps de texte, ainsi que le script de navigation décrit à la section 2.
+- **Modèle de nouvelle présentation** — **Fichier → Nouveau** crée une présentation OPHTML 1.0 minimale contenant une diapositive de couverture dotée de zones de texte modifiables pour le titre et le sous-titre, une feuille de style de base pour les titres et le corps de texte, ainsi que le même script de navigation et les mêmes règles d’impression que la présentation de départ.
 
 ## 5. Extensibilité et gestion des versions
 
@@ -214,6 +240,7 @@ window.OverPointDeck = {
   next: () => { /* Avancer d'une étape */ },
   prev: () => { /* Reculer d'une étape */ },
   title: index => 'Titre de la diapositive',
+  section: index => 'Nom de la section',
   notes: index => 'Notes du présentateur',
 };
 ```
@@ -221,12 +248,13 @@ window.OverPointDeck = {
 | Fonction | Contrat |
 | --- | --- |
 | `count()` | Renvoie le nombre total de diapositives. Si elle est omise, OverPoint consulte `state().count`, puis compte à défaut les éléments de diapositive dans le HTML. |
-| `state()` | Renvoie `{ index, step, steps }` de façon synchrone. L’indice `index` de la diapositive **commence à zéro**, `step` désigne l’étape actuelle et `steps` le nombre d’apparitions supplémentaires. Fournissez ces trois champs lorsque vous implémentez `state()`. |
+| `state()` | Renvoie `{ index, step, steps }` de façon synchrone. L’indice `index` de la diapositive **commence à zéro**, `step` désigne l’étape actuelle et `steps` le nombre d’étapes après la vue initiale. Fournissez ces trois champs lorsque vous implémentez `state()`. |
 | `goto(index, step)` | Accède directement à la diapositive et à l’étape demandées — par exemple, `goto(1, 2)` sélectionne la deuxième diapositive à l’étape 2. |
 | `next()`, `prev()` | Avance ou recule d’une étape selon les règles de la section 2. |
-| `title(index)`, `notes(index)` | Renvoie le titre de la diapositive ou les notes du présentateur sous forme de chaîne de caractères. |
+| `title(index)`, `section(index)`, `notes(index)` | Renvoie le titre de la diapositive, le nom de sa section ou les notes du présentateur sous forme de chaîne de caractères. |
 
 - **Navigation asynchrone** — Si `goto()`, `next()` ou `prev()` s’exécute de manière asynchrone, renvoyez une `Promise` résolue une fois que `state()` reflète la nouvelle position. L’aperçu Suivante attend la résolution de cette promesse.
+- **Changements de position** — OverPoint lit `state()` après chaque action de l’utilisateur et une fois par seconde. Une présentation qui avance d’elle-même n’a rien à signaler.
 - **Compatibilité ascendante** — OverPoint n’appelle que les fonctions définies sur l’objet, ce qui permettra aux versions futures d’ajouter des méthodes facultatives sans casser les présentations existantes. Ignorez tout argument inattendu ; de même, OverPoint ignore les champs inconnus dans les valeurs de retour.
 - **Édition du code source** — L’édition directe du fichier source nécessite toujours des éléments de diapositive correspondants dans le HTML.
 
@@ -241,8 +269,8 @@ OverPoint reconnaît également les présentations conçues pour d’autres outi
 | Diapositives | Teste `.reveal .slides > section` → `.slide` → `[data-slide]` → `.swiper-slide` → les structures `section` courantes (`main > section`, etc.). Retient le premier sélecteur correspondant et ne compte que les éléments de plus haut niveau. `.slide` et `[data-slide]` exigent au moins une correspondance ; les autres en exigent au moins deux. |
 | Diapositive active | Recherche une unique diapositive portant une classe active (`is-active`, `active`, `present`, `current`, etc.). À défaut, estime la diapositive occupant la plus grande surface visible dans la fenêtre. |
 | Titre | `OverPointDeck.title(i)` → `data-title` non vide → premier `h1`, `h2` ou `h3` dans l’ordre du document → `aria-label`. Utilise par défaut le numéro de la diapositive si aucun titre n’est trouvé. |
-| Nom de section | `data-sec` → `data-section` |
-| Notes | `OverPointDeck.notes(i)` → `data-notes` non vide sur la diapositive → éléments de notes à l’intérieur de la diapositive (`.notes`, `.speaker-notes`, `.speakernotes`, `[data-speaker-notes]`, `[role="note"]`). |
+| Nom de section | `OverPointDeck.section(i)` → `data-sec` → `data-section` |
+| Notes | `OverPointDeck.notes(i)` → `data-notes` sur la diapositive (une valeur vide signifie qu’il n’y a pas de notes) → éléments de notes à l’intérieur de la diapositive (`.notes`, `.speaker-notes`, `.speakernotes`, `[data-speaker-notes]`, `[role="note"]`). |
 | Étapes | Lorsque `data-step` est absent, compte `.fragment.visible` pour déterminer l’étape actuelle. Lorsque `data-steps` est également absent, compte `.fragment` pour obtenir le total. |
 | Version du format | Lit `data-overpoint-version` sur `<html>` ; toute valeur est acceptée. |
 | Anciens noms | Lit `data-webpoint`, `data-webpoint-id`, `data-webpoint-version` et `WebPointDeck` de manière identique à `data-overpoint` et `OverPointDeck`. |
@@ -267,16 +295,23 @@ OverPoint s’appelait **WebPoint** jusqu’à la version 0.1.1, et les attribut
 
 - [ ] Ouvrez le fichier dans un navigateur web : seule la première diapositive est visible et les deux touches fléchées fonctionnent.
 - [ ] Vérifiez que la liste des diapositives d’OverPoint affiche le bon nombre de diapositives, le bon ordre, les titres et les noms de section.
-- [ ] Assurez-vous que l’attribut `id` de chaque diapositive est unique et que `data-steps` est égal à la plus grande valeur de `data-at` sur la diapositive.
+- [ ] Assurez-vous que l’attribut `id` de chaque diapositive est unique et que `data-steps` est le numéro de sa dernière étape, de sorte que chaque appui sur la flèche droite change quelque chose.
 - [ ] Sélectionnez une diapositive dans la liste (elle s’ouvre à l’étape 0), franchissez toutes les étapes d’une diapositive jusqu’à la suivante, puis appuyez sur la flèche gauche pour vérifier le retour à la dernière étape de la diapositive précédente.
 - [ ] Vérifiez que l’aperçu Suivante correspond exactement à un appui sur la flèche droite et que la navigation s’arrête aux deux extrémités de la présentation.
 - [ ] Confirmez que les notes du présentateur correspondent à la diapositive active et restent masquées sur l’écran du public ainsi que dans le navigateur.
 - [ ] Sur une copie, modifiez une note existante et ajoutez une note à une diapositive qui n’en a pas ; enregistrez puis rouvrez le fichier pour vérifier les sauts de ligne et les paragraphes.
 - [ ] Ajoutez une zone de texte et redimensionnez la fenêtre pour vérifier que sa position relative et son échelle sont préservées.
+- [ ] Ouvrez l’aperçu avant impression dans un navigateur web et vérifiez que chaque diapositive occupe sa propre page.
 - [ ] Supprimez les notes privées du présentateur de toute copie `.html` destinée à être partagée à l’extérieur.
 
 ### Invite pour les outils d’IA externes
 
-Dans OverPoint, appuyez sur **⌘K** pour modifier directement votre présentation à l’aide du volet d’IA intégré. Lorsque vous générez une présentation OPHTML avec un outil d’IA externe (tel que ChatGPT ou Claude), joignez la [présentation de départ](../examples/starter.html), décrivez votre sujet et votre public, puis ajoutez cette consigne :
+Dans OverPoint, appuyez sur **⌘K** pour modifier directement votre présentation à l’aide du volet d’IA intégré. Lorsque vous générez une présentation OPHTML avec un outil d’IA externe (tel que ChatGPT ou Claude), joignez la [présentation de départ](../examples/starter.html) ou collez son code depuis la [section 9](#9-code-complet-de-la-présentation-de-départ), décrivez votre sujet et votre public, puis ajoutez cette consigne :
 
-> Crée un fichier HTML unique encodé en UTF-8 conforme au format OPHTML 1.0 en reprenant la structure et le script de navigation de la présentation de départ ci-jointe. Conserve `data-overpoint-version="1.0"` sur `<html>` et garde tout le CSS et le JavaScript intégrés dans le fichier. Écris chaque diapositive directement dans le code source sous la forme d’un élément `<section class="slide">` doté d’un `id` unique, en appliquant `is-active` uniquement à la diapositive active. Donne un titre à chaque diapositive, place les notes du présentateur dans un unique élément `<aside class="notes" hidden>` par diapositive et masque les notes en CSS (`.notes { display: none !important; }`). Indique le nombre d’apparitions supplémentaires dans `data-steps`, l’étape d’apparition de chaque élément dans `data-at` et l’étape courante commençant à zéro dans `data-step`. Avance et recule d’une étape à la fois avec les flèches droite et gauche, arrête la navigation aux deux extrémités et prends en charge les fragments d’URL numérotés à partir de `#1`. N’ajoute aucun attribut `data-overpoint*` autre que ceux présents dans la présentation de départ, et vérifie que le fichier fonctionne de façon autonome dans un navigateur web.
+> Crée un fichier HTML unique encodé en UTF-8 conforme au format OPHTML 1.0 en reprenant la structure, le script de navigation et les règles d’impression de la présentation de départ ci-jointe. Conserve `data-overpoint-version="1.0"` sur `<html>` et garde tout le CSS et le JavaScript intégrés dans le fichier. Écris chaque diapositive directement dans le code source sous la forme d’un élément `<section class="slide">` doté d’un `id` unique, en appliquant `is-active` uniquement à la diapositive active. Donne un titre à chaque diapositive, place les notes du présentateur dans un unique élément `<aside class="notes" hidden>` par diapositive et masque les notes en CSS (`.notes { display: none !important; }`). Indique le nombre d’étapes après la vue initiale dans `data-steps`, l’étape d’apparition de chaque élément dans `data-at` et l’étape courante commençant à zéro dans `data-step`. Pour mettre en évidence ou remplacer un élément à une étape donnée, utilise du CSS fondé sur le `data-step` de la diapositive. Avance et recule d’une étape à la fois avec les flèches droite et gauche, arrête la navigation aux deux extrémités et prends en charge les fragments d’URL numérotés à partir de `#1`. N’ajoute aucun attribut `data-overpoint*` autre que ceux présents dans la présentation de départ, et vérifie que le fichier fonctionne de façon autonome dans un navigateur web.
+
+## 9. Code complet de la présentation de départ
+
+Voici le code source intégral de [`starter.html`](../examples/starter.html), avec la feuille de style, le script de navigation et les règles d’impression décrits plus haut. Enregistrez-le en `.ophtml` ou en `.html`, puis remplacez les diapositives contenues dans `<main>` par les vôtres.
+
+<!-- code: ../examples/starter.html -->

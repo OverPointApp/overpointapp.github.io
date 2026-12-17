@@ -9,8 +9,10 @@
   <script>
     (() => {
       const map = {"1-문서와-슬라이드": "1-파일과-문서-구조", "2-발표-메모": "3-발표-메모", "3-단계와-이동": "2-단계와-이동", "자료-안에서-이동하기": "키보드-탐색과-url-해시", "4-레이아웃과-원본-편집": "4-실행-환경과-원본-편집", "overpoint의-슬라이드-추가와-삭제": "슬라이드-추가와-삭제", "5-규격-확장": "5-확장성과-버전", "적용-범위": "속성-적용-범위", "알-수-없는-이름": "알-수-없는-이름-처리", "버전": "버전-규칙", "6-기존-자료와의-호환성": "7-기존-자료와의-호환성", "webpoint로-만든-자료": "webpoint-자료-호환성", "사용자-정의-슬라이드-엔진-연동": "6-사용자-정의-슬라이드-엔진-api", "7-발표-전-점검표": "발표-전-점검표", "자료-생성을-위한-요청문": "외부-ai-도구용-요청문"};
-      const raw = decodeURIComponent(location.hash.slice(1));
-      const next = raw ? "#" + encodeURIComponent(map[raw] || raw) : "";
+      let raw = location.hash.slice(1);
+      try { raw = decodeURIComponent(raw); } catch {}
+      const mapped = map[raw];
+      const next = mapped ? "#" + encodeURIComponent(mapped) : location.hash;
       location.replace("../ophtml/" + next);
     })();
   </script>

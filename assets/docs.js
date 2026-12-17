@@ -2,7 +2,18 @@
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const ko = document.documentElement.lang === 'ko';
+const COPIED_LABELS = {
+  en: 'Copied',
+  ko: '복사됨',
+  ja: 'コピー済み',
+  'zh-Hans': '已复制',
+  fr: 'Copié',
+  de: 'Kopiert',
+};
+const copiedFallback = COPIED_LABELS[document.documentElement.lang] || COPIED_LABELS.en;
+const decodeHash = raw => {
+  try { return decodeURIComponent(raw); } catch { return raw; }
+};
 
 // Mobile menu and language menu toggles (matches site.js).
 const languages = $('.language');
@@ -59,7 +70,7 @@ $$('.copy-code').forEach(btn => {
     if (!code) return;
     try {
       await navigator.clipboard.writeText(code);
-      btn.textContent = ko ? '복사됨' : 'Copied';
+      btn.textContent = btn.dataset.done || copiedFallback;
       btn.dataset.copied = 'true';
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -83,7 +94,7 @@ if (mobileToc) {
 // Highlight the current section in the desktop TOC.
 const tocLinks = $$('.side-toc a[href^="#"]');
 if (tocLinks.length && 'IntersectionObserver' in window) {
-  const byId = new Map(tocLinks.map(a => [decodeURIComponent(a.getAttribute('href').slice(1)), a]));
+  const byId = new Map(tocLinks.map(a => [decodeHash(a.getAttribute('href').slice(1)), a]));
   const headings = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
   let active = tocLinks[0];
   const setCurrent = link => {

@@ -19,6 +19,7 @@ import re
 import struct
 import sys
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE_ORIGIN = "https://overpoint.app"
@@ -73,6 +74,7 @@ STRINGS = {
         "enlarge": "Enlarge screenshot",
         "close": "Close",
         "copy": "Copy",
+        "copied": "Copied",
         "section_link": "Link to section",
         "previous": "Previous",
         "next": "Next",
@@ -108,6 +110,7 @@ STRINGS = {
         "enlarge": "스크린샷 확대",
         "close": "닫기",
         "copy": "복사",
+        "copied": "복사됨",
         "section_link": "이 섹션 링크",
         "previous": "이전",
         "next": "다음",
@@ -143,6 +146,7 @@ STRINGS = {
         "enlarge": "スクリーンショットを拡大",
         "close": "閉じる",
         "copy": "コピー",
+        "copied": "コピー済み",
         "section_link": "このセクションへのリンク",
         "previous": "前へ",
         "next": "次へ",
@@ -178,6 +182,7 @@ STRINGS = {
         "enlarge": "放大截图",
         "close": "关闭",
         "copy": "复制",
+        "copied": "已复制",
         "section_link": "本节链接",
         "previous": "上一页",
         "next": "下一页",
@@ -213,6 +218,7 @@ STRINGS = {
         "enlarge": "Agrandir la capture",
         "close": "Fermer",
         "copy": "Copier",
+        "copied": "Copié",
         "section_link": "Lien vers la section",
         "previous": "Précédent",
         "next": "Suivant",
@@ -248,6 +254,7 @@ STRINGS = {
         "enlarge": "Bildschirmfoto vergrößern",
         "close": "Schließen",
         "copy": "Kopieren",
+        "copied": "Kopiert",
         "section_link": "Link zum Abschnitt",
         "previous": "Zurück",
         "next": "Weiter",
@@ -342,15 +349,21 @@ def resolve_link(raw_url, source_dir, out_dir, lang):
     frag = parsed.fragment
     base = url.split("#", 1)[0]
 
+    def site_url(target):
+        if lang == "en" and target == "" and not parsed.query:
+            root_rel = rel_url(out_dir, "")
+            return f"{root_rel}?lang=en#{frag}" if frag else f"{root_rel}?lang=en"
+        return rel_url(out_dir, target, frag)
+
     # Legacy GitHub blob/tree links into the website repository.
     if base.startswith(GH_BLOB_PREFIX):
         repo_rel = base[len(GH_BLOB_PREFIX):]
         target = map_repo_path(repo_rel, lang)
-        return rel_url(out_dir, target, frag), False
+        return site_url(target), False
     if base.startswith(GH_TREE_PREFIX):
         repo_rel = base[len(GH_TREE_PREFIX):]
         target = map_repo_path(repo_rel, lang)
-        return rel_url(out_dir, target, frag), False
+        return site_url(target), False
 
     # Same-site absolute URLs become relative links so local previews stay local.
     for origin in LEGACY_ORIGINS:
@@ -358,7 +371,7 @@ def resolve_link(raw_url, source_dir, out_dir, lang):
             site_path = base[len(origin):].lstrip("/")
             if site_path.endswith(".md"):
                 site_path = map_repo_path(site_path, lang)
-            return rel_url(out_dir, site_path, frag), False
+            return site_url(site_path), False
 
     if parsed.scheme == "mailto":
         return url, False
@@ -368,7 +381,7 @@ def resolve_link(raw_url, source_dir, out_dir, lang):
     # Relative path resolved against the Markdown file's directory in the repo.
     joined = posixpath.normpath(posixpath.join(source_dir, base))
     target = map_repo_path(joined, lang)
-    return rel_url(out_dir, target, frag), False
+    return site_url(target), False
 
 
 def strip_markdown_inline(text):
@@ -532,20 +545,27 @@ def split_table_row(line):
         s = s[:-1]
     cells = []
     buf = []
-    in_code = False
+    code_ticks = 0
     i = 0
     while i < len(s):
         ch = s[i]
-        if ch == "\\" and i + 1 < len(s) and s[i + 1] == "|" and not in_code:
+        if code_ticks == 0 and ch == "\\" and i + 1 < len(s) and s[i + 1] == "|":
             buf.append("|")
             i += 2
             continue
         if ch == "`":
-            in_code = not in_code
-            buf.append(ch)
-            i += 1
+            ticks = 1
+            while i + ticks < len(s) and s[i + ticks] == "`":
+                ticks += 1
+            if code_ticks == 0:
+                if s.find("`" * ticks, i + ticks) != -1:
+                    code_ticks = ticks
+            elif ticks == code_ticks:
+                code_ticks = 0
+            buf.append("`" * ticks)
+            i += ticks
             continue
-        if ch == "|" and not in_code:
+        if ch == "|" and code_ticks == 0:
             cells.append("".join(buf).strip())
             buf = []
             i += 1
@@ -589,6 +609,13 @@ def render_figure(alt, raw_src, ctx):
 
 def parse_markdown(md_text, source_dir, out_dir, lang):
     """Parses Markdown into {title, lead, toc, html}."""
+    # `<!-- code: ../examples/starter.html -->` stands for the text of that file as a code block.
+    md_text = re.sub(
+        r"^<!-- code: (\S+\.(\w+)) -->$",
+        lambda m: f"```{m[2]}\n{(ROOT / source_dir / m[1]).read_text(encoding='utf-8')}```",
+        md_text,
+        flags=re.M,
+    )
     lines = md_text.replace("\r\n", "\n").split("\n")
     ctx = {"source_dir": source_dir, "out_dir": out_dir, "lang": lang, "figure_count": 0}
     seen_ids = {}
@@ -643,11 +670,12 @@ def parse_markdown(md_text, source_dir, out_dir, lang):
             code_text = "\n".join(code_lines)
             lang_label = CODE_LANG_NAMES.get(code_lang, code_lang.upper() if code_lang else "Code")
             copy_label = escape(STRINGS[lang]["copy"], quote=False)
+            done_label = escape(STRINGS[lang]["copied"], quote=True)
             blocks.append(
                 '<div class="code-block">'
                 '<div class="code-bar">'
                 f'<span class="code-lang">{escape(lang_label, quote=False)}</span>'
-                f'<button type="button" class="copy-code">{copy_label}</button>'
+                f'<button type="button" class="copy-code" data-done="{done_label}">{copy_label}</button>'
                 "</div>"
                 f"<pre><code>{escape(code_text, quote=False)}</code></pre>"
                 "</div>"
@@ -891,10 +919,11 @@ def render_page(
     latest_release_href = rel_url(out_dir, latest_release_target)
 
     alt_hrefs = {lg: rel_url(out_dir, f"{lang_prefix(lg)}{page_subpath}") for lg in LANGUAGES}
+    alt_urls = {lg: f"{SITE_ORIGIN}/{lang_prefix(lg)}{page_subpath}" for lg in LANGUAGES}
     hreflang_links = "\n".join(
-        f'  <link rel="alternate" hreflang="{lg}" href="{escape(alt_hrefs[lg], quote=True)}">'
+        f'  <link rel="alternate" hreflang="{lg}" href="{escape(alt_urls[lg], quote=True)}">'
         for lg in LANGUAGES
-    ) + f'\n  <link rel="alternate" hreflang="x-default" href="{escape(alt_hrefs["en"], quote=True)}">'
+    ) + f'\n  <link rel="alternate" hreflang="x-default" href="{escape(alt_urls["en"], quote=True)}">'
     cur_attr = ' aria-current="page"'
     lang_menu_items = "\n".join(
         f'          <a href="{escape(alt_hrefs[lg], quote=True)}" hreflang="{lg}" lang="{lg}"'
@@ -1097,8 +1126,10 @@ def render_redirect(lang, target_rel, canonical_url, title, fragment_map):
   <script>
     (() => {{
       const map = {mapping_json};
-      const raw = decodeURIComponent(location.hash.slice(1));
-      const next = raw ? "#" + encodeURIComponent(map[raw] || raw) : "";
+      let raw = location.hash.slice(1);
+      try {{ raw = decodeURIComponent(raw); }} catch {{}}
+      const mapped = map[raw];
+      const next = mapped ? "#" + encodeURIComponent(mapped) : location.hash;
       location.replace({json.dumps(target_rel)} + next);
     }})();
   </script>
@@ -1344,15 +1375,15 @@ class PageInspector(HTMLParser):
         attr_map = dict(attrs)
         if "id" in attr_map and attr_map["id"]:
             self.ids.add(attr_map["id"])
-        for key in ("href", "src"):
+        for key in ("href", "src", "poster"):
             if key in attr_map and attr_map[key]:
-                if tag == "use":
-                    continue
                 self.refs.append((tag, key, attr_map[key]))
+        if tag == "meta" and attr_map.get("property") == "og:image" and attr_map.get("content"):
+            self.refs.append((tag, "content", attr_map["content"]))
 
 
 def validate_site(generated_paths):
-    """Validates internal links, heading fragments, and absence of GitHub blob doc links."""
+    """Validates internal links, heading/example fragments, posters, SVG icons, and canonical URLs."""
     home_pages = [
         ROOT / "index.html",
         ROOT / "ko" / "index.html",
@@ -1362,8 +1393,16 @@ def validate_site(generated_paths):
         ROOT / "de" / "index.html",
     ]
     pages_to_check = [p for p in home_pages if p.is_file()] + [ROOT / p for p in generated_paths]
+    example_pages = sorted((ROOT / "examples").glob("*.html")) if (ROOT / "examples").is_dir() else []
     parsed_pages = {}
+    example_ids = {}
     errors = []
+
+    icons_file = (ROOT / "assets" / "icons.svg").resolve()
+    icon_symbols = set()
+    if icons_file.is_file():
+        svg_root = ET.parse(icons_file).getroot()
+        icon_symbols = {el.attrib["id"] for el in svg_root.iter() if "id" in el.attrib}
 
     for path in pages_to_check:
         if not path.is_file():
@@ -1372,6 +1411,11 @@ def validate_site(generated_paths):
         inspector = PageInspector()
         inspector.feed(path.read_text(encoding="utf-8"))
         parsed_pages[path.resolve()] = inspector
+
+    for ex in example_pages:
+        inspector = PageInspector()
+        inspector.feed(ex.read_text(encoding="utf-8"))
+        example_ids[ex.resolve()] = inspector.ids
 
     for path, inspector in parsed_pages.items():
         rel_page = path.relative_to(ROOT)
@@ -1384,7 +1428,15 @@ def validate_site(generated_paths):
                 errors.append(f"{rel_page}: still links to GitHub source view: {raw}")
                 continue
             parsed = urlsplit(raw)
-            if parsed.scheme in ("http", "https", "mailto", "data"):
+            if parsed.scheme in ("mailto", "data"):
+                continue
+            if parsed.scheme in ("http", "https"):
+                if raw == SITE_ORIGIN or raw.startswith(SITE_ORIGIN + "/"):
+                    site_rel = unquote(parsed.path).lstrip("/")
+                    candidate = (ROOT / site_rel).resolve() if site_rel else ROOT.resolve()
+                    target_file = candidate / "index.html" if candidate.is_dir() else candidate
+                    if not target_file.exists():
+                        errors.append(f"{rel_page}: broken {attr} -> {raw} (missing {target_file})")
                 continue
             frag = unquote(parsed.fragment)
             base = unquote(parsed.path)
@@ -1399,9 +1451,16 @@ def validate_site(generated_paths):
             if not target_file.exists():
                 errors.append(f"{rel_page}: broken {attr} -> {raw} (missing {target_file})")
                 continue
+            if tag == "use" and target_file == icons_file:
+                if not frag or frag not in icon_symbols:
+                    errors.append(f"{rel_page}: broken SVG icon #{frag} in {raw}")
+                continue
             if frag and target_file in parsed_pages:
                 if frag not in parsed_pages[target_file].ids:
                     errors.append(f"{rel_page}: broken fragment #{frag} in {raw}")
+            elif frag and target_file in example_ids:
+                if not frag.isdigit() and frag not in example_ids[target_file]:
+                    errors.append(f"{rel_page}: broken example fragment #{frag} in {raw}")
 
     return errors
 

@@ -34,7 +34,8 @@ OverPoint’s default file format is **`.ophtml`**, which contains standard UTF-
 
 - **Create and open** — Launching OverPoint opens a blank title slide ready to edit. Press **⌘O** or drop a file onto the window to open `.ophtml`, `.html`, or `.htm` decks, or double-click any `.ophtml` file in Finder.
 - **Open a URL** — Press **⇧⌘O** to load an online deck from a web address (presentation only).
-- **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **Save As…** (⇧⌘S) and end the filename with `.html`. Because speaker notes live inside the file, remove any private notes from the shared copy first.
+- **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **File → Export as HTML without Notes…**, which makes an `.html` copy with the speaker notes taken out and leaves the open deck as it is. To send the notes along too, choose **Save As…** (⇧⌘S) and end the filename with `.html`.
+- **Export as PDF** — **File → Export as PDF…** gives each slide a page of its own, as it looks at its last step. Speaker notes are left out, and the text in the PDF can be searched and copied.
 
 ### Save, undo, and backups
 
@@ -64,7 +65,7 @@ The top ribbon organizes tools into four groups:
 - **Text (⌥⌘T)** — Click or drag on the slide to place a text box, type, and press `Esc` or click outside when done. Text scales proportionally with the slide when the window resizes.
 - **Picture (⌥⌘I)** — Embeds an image directly inside the file so your deck stays portable as a single file. Large photos are optimized automatically.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.
-- **Move, resize, and edit** — Drag objects to reposition them, drag the lower-right handle to resize, double-click to edit text, and press `⌫` (Delete) or click the trash button to remove.
+- **Move, resize, and edit** — Drag objects to reposition them, drag the lower-right handle to resize, double-click to edit text, and press `⌫` (Delete) or click the trash button to remove. Text that belongs to the slide’s own layout, such as a body the AI has written, is not an object, but a heading, paragraph, list item, or table cell that contains only text can still be edited in place: double-click it, type, and press `Return` or `Esc` or click outside when done. To change text with bold type, links, or line breaks in it, or the layout and pictures of the body, ask the AI or edit the HTML source.
 - **Speaker notes (⌥⌘N)** — Type in the notes pane below the slide. Notes appear only in Presenter View and remain hidden from the audience screen and web browsers.
 
 If OverPoint cannot match a dynamically generated slide to its HTML source, it leaves the file untouched and explains why—use the AI chat pane to modify those decks instead.

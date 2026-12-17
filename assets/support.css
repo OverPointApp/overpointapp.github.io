@@ -12,7 +12,8 @@
   max-width: 1080px;
 }
 .support-intro { padding-top: clamp(24px, 4.5vw, 66px) }
-.support-intro h1 { font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.18; text-wrap: balance }
+.doc-page .support-intro h1 { font-size: clamp(2rem, 3.5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.18; text-wrap: balance }
+.doc-page:is(:lang(ja), :lang(zh)) .support-intro h1 { line-height: 1.22 }
 .support-intro p { margin: 18px 0; font-size: 1.125rem; color: var(--body); line-height: 1.6; text-wrap: pretty }
 .support-intro a, .support-email a { color: var(--blue); font-weight: 560 }
 .support-intro a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px }

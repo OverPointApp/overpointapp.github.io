@@ -21,11 +21,11 @@ p.lit{opacity:1}
 <div id="pos"></div>
 <script>
 const pages = [
-  { title: '하나', lines: ['첫 번째 항목', '두 번째 항목'], notes: '첫 번째 슬라이드의 메모입니다.' },
-  { title: '둘', lines: [], notes: '두 번째 슬라이드는 추가로 표시할 항목이 없습니다.' },
-  { title: '셋', lines: ['가', '나', '다'], notes: '이 슬라이드는 세 단계로 나뉩니다.' },
-  { title: '넷', lines: ['한 항목'], notes: '' },
-  { title: '다섯', lines: [], notes: '마지막 슬라이드입니다.' },
+  { section: '시작', title: '하나', lines: ['첫 번째 항목', '두 번째 항목'], notes: '첫 번째 슬라이드의 메모입니다.' },
+  { section: '본론', title: '둘', lines: [], notes: '두 번째 슬라이드는 추가로 표시할 항목이 없습니다.' },
+  { section: '본론', title: '셋', lines: ['가', '나', '다'], notes: '이 슬라이드는 세 단계로 나뉩니다.' },
+  { section: '본론', title: '넷', lines: ['한 항목'], notes: '' },
+  { section: '마무리', title: '다섯', lines: [], notes: '마지막 슬라이드입니다.' },
 ];
 const els = pages.map(p => {
   const el = document.createElement('div');
@@ -53,8 +53,11 @@ function prev() {
   show();
 }
 addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === ' ') next();
   else if (e.key === 'ArrowLeft') prev();
+  else return;
+  e.preventDefault();
 });
 
 window.OverPointDeck = {
@@ -63,6 +66,7 @@ window.OverPointDeck = {
   goto: (index, s = 0) => { page = Math.max(0, Math.min(pages.length - 1, index)); step = Math.max(0, Math.min(pages[page].lines.length, s)); show(); },
   next, prev,
   title: index => pages[index].title,
+  section: index => pages[index].section,
   notes: index => pages[index].notes,
 };
 show();

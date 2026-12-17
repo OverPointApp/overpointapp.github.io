@@ -39,6 +39,9 @@ choices.forEach((item, i) => {
       shots[j].hidden = i !== j;
     });
   });
+  item.addEventListener('toggle', () => {
+    if (item.open) shots.forEach((shot, j) => { shot.hidden = i !== j; });
+  });
 });
 const modal = $('dialog');
 $('.screenshots button').addEventListener('click', () => {
@@ -61,6 +64,8 @@ const example = $('.open').href;
 const film = $('.film');
 let stopTools = null;
 
+for (const btn of $$('.forward, .laser, .pen')) btn.disabled = true;
+
 // Where there is a film, it takes the demo's place until the visitor asks for the demo,
 // and the hero button toggles between the live deck and playing the film.
 if (film) {
@@ -78,7 +83,6 @@ if (film) {
     demo.hidden = !show;
     label.textContent = show ? altLabel : defaultLabel;
     tryDemo.href = show ? '#film' : '#demo';
-    tryDemo.setAttribute('aria-pressed', String(show));
     if (show) {
       current.loading = 'eager';
       current.contentDocument?.documentElement.removeAttribute('data-paused');
@@ -189,7 +193,7 @@ function setupInk(surface) {
     if (tool === pen) {
       stroke = [position(e)];
       paths.push(stroke);
-    } else {
+    } else if (tool === laser) {
       pointer = position(e);
     }
     paint();
@@ -201,8 +205,15 @@ function setupInk(surface) {
     else return;
     paint();
   });
-  for (const type of ['pointerleave', 'pointercancel', 'pointerup']) {
-    canvas.addEventListener(type, () => {
+  canvas.addEventListener('pointerup', e => {
+    if (!e.isPrimary) return;
+    stroke = null;
+    if (e.pointerType !== 'mouse') pointer = null;
+    paint();
+  });
+  for (const type of ['pointerleave', 'pointercancel']) {
+    canvas.addEventListener(type, e => {
+      if (!e.isPrimary) return;
       stroke = pointer = null;
       paint();
     });
@@ -224,6 +235,7 @@ function setupSlideshow() {
   const priceSlide = slides.findIndex(slide => slide.id === 'whatif');
   const back = $('.back');
   const forward = $('.forward');
+  for (const btn of $$('.laser, .pen')) btn.disabled = false;
   const ink = setupInk(surface);
   stopTools = ink.stop;
   let lastIndex = -1;
@@ -244,7 +256,7 @@ function setupSlideshow() {
   }
 
   function handleShortcut(e) {
-    if (demo.hidden) return false;
+    if (demo.hidden || e.defaultPrevented) return false;
     if (e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey) {
       const key = e.key.toLowerCase();
       if (key === 'p') {
@@ -280,7 +292,7 @@ function setupSlideshow() {
   });
   deck.addEventListener('keydown', handleShortcut);
   document.addEventListener('keydown', e => {
-    if (e.target === surface) return;
+    if (e.target instanceof Node && surface.contains(e.target)) return;
     handleShortcut(e);
   });
 
@@ -297,6 +309,7 @@ function setupSlideshow() {
   }
 
   // Pause the 3D scenes while the showcase is hidden or off screen.
+  deck.documentElement.toggleAttribute('data-paused', demo.hidden);
   new IntersectionObserver(([entry]) => {
     deck.documentElement.toggleAttribute('data-paused', demo.hidden || !entry.isIntersecting);
   }).observe(surface);

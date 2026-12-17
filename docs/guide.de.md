@@ -34,7 +34,8 @@ Das Standarddateiformat von OverPoint ist **`.ophtml`** und enthält gewöhnlich
 
 - **Erstellen und öffnen** – Beim Start öffnet OverPoint eine leere Titelfolie, die du sofort bearbeiten kannst. Drücke **⌘O** (**Ablage → Öffnen …**) oder ziehe eine Datei ins Fenster, um `.ophtml`-, `.html`- oder `.htm`-Präsentationen zu öffnen, oder doppelklicke im Finder auf eine beliebige `.ophtml`-Datei.
 - **Webadresse öffnen** – Drücke **⇧⌘O** (**Ablage → Adresse öffnen …**), um eine Online-Präsentation über ihre URL zu laden (nur zum Vortragen).
-- **Für Browser teilen** – Um eine Kopie weiterzugeben, die sich direkt in jedem Webbrowser öffnen lässt, wähle **Sichern unter …** (⇧⌘S) und lass den Dateinamen auf `.html` enden. Da Vortragsnotizen direkt in der Datei gespeichert sind, entferne private Notizen vorab aus der geteilten Kopie.
+- **Für Browser teilen** – Um eine Kopie weiterzugeben, die sich direkt in jedem Webbrowser öffnen lässt, wähle **Ablage → Als HTML ohne Notizen exportieren …**: OverPoint erstellt eine `.html`-Kopie ohne die Vortragsnotizen und lässt die geöffnete Präsentation unverändert. Sollen die Notizen mitgeschickt werden, wähle **Sichern unter …** (⇧⌘S) und lass den Dateinamen auf `.html` enden.
+- **Als PDF exportieren** – **Ablage → Als PDF exportieren …** setzt jede Folie auf eine eigene Seite, so wie sie bei ihrem letzten Schritt aussieht. Vortragsnotizen sind nicht enthalten, und der Text im PDF lässt sich durchsuchen und kopieren.
 
 ### Sichern, Widerrufen und Sicherungskopien
 
@@ -64,7 +65,7 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 - **Text (⌥⌘T)** – Klicke oder ziehe auf der Folie, um ein Textfeld zu platzieren, tippe deinen Text ein und drücke zum Abschluss `Esc` oder klicke außerhalb des Felds. Beim Ändern der Fenstergröße skaliert der Text proportional mit der Folie.
 - **Bild (⌥⌘I)** – Bettet ein Bild direkt in die Datei ein, sodass deine Präsentation als einzelne Datei portabel bleibt. Große Fotos werden automatisch optimiert.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.
-- **Verschieben, Größe ändern und bearbeiten** – Ziehe Objekte an eine neue Position, ziehe am Anfasser unten rechts zum Ändern der Größe, doppelklicke zum Bearbeiten von Text und drücke `⌫` (Rückschritttaste) oder klicke auf das Papierkorb-Symbol zum Entfernen.
+- **Verschieben, Größe ändern und bearbeiten** – Ziehe Objekte an eine neue Position, ziehe am Anfasser unten rechts zum Ändern der Größe, doppelklicke zum Bearbeiten von Text und drücke `⌫` (Rückschritttaste) oder klicke auf das Papierkorb-Symbol zum Entfernen. Text, der zum Layout der Folie selbst gehört, etwa ein von der KI geschriebener Inhalt, ist kein Objekt. Überschriften, Absätze, Listenpunkte und Tabellenzellen, die nur Text enthalten, kannst du trotzdem an Ort und Stelle bearbeiten: Doppelklicke darauf, tippe deinen Text ein und drücke zum Abschluss `Return` oder `Esc` oder klicke außerhalb. Wenn du Text mit Fettschrift, Links oder Zeilenumbrüchen oder das Layout und die Bilder des Inhalts ändern möchtest, bitte die KI darum oder bearbeite den HTML-Quelltext.
 - **Vortragsnotizen (⌥⌘N)** – Schreibe in das Notizfeld unterhalb der Folie. Notizen erscheinen ausschließlich in der Referentenansicht und bleiben auf dem Publikumsbildschirm sowie in Webbrowsern verborgen.
 
 Kann OverPoint eine dynamisch erzeugte Folie nicht eindeutig ihrer HTML-Quelle zuordnen, lässt es die Datei unverändert und erklärt die Ursache – verwende in solchen Fällen den KI-Chat, um die Präsentation anzupassen.

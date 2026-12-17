@@ -21,11 +21,11 @@ p.lit{opacity:1}
 <div id="pos"></div>
 <script>
 const pages = [
-  { title: 'One', lines: ['first point', 'second point'], notes: 'Notes for page one.' },
-  { title: 'Two', lines: [], notes: 'Page two has no build steps.' },
-  { title: 'Three', lines: ['a', 'b', 'c'], notes: 'Three build steps here.' },
-  { title: 'Four', lines: ['only one'], notes: '' },
-  { title: 'Five', lines: [], notes: 'The end.' },
+  { section: 'Opening', title: 'One', lines: ['first point', 'second point'], notes: 'Notes for page one.' },
+  { section: 'Main part', title: 'Two', lines: [], notes: 'Page two has no build steps.' },
+  { section: 'Main part', title: 'Three', lines: ['a', 'b', 'c'], notes: 'Three build steps here.' },
+  { section: 'Main part', title: 'Four', lines: ['only one'], notes: '' },
+  { section: 'Closing', title: 'Five', lines: [], notes: 'The end.' },
 ];
 const els = pages.map(p => {
   const el = document.createElement('div');
@@ -53,8 +53,11 @@ function prev() {
   show();
 }
 addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowRight' || e.key === ' ') next();
   else if (e.key === 'ArrowLeft') prev();
+  else return;
+  e.preventDefault();
 });
 
 window.OverPointDeck = {
@@ -63,6 +66,7 @@ window.OverPointDeck = {
   goto: (index, s = 0) => { page = Math.max(0, Math.min(pages.length - 1, index)); step = Math.max(0, Math.min(pages[page].lines.length, s)); show(); },
   next, prev,
   title: index => pages[index].title,
+  section: index => pages[index].section,
   notes: index => pages[index].notes,
 };
 show();

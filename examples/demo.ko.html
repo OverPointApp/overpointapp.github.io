@@ -72,7 +72,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
   </div>
   <aside class="notes" hidden>
     <p>단계가 두 개인 슬라이드입니다. 오른쪽 위 '다음' 미리보기는 항상 한 단계 앞을 보여 줍니다.</p>
-    <ul><li>첫 번째 →: 청중 화면 카드</li><li>두 번째 →: 발표자 화면 카드</li></ul>
+    <p>첫 번째 →: 청중 화면 카드<br>두 번째 →: 발표자 화면 카드</p>
   </aside>
 </section>
 
@@ -97,7 +97,7 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
     <li>발표 메모는 <code>&lt;aside class="notes"&gt;</code></li>
     <li>→ ← 키로 이동하고 주소의 <code>#번호</code>가 슬라이드 번호</li>
   </ul>
-  <aside class="notes" hidden>이 파일(Examples/demo.ko.html)을 그대로 틀로 써도 됩니다. 다른 구조의 자료라면 window.OverPointDeck 을 구현하면 됩니다. OPHTML 규격의 “사용자 정의 슬라이드 엔진 API”에 설명이 있습니다.</aside>
+  <aside class="notes" hidden>새 자료는 시작용 자료(Examples/starter.ko.html)를 틀로 삼아 만드세요. 다른 구조의 자료라면 window.OverPointDeck 을 구현하면 됩니다. OPHTML 규격의 “사용자 정의 슬라이드 엔진 API”에 설명이 있습니다.</aside>
 </section>
 
 <section class="slide cover" id="closing" data-title="끝">
@@ -145,8 +145,8 @@ function prev() { const s = slides[cur], k = +(s.dataset.step || 0); if (k > 0) 
 addEventListener('keydown', e => {
   if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target instanceof Element && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
-  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
   else if (e.key === 'End') go(slides.length - 1, stepsOf(slides[slides.length - 1]));
 });
