@@ -6,7 +6,7 @@ Mac에서 HTML 슬라이드를 만들고 편집하고 발표할 수 있습니다
 
 **[Mac용 OverPoint 다운로드](https://overpoint.app/ko/)** · Apple Silicon · macOS 13 이상
 
-[설치 및 최초 실행](#설치-및-최초-실행) · [릴리즈 노트](../releases) · [문제 신고](https://github.com/OverPointApp/overpointapp.github.io/issues) · [overpoint@overpoint.app](mailto:overpoint@overpoint.app)
+[설치 및 최초 실행](#설치-및-최초-실행) · [릴리즈 노트](../releases) · [문제 신고 (GitHub)](https://github.com/OverPointApp/overpointapp.github.io/issues) · 문의: [overpoint@overpoint.app](mailto:overpoint@overpoint.app)
 
 ![왼쪽에 현재 슬라이드, 오른쪽에 다음 단계와 발표 메모, 아래에 타이머가 있는 발표자 화면](presenter.png)
 

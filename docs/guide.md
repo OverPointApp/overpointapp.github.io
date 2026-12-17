@@ -6,7 +6,7 @@ Create, edit, and present HTML slides on a Mac. Your audience sees the slides fu
 
 **[Download OverPoint for Mac](https://overpoint.app/)** · Apple silicon · macOS 13 or later
 
-[Installation and first launch](#installation-and-first-launch) · [Release notes](../releases) · [Report an issue](https://github.com/OverPointApp/overpointapp.github.io/issues) · [overpoint@overpoint.app](mailto:overpoint@overpoint.app)
+[Installation and first launch](#installation-and-first-launch) · [Release notes](../releases) · [Report an issue (GitHub)](https://github.com/OverPointApp/overpointapp.github.io/issues) · Contact: [overpoint@overpoint.app](mailto:overpoint@overpoint.app)
 
 ![Presenter View with the live slide on the left, the next reveal and notes on the right, and the timer below](presenter-en.png)
 

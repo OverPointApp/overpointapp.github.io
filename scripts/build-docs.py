@@ -57,6 +57,7 @@ STRINGS = {
         "og_image": "assets/sample-en.jpg",
         "menu": "Menu",
         "report_issue": "Report an issue",
+        "contact": "Contact",
         "enlarge": "Enlarge screenshot",
         "close": "Close",
         "copy": "Copy",
@@ -92,6 +93,7 @@ STRINGS = {
         "og_image": "assets/sample-ko.jpg",
         "menu": "메뉴",
         "report_issue": "문제 신고",
+        "contact": "문의",
         "enlarge": "스크린샷 확대",
         "close": "닫기",
         "copy": "복사",
@@ -847,8 +849,8 @@ def render_page(
       <a href="{escape(guide_href, quote=True)}">{escape(s["guide"], quote=False)}</a>
       <a href="{escape(format_href, quote=True)}">{escape(s["html_format_short"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
-      <a href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}</a>
-      <a href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg>{CONTACT_EMAIL}</a>
+      <a class="external" href="{GH_ISSUES}" target="_blank" rel="noopener">{escape(s["report_issue"], quote=False)}<svg aria-hidden="true" class="icon"><use href="{icons}#external"></use></svg></a>
+      <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
 </body>
