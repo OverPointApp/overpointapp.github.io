@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-overpoint-version="1.0">
 <head>
 <meta charset="utf-8">
 <link rel="alternate" hreflang="en" href="demo.html">
@@ -7,7 +7,7 @@
 <title>OverPoint 데모</title>
 <!--
   OverPoint용 발표 자료의 최소 예시입니다. 한 파일로 동작하며 브라우저에서도 그대로 열립니다.
-  OverPoint가 읽는 약속은 네 가지뿐입니다.
+  OPHTML 규격의 기본은 네 가지입니다.
     1. 슬라이드는 class="slide", 지금 보이는 슬라이드에는 is-active
     2. 단계가 있으면 data-steps="단계 수", 현재 단계는 data-step (스크립트가 갱신)
     3. 발표 메모는 슬라이드 안의 <aside class="notes">
@@ -21,7 +21,7 @@ body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR"
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
 .slide{position:absolute;inset:0;padding:110px 140px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .slide.is-active{opacity:1;visibility:visible;transition:opacity .35s ease}
-.notes{display:none}
+.notes{display:none!important}
 h1{font-size:92px;line-height:1.15;letter-spacing:-.02em}
 h2{font-size:68px;letter-spacing:-.02em;margin-bottom:56px}
 p,li{font-size:40px;line-height:1.5;color:var(--ink2)}
@@ -54,23 +54,23 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
 </style>
 </head>
 <body>
-<div id="stage">
+<main id="stage">
 
-<section class="slide cover is-active" data-title="표지">
+<section class="slide cover is-active" id="opening" data-title="표지">
   <div class="kicker">OverPoint 데모</div>
   <h1>HTML로 만든 발표 자료,<br>발표자 화면과 함께</h1>
   <p>→ 키로 넘기세요. 청중 화면과 발표자 화면이 함께 움직입니다.</p>
-  <aside class="notes">이 메모는 발표자 화면에만 보입니다. 외부 디스플레이를 연결하고 ⌘↩ 를 누르면 청중에게는 슬라이드만 전체 화면으로 나갑니다.</aside>
+  <aside class="notes" hidden>이 메모는 발표자 화면에만 보입니다. 외부 디스플레이를 연결하고 ⌘↩ 를 누르면 청중에게는 슬라이드만 전체 화면으로 나갑니다.</aside>
 </section>
 
-<section class="slide" data-title="화면 두 개" data-steps="2">
+<section class="slide" id="two-screens" data-title="화면 두 개" data-steps="2">
   <div class="kicker">구성</div>
   <h2>화면 두 개, 자료 하나</h2>
   <div class="cards">
     <div class="card" data-at="1"><h3>청중 화면</h3><p>외부 디스플레이에 슬라이드만 전체 화면으로 표시합니다.</p></div>
     <div class="card" data-at="2"><h3>발표자 화면</h3><p>현재 슬라이드, 다음 슬라이드, 발표 메모, 타이머를 한눈에 봅니다.</p></div>
   </div>
-  <aside class="notes">
+  <aside class="notes" hidden>
     <p>단계가 두 개인 슬라이드입니다. 오른쪽 위 '다음' 미리보기는 항상 한 단계 앞을 보여 줍니다.</p>
     <ul><li>첫 번째 →: 청중 화면 카드</li><li>두 번째 →: 발표자 화면 카드</li></ul>
   </aside>
@@ -85,31 +85,31 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
     <button id="shuffle">값 바꾸기</button>
     <span id="count">0번 바꿈</span>
   </div>
-  <aside class="notes">발표자 화면에서 막대에 마우스를 올리거나, 슬라이더를 움직이거나, 버튼을 눌러 보세요. 청중 화면에서도 똑같이 일어납니다.</aside>
+  <aside class="notes" hidden>발표자 화면에서 막대에 마우스를 올리거나, 슬라이더를 움직이거나, 버튼을 눌러 보세요. 청중 화면에서도 똑같이 일어납니다.</aside>
 </section>
 
-<section class="slide" data-title="자료를 만드는 약속">
+<section class="slide" id="authoring" data-title="OPHTML 규격">
   <div class="kicker">만드는 법</div>
-  <h2>OverPoint가 읽는 약속 네 가지</h2>
+  <h2>OPHTML 규격의 기본 네 가지</h2>
   <ul>
     <li>슬라이드는 <code>class="slide"</code>, 보이는 슬라이드에 <code>is-active</code></li>
     <li>단계 수는 <code>data-steps</code>, 현재 단계는 <code>data-step</code></li>
     <li>발표 메모는 <code>&lt;aside class="notes"&gt;</code></li>
     <li>→ ← 키로 이동하고 주소의 <code>#번호</code>가 슬라이드 번호</li>
   </ul>
-  <aside class="notes">이 파일(Examples/demo.ko.html)을 그대로 틀로 써도 됩니다. 다른 구조의 자료라면 window.OverPointDeck 을 구현하면 됩니다. README.ko.md에 설명이 있습니다.</aside>
+  <aside class="notes" hidden>이 파일(Examples/demo.ko.html)을 그대로 틀로 써도 됩니다. 다른 구조의 자료라면 window.OverPointDeck 을 구현하면 됩니다. OPHTML 규격의 “사용자 정의 슬라이드 엔진 API”에 설명이 있습니다.</aside>
 </section>
 
-<section class="slide cover" data-title="끝">
+<section class="slide cover" id="closing" data-title="끝">
   <div class="kicker">끝</div>
   <h1>감사합니다</h1>
   <p>⌘↩ 로 발표를 끝냅니다.</p>
-  <aside class="notes">마지막 슬라이드입니다. 다음 미리보기에는 '마지막 슬라이드입니다'라고 표시됩니다.</aside>
+  <aside class="notes" hidden>마지막 슬라이드입니다. 다음 미리보기에는 '마지막 슬라이드입니다'라고 표시됩니다.</aside>
 </section>
 
 <div id="tip"></div>
 <div id="num"></div>
-</div>
+</main>
 
 <script>
 (() => {
@@ -143,16 +143,20 @@ function go(i, k = 0) {
 function next() { const s = slides[cur], k = +(s.dataset.step || 0); if (k < stepsOf(s)) setStep(s, k + 1); else if (cur < slides.length - 1) go(cur + 1); }
 function prev() { const s = slides[cur], k = +(s.dataset.step || 0); if (k > 0) setStep(s, k - 1); else if (cur > 0) go(cur - 1, stepsOf(slides[cur - 1])); }
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const tag = e.target.tagName;
-  if (tag === 'INPUT' && e.key.startsWith('Arrow')) return;
-  if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
-  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'End') go(slides.length - 1, stepsOf(slides[slides.length - 1]));
 });
-addEventListener('hashchange', () => { const i = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (i !== cur) go(i); });
+// "#2"는 두 번째 슬라이드, "#authoring"은 그 id를 가진 슬라이드입니다.
+function fromHash() {
+  const name = location.hash.slice(1), page = Number(name);
+  const byId = slides.findIndex(s => s.id && s.id === name);
+  return byId >= 0 ? byId : Number.isInteger(page) && page >= 1 && page <= slides.length ? page - 1 : 0;
+}
+addEventListener('hashchange', () => { if (location.hash !== '#' + (cur + 1)) go(fromHash()); });
 
 /* 상호작용 슬라이드: 막대, 슬라이더, 버튼, 툴팁 */
 const names = ['월', '화', '수', '목', '금', '토'];
@@ -180,7 +184,7 @@ bars.addEventListener('pointerleave', () => { tip.classList.remove('show'); $$('
 render();
 
 
-go(Math.max(1, Math.min(slides.length, parseInt(location.hash.slice(1), 10) || 1)) - 1);
+go(fromHash());
 })();
 </script>
 </body>

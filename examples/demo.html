@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-overpoint-version="1.0">
 <head>
 <meta charset="utf-8">
 <link rel="alternate" hreflang="ko" href="demo.ko.html">
@@ -20,7 +20,7 @@ body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR"
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);overflow:hidden;background:var(--bg)}
 .slide{position:absolute;inset:0;padding:110px 140px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .slide.is-active{opacity:1;visibility:visible;transition:opacity .35s ease}
-.notes{display:none}
+.notes{display:none!important}
 h1{font-size:92px;line-height:1.15;letter-spacing:-.02em}
 h2{font-size:68px;letter-spacing:-.02em;margin-bottom:56px}
 p,li{font-size:40px;line-height:1.5;color:var(--ink2)}
@@ -53,23 +53,23 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
 </style>
 </head>
 <body>
-<div id="stage">
+<main id="stage">
 
-<section class="slide cover is-active" data-title="Opening">
+<section class="slide cover is-active" id="opening" data-title="Opening">
   <div class="kicker">OverPoint demo</div>
   <h1>Present HTML slides<br>with Presenter View</h1>
   <p>Press → to advance. Both screens follow along.</p>
-  <aside class="notes">Only you can see these notes. Connect an external display and press ⌘↩ to show the slides full screen to your audience.</aside>
+  <aside class="notes" hidden>Only you can see these notes. Connect an external display and press ⌘↩ to show the slides full screen to your audience.</aside>
 </section>
 
-<section class="slide" data-title="Two screens" data-steps="2">
+<section class="slide" id="two-screens" data-title="Two screens" data-steps="2">
   <div class="kicker">Setup</div>
   <h2>One deck, two screens</h2>
   <div class="cards">
     <div class="card" data-at="1"><h3>Audience</h3><p>The external display shows the slides full screen.</p></div>
     <div class="card" data-at="2"><h3>Presenter</h3><p>See the current slide, the next step, your notes and the timer at a glance.</p></div>
   </div>
-  <aside class="notes">
+  <aside class="notes" hidden>
     <p>This slide has two reveals. The Next preview at the top right stays one step ahead.</p>
     <ul><li>Press → once to show the audience card.</li><li>Press → again to show the presenter card.</li></ul>
   </aside>
@@ -84,31 +84,31 @@ code{font:500 .9em ui-monospace,Menlo,monospace;background:#E6ECF8;border-radius
     <button id="shuffle">Change values</button>
     <span id="count">0 changes</span>
   </div>
-  <aside class="notes">Hover over a bar in Presenter View, move the slider or click the button. Your audience sees the same changes.</aside>
+  <aside class="notes" hidden>Hover over a bar in Presenter View, move the slider or click the button. Your audience sees the same changes.</aside>
 </section>
 
-<section class="slide" data-title="Authoring">
+<section class="slide" id="authoring" data-title="Authoring">
   <div class="kicker">Authoring</div>
-  <h2>Four conventions OverPoint reads</h2>
+  <h2>Four basics of the OPHTML format</h2>
   <ul>
     <li>Give each slide <code>class="slide"</code>. Mark the visible one with <code>is-active</code>.</li>
     <li>Set <code>data-steps</code> for the reveal count and <code>data-step</code> for the current step.</li>
     <li>Put speaker notes inside <code>&lt;aside class="notes"&gt;</code>.</li>
     <li>Use ← and → to navigate. Keep the slide number in the URL, starting at <code>#1</code>.</li>
   </ul>
-  <aside class="notes">You can use Examples/demo.html as a template. For other slide structures, see the OverPointDeck section of the user guide.</aside>
+  <aside class="notes" hidden>You can use Examples/demo.html as a template. For other slide structures, see “Custom slide engine API” in the OPHTML format.</aside>
 </section>
 
-<section class="slide cover" data-title="Closing">
+<section class="slide cover" id="closing" data-title="Closing">
   <div class="kicker">Closing</div>
   <h1>Thank you</h1>
   <p>Press ⌘↩ to end the presentation.</p>
-  <aside class="notes">This is the last slide. The Next preview now says “End of the deck”.</aside>
+  <aside class="notes" hidden>This is the last slide. The Next preview now says “End of the deck”.</aside>
 </section>
 
 <div id="tip"></div>
 <div id="num"></div>
-</div>
+</main>
 
 <script>
 (() => {
@@ -142,16 +142,20 @@ function go(i, k = 0) {
 function next() { const s = slides[cur], k = +(s.dataset.step || 0); if (k < stepsOf(s)) setStep(s, k + 1); else if (cur < slides.length - 1) go(cur + 1); }
 function prev() { const s = slides[cur], k = +(s.dataset.step || 0); if (k > 0) setStep(s, k - 1); else if (cur > 0) go(cur - 1, stepsOf(slides[cur - 1])); }
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const tag = e.target.tagName;
-  if (tag === 'INPUT' && e.key.startsWith('Arrow')) return;
-  if (tag === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target instanceof Element && e.target.closest('input, textarea, select, button, [contenteditable]')) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
-  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key === 'End') go(slides.length - 1, stepsOf(slides[slides.length - 1]));
 });
-addEventListener('hashchange', () => { const i = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (i !== cur) go(i); });
+// "#2" is the second slide. "#authoring" is the slide with that id.
+function fromHash() {
+  const name = location.hash.slice(1), page = Number(name);
+  const byId = slides.findIndex(s => s.id && s.id === name);
+  return byId >= 0 ? byId : Number.isInteger(page) && page >= 1 && page <= slides.length ? page - 1 : 0;
+}
+addEventListener('hashchange', () => { if (location.hash !== '#' + (cur + 1)) go(fromHash()); });
 
 /* Interactive bars, slider, button and tooltip */
 const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -179,7 +183,7 @@ bars.addEventListener('pointerleave', () => { tip.classList.remove('show'); $$('
 render();
 
 
-go(Math.max(1, Math.min(slides.length, parseInt(location.hash.slice(1), 10) || 1)) - 1);
+go(fromHash());
 })();
 </script>
 </body>
