@@ -51,28 +51,57 @@ modal.addEventListener('click', e => {
   if (e.target === modal) modal.close();
 });
 
-// Where there is a film, it takes the demo's place until the visitor asks for the demo.
+const current = $('#current');
+const demo = $('#demo');
+const surface = $('.console');
+const tryDemo = $('#try');
+const hint = $('.hint');
+const defaultHint = hint.textContent;
+const example = $('.open').href;
 const film = $('.film');
+let stopTools = null;
+
+// Where there is a film, it takes the demo's place until the visitor asks for the demo,
+// and the hero button toggles between the live deck and playing the film.
 if (film) {
   const video = film.querySelector('video');
   const play = film.querySelector('button');
-  const demo = $('#demo');
-  function swap(showDemo) {
-    video.pause();
-    film.hidden = showDemo;
-    demo.hidden = !showDemo;
-    if (showDemo) demo.querySelectorAll('iframe').forEach(frame => { frame.loading = 'eager'; });
+  const label = tryDemo.querySelector('span');
+  const defaultLabel = label.textContent;
+  const altLabel = tryDemo.dataset.altLabel || defaultLabel;
+  let showingDemo = false;
+
+  function setDemoVisible(show, { autoplay = false } = {}) {
+    showingDemo = show;
+    if (show) video.pause();
+    film.hidden = show;
+    demo.hidden = !show;
+    label.textContent = show ? altLabel : defaultLabel;
+    tryDemo.href = show ? '#film' : '#demo';
+    tryDemo.setAttribute('aria-pressed', String(show));
+    if (show) {
+      current.loading = 'eager';
+      current.contentDocument?.documentElement.removeAttribute('data-paused');
+      surface.focus({ preventScroll: true });
+    } else {
+      stopTools?.();
+      current.contentDocument?.documentElement.setAttribute('data-paused', '');
+      if (autoplay) video.play().catch(() => {});
+    }
   }
-  // The demo frames wait until now to load. The link sets #demo, so setupPresenter starts the demo when they are ready.
-  $('#try').addEventListener('click', () => swap(true));
-  $('.watch').addEventListener('click', e => {
+
+  tryDemo.addEventListener('click', e => {
     e.preventDefault();
-    swap(false);
-    history.replaceState(null, '', '#film');
-    film.scrollIntoView({ block: 'center' });
-    (play.hidden ? video : play).focus({ preventScroll: true });
+    if (showingDemo) {
+      setDemoVisible(false, { autoplay: true });
+      history.replaceState(null, '', '#film');
+    } else {
+      setDemoVisible(true);
+      history.replaceState(null, '', '#demo');
+    }
   });
-  if (location.hash === '#demo') swap(true);
+
+  if (location.hash === '#demo') setDemoVisible(true);
 
   // The cover shows one large play button. The browser's own controls take over from there.
   video.controls = false;
@@ -85,39 +114,9 @@ if (film) {
   }, { once: true });
 }
 
-function setupTimer() {
-  let elapsed = 0;
-  let started = 0;
-  let ticker;
-  const start = $('.start');
-  function render() {
-    const time = elapsed + (ticker ? performance.now() - started : 0);
-    const seconds = Math.floor(time / 1000);
-    const pad = n => String(n).padStart(2, '0');
-    $('.clock').textContent = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
-  }
-  start.addEventListener('click', () => {
-    if (ticker) {
-      elapsed += performance.now() - started;
-      clearInterval(ticker);
-      ticker = null;
-    } else {
-      started = performance.now();
-      ticker = setInterval(render, 250);
-    }
-    start.setAttribute('aria-pressed', String(Boolean(ticker)));
-    render();
-  });
-  $('.reset').addEventListener('click', () => {
-    elapsed = 0;
-    started = performance.now();
-    render();
-  });
-}
-
-// Coordinates are normalized, so drawings stay aligned on both display sizes.
+// Coordinates are normalized so marks keep their position across window sizes.
 function setupInk(surface) {
-  const [canvas, audience] = $$('.drawing');
+  const canvas = $('.drawing');
   let tool = null;
   let paths = [];
   let pointer = null;
@@ -125,13 +124,13 @@ function setupInk(surface) {
   const pen = $('.pen');
   const laser = $('.laser');
   const clear = $('.clear');
-  function draw(layer, visible) {
-    const ctx = layer.getContext('2d');
-    const {width, height} = layer;
+
+  function paint() {
+    const ctx = canvas.getContext('2d');
+    const { width, height } = canvas;
     ctx.clearRect(0, 0, width, height);
-    if (!visible) return;
     ctx.strokeStyle = '#ff9946';
-    ctx.lineWidth = width * .006;
+    ctx.lineWidth = width * .0055;
     ctx.lineCap = ctx.lineJoin = 'round';
     for (const points of paths) {
       ctx.beginPath();
@@ -141,47 +140,45 @@ function setupInk(surface) {
     }
     if (pointer) {
       const [x, y] = pointer;
-      const r = width * .009;
+      const r = width * .0085;
       ctx.save();
       ctx.shadowColor = '#ff1800';
-      ctx.shadowBlur = r * 2;
+      ctx.shadowBlur = r * 2.2;
       ctx.fillStyle = '#ff411e';
       ctx.strokeStyle = '#ffe3ce';
-      ctx.lineWidth = r * .3;
+      ctx.lineWidth = r * .28;
       ctx.beginPath();
       ctx.arc(x * width, y * height, r, 0, 2 * Math.PI);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
     }
-  }
-  function paint() {
-    draw(canvas, true);
-    draw(audience, surface.classList.contains('mirroring'));
     clear.hidden = paths.length === 0;
   }
+
   function select(next) {
     tool = next;
     pointer = stroke = null;
     pen.setAttribute('aria-pressed', String(tool === pen));
     laser.setAttribute('aria-pressed', String(tool === laser));
     surface.classList.toggle('marking', Boolean(tool));
+    surface.classList.toggle('lasering', tool === laser);
     paint();
   }
+
   function position(e) {
     const rect = canvas.getBoundingClientRect();
     return [(e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height];
   }
+
   const resize = new ResizeObserver(() => {
-    for (const layer of [canvas, audience]) {
-      const rect = layer.getBoundingClientRect();
-      layer.width = Math.round(rect.width * Math.min(devicePixelRatio, 2));
-      layer.height = Math.round(rect.height * Math.min(devicePixelRatio, 2));
-    }
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.round(rect.width * Math.min(devicePixelRatio, 2));
+    canvas.height = Math.round(rect.height * Math.min(devicePixelRatio, 2));
     paint();
   });
   resize.observe(canvas.parentElement);
-  resize.observe(audience.parentElement);
+
   for (const btn of [pen, laser]) {
     btn.addEventListener('click', () => select(tool === btn ? null : btn));
   }
@@ -192,7 +189,9 @@ function setupInk(surface) {
     if (tool === pen) {
       stroke = [position(e)];
       paths.push(stroke);
-    } else pointer = position(e);
+    } else {
+      pointer = position(e);
+    }
     paint();
   });
   canvas.addEventListener('pointermove', e => {
@@ -202,137 +201,120 @@ function setupInk(surface) {
     else return;
     paint();
   });
-  for (const type of ['pointerleave','pointercancel','pointerup']) {
+  for (const type of ['pointerleave', 'pointercancel', 'pointerup']) {
     canvas.addEventListener(type, () => {
       stroke = pointer = null;
       paint();
     });
   }
-  return { paint, stop: () => select(null), reset() { paths = []; select(null); } };
+
+  return {
+    paint,
+    togglePen: () => select(tool === pen ? null : pen),
+    toggleLaser: () => select(tool === laser ? null : laser),
+    stop: () => select(null),
+    reset() { paths = []; select(null); },
+  };
 }
 
-const current = $('#current');
-const preview = $('#preview');
-const surface = $('.console');
-const tryDemo = $('#try');
-const hint = $('.hint');
-const defaultHint = hint.textContent;
-const example = $('.open').href;
-
-function setupPresenter() {
+function setupSlideshow() {
   const deck = current.contentDocument;
   const presenter = current.contentWindow.OverPointDeck;
-  const audience = preview.contentWindow.OverPointDeck;
   const slides = [...deck.querySelectorAll('.slide')];
   const priceSlide = slides.findIndex(slide => slide.id === 'whatif');
-  const nextMode = $('.next-mode');
-  const mirrorMode = $('.mirror-mode');
   const back = $('.back');
   const forward = $('.forward');
   const ink = setupInk(surface);
+  stopTools = ink.stop;
   let lastIndex = -1;
-  let mirror = false;
-
-  // Copy the camera, the tower controls and the coffee price in slide coordinates.
-  function syncView() {
-    if (mirror) audience.setView(presenter.getView());
-  }
 
   function refresh() {
-    const {index, step, steps} = presenter.state();
+    const { index, step, steps } = presenter.state();
     const end = index === slides.length - 1 && step === steps;
     if (index !== lastIndex) {
       ink.reset();
-      const paragraphs = slides[index].querySelectorAll('.notes p');
-      $('.notes').textContent = [...paragraphs].map(p => p.textContent).join('\n');
-      $('.notes').scrollTop = 0;
-      const position = (index + 1) + ' / ' + slides.length;
-      $('.count').textContent = $('.pages').textContent = position;
+      $('.pages').textContent = (index + 1) + ' / ' + slides.length;
       $('.open').href = example + '#' + (index + 1);
       lastIndex = index;
     }
     back.disabled = index === 0 && step === 0;
     forward.disabled = end;
-    $('.end').hidden = mirror || !end;
     hint.textContent = index === priceSlide ? hint.dataset.price : defaultHint;
-    if (mirror) {
-      audience.goto(index, step);
-      syncView();
-    } else if (!end) {
-      if (step < steps) audience.goto(index, step + 1);
-      else audience.goto(index + 1, 0);
-    }
     ink.paint();
   }
 
-  function setMode(value) {
-    mirror = value;
-    mirrorMode.setAttribute('aria-pressed', String(mirror));
-    nextMode.setAttribute('aria-pressed', String(!mirror));
-    surface.classList.toggle('mirroring', mirror);
-    audience.setPreview(!mirror);
-    refresh();
+  function handleShortcut(e) {
+    if (demo.hidden) return false;
+    if (e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey) {
+      const key = e.key.toLowerCase();
+      if (key === 'p') {
+        e.preventDefault();
+        ink.togglePen();
+        return true;
+      }
+      if (key === 'l') {
+        e.preventDefault();
+        ink.toggleLaser();
+        return true;
+      }
+    }
+    if (e.key === 'Escape' && surface.classList.contains('marking')) {
+      e.preventDefault();
+      ink.stop();
+      return true;
+    }
+    return false;
   }
 
-  function startDemo(e) {
-    e?.preventDefault();
-    ink.reset();
-    setMode(true);
-    presenter.goto(priceSlide);
-    surface.focus({preventScroll: true});
-    $('#demo').scrollIntoView({block: 'center'});
-  }
-
-  nextMode.addEventListener('click', () => setMode(false));
-  mirrorMode.addEventListener('click', () => setMode(true));
   forward.addEventListener('click', presenter.next);
   back.addEventListener('click', presenter.prev);
-  tryDemo.addEventListener('click', startDemo);
   deck.addEventListener('slidechange', refresh);
-  function interact() {
-    if (mirror) syncView();
-    else setMode(true);
-  }
-  deck.addEventListener('input', interact);
-  deck.addEventListener('pricechange', syncView);
-  deck.addEventListener('wheel', e => {
-    if (e.target.closest('[data-scrub]')) interact();
-  }, {passive: true});
-  current.contentWindow.addEventListener('pointermove', e => {
-    if (e.buttons === 1) interact();
-    else syncView();
-  });
-  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
-    deck.addEventListener(event, syncView);
-  }
+
   surface.addEventListener('keydown', e => {
+    if (handleShortcut(e)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight') presenter.next();
     else if (e.key === 'ArrowLeft') presenter.prev();
-    else if (e.key === 'Escape') ink.stop();
     else return;
     e.preventDefault();
   });
+  deck.addEventListener('keydown', handleShortcut);
+  document.addEventListener('keydown', e => {
+    if (e.target === surface) return;
+    handleShortcut(e);
+  });
 
-  // Stop drawing the 3D scenes while the visitor is reading the rest of the page.
+  if (!film) {
+    const startDemo = e => {
+      e?.preventDefault();
+      ink.reset();
+      if (priceSlide >= 0) presenter.goto(priceSlide);
+      surface.focus({ preventScroll: true });
+      demo.scrollIntoView({ block: 'center' });
+    };
+    tryDemo.addEventListener('click', startDemo);
+    if (location.hash === '#demo') startDemo();
+  }
+
+  // Pause the 3D scenes while the showcase is hidden or off screen.
   new IntersectionObserver(([entry]) => {
-    for (const frame of [current, preview]) {
-      frame.contentDocument.documentElement.toggleAttribute('data-paused', !entry.isIntersecting);
-    }
+    deck.documentElement.toggleAttribute('data-paused', demo.hidden || !entry.isIntersecting);
   }).observe(surface);
-  setMode(false);
-  if (location.hash === '#demo') startDemo();
+
+  refresh();
 }
 
-setupTimer();
-// Both frames must be ready before calling their navigation functions.
 function ready(frame) {
   return new Promise(resolve => {
-    if (frame.contentDocument?.querySelector('.slide') && frame.contentDocument.readyState === 'complete') resolve();
-    else frame.addEventListener('load', resolve, { once: true });
+    const check = () => {
+      if (frame.contentDocument?.querySelector('.slide') && frame.contentWindow?.OverPointDeck) {
+        frame.removeEventListener('load', check);
+        resolve();
+      }
+    };
+    frame.addEventListener('load', check);
+    check();
   });
 }
-Promise.all([ready(current), ready(preview)]).then(() => {
-  if (current.contentDocument && preview.contentDocument &&
-      current.contentWindow.OverPointDeck && preview.contentWindow.OverPointDeck) setupPresenter();
-});
+
+ready(current).then(setupSlideshow);

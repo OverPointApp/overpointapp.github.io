@@ -62,7 +62,7 @@
         <p class="summary">Mac에서 HTML 슬라이드를 만들고 편집하고 발표하세요.<br> 차트는 두 화면에, 다음 슬라이드와 메모는 내 화면에만 보입니다.</p>
         <div class="actions">
           <a class="button primary" href="../downloads/OverPoint-0.2.2.dmg"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#apple"></use></svg>Mac용 다운로드</a>
-          <a class="button secondary" href="#demo" id="try"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>데모 체험하기</a>
+          <a class="button secondary" href="#demo" id="try" data-alt-label="OverPoint 소개 영상 재생"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><span>데모 체험하기</span></a>
         </div>
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 이상</p>
       </section>
@@ -77,56 +77,32 @@
         </div>
       </section>
 
-      <section class="showcase" id="demo" aria-label="발표자 화면 체험" hidden>
+      <section class="showcase" id="demo" aria-label="슬라이드 쇼 체험" hidden>
         <div class="console" tabindex="0" role="group" aria-label="좌우 방향키로 단계별 이동">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="filename">Sample.html</div>
+            <div class="filename">OverPoint.ophtml</div>
             <a class="tool open" href="../examples/Sample.html" target="_blank" rel="noopener" title="새 탭에서 슬라이드 열기" aria-label="새 탭에서 슬라이드 열기"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
-          <div class="panes">
-            <div class="current">
-              <div class="section-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#slide"></use></svg>현재 슬라이드<span class="count" aria-live="polite">1 / 12</span></div>
-              <div class="stage">
-                <iframe loading="lazy" src="../examples/Sample.html" title="현재 슬라이드. 방향키로 이동하세요." id="current"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="side">
-              <div class="switch" role="group" aria-label="미리보기">
-                <button class="next-mode" type="button" aria-pressed="true"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg>다음 단계</button>
-                <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>청중 화면</button>
-              </div>
-              <div class="stage" aria-hidden="true" inert>
-                <iframe loading="lazy" src="../examples/Sample.html#2" title="미리보기" id="preview" tabindex="-1"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-                <span class="end" hidden>마지막 슬라이드입니다</span>
-              </div>
-              <div class="section-label note-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#notes"></use></svg>발표 메모</div>
-              <p class="notes">안녕하세요. 오늘은 AI와 함께 발표 자료를 만드는 새로운 방법을 소개합니다.</p>
-            </div>
+          <div class="stage">
+            <iframe loading="lazy" src="../examples/Sample.html" title="슬라이드 쇼. 방향키로 이동하세요." id="current"></iframe>
+            <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
             <div class="stepper">
               <button class="tool back" type="button" aria-label="이전 단계" title="이전 단계" disabled><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#left"></use></svg></button>
               <button class="tool forward" type="button" aria-label="다음 단계" title="다음 단계"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg></button>
-              <span class="pages" aria-hidden="true">1 / 12</span>
-            </div>
-            <div class="timer">
-              <button type="button" class="tool start" aria-pressed="false" aria-label="타이머 시작 또는 일시 정지" title="타이머 시작 또는 일시 정지"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pause"></use></svg></button>
-              <span class="clock" role="timer">00:00</span>
-              <button class="tool reset" type="button" aria-label="타이머 초기화" title="타이머 초기화"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#reset"></use></svg></button>
+              <span class="pages" aria-live="polite">1 / 12</span>
             </div>
             <div class="annotation">
-              <button class="tool laser" type="button" aria-pressed="false" title="레이저 포인터" aria-label="레이저 포인터"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg></button>
-              <button class="tool pen" type="button" aria-pressed="false" title="슬라이드에 그리기" aria-label="슬라이드에 그리기"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg></button>
+              <button class="tool laser" type="button" aria-pressed="false" title="레이저 포인터 (⌘L)" aria-label="레이저 포인터"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg><span>레이저 포인터</span></button>
+              <button class="tool pen" type="button" aria-pressed="false" title="슬라이드에 그리기 (⌘P)" aria-label="슬라이드에 그리기"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg><span>펜</span><kbd>⌘P</kbd></button>
               <button class="tool clear" type="button" title="그림 지우기" aria-label="그림 지우기" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#close"></use></svg></button>
             </div>
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="커피값을 바꾸며 두 화면에서 손님 수와 매출이 어떻게 달라지는지 보세요." aria-live="polite">좌우 화살표로 한 단계씩 넘겨 보세요.</span>
-          <a href="#film" class="watch"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg>소개 영상 보기</a>
+          <span class="hint" data-price="커피값을 바꾸며 손님 수와 매출이 어떻게 달라지는지 보세요." aria-live="polite">좌우 화살표로 한 단계씩 넘겨 보세요.</span>
           <a href="../examples/Sample.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>예제 다운로드</a>
         </div>
         <noscript><a href="../examples/Sample.html">예제 발표 열기</a></noscript>

@@ -67,55 +67,32 @@
         <p class="requires"><a href="../releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 ou ultérieur</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Aperçu du mode présentateur">
+      <section class="showcase" id="demo" aria-label="Aperçu du diaporama">
         <div class="console" tabindex="0" role="group" aria-label="Utilisez les flèches gauche et droite pour changer d’étape">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="filename">Sample.html</div>
+            <div class="filename">OverPoint.ophtml</div>
             <a class="tool open" href="../examples/Sample.fr.html" target="_blank" rel="noopener" title="Ouvrir les diapositives dans un nouvel onglet" aria-label="Ouvrir les diapositives dans un nouvel onglet"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
-          <div class="panes">
-            <div class="current">
-              <div class="section-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#slide"></use></svg>Diapo actuelle<span class="count" aria-live="polite">1 / 12</span></div>
-              <div class="stage">
-                <iframe src="../examples/Sample.fr.html" title="Diapo actuelle. Utilisez les flèches pour avancer ou reculer." id="current"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="side">
-              <div class="switch" role="group" aria-label="Aperçu">
-                <button class="next-mode" type="button" aria-pressed="true"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg>Suite</button>
-                <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>Public</button>
-              </div>
-              <div class="stage" aria-hidden="true" inert>
-                <iframe src="../examples/Sample.fr.html#2" title="Aperçu" id="preview" tabindex="-1"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-                <span class="end" hidden>Fin de la présentation</span>
-              </div>
-              <div class="section-label note-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#notes"></use></svg>Notes de présentation</div>
-              <p class="notes">Voyons comment créer une présentation avec l’IA.</p>
-            </div>
+          <div class="stage">
+            <iframe src="../examples/Sample.fr.html" title="Diaporama. Utilisez les flèches pour avancer ou reculer." id="current"></iframe>
+            <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
             <div class="stepper">
               <button class="tool back" type="button" aria-label="Étape précédente" title="Étape précédente" disabled><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#left"></use></svg></button>
               <button class="tool forward" type="button" aria-label="Étape suivante" title="Étape suivante"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg></button>
-              <span class="pages" aria-hidden="true">1 / 12</span>
-            </div>
-            <div class="timer">
-              <button type="button" class="tool start" aria-pressed="false" aria-label="Démarrer ou suspendre le minuteur" title="Démarrer ou suspendre le minuteur"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pause"></use></svg></button>
-              <span class="clock" role="timer">00:00</span>
-              <button class="tool reset" type="button" aria-label="Réinitialiser le minuteur" title="Réinitialiser le minuteur"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#reset"></use></svg></button>
+              <span class="pages" aria-live="polite">1 / 12</span>
             </div>
             <div class="annotation">
-              <button class="tool laser" type="button" aria-pressed="false" title="Pointeur laser" aria-label="Pointeur laser"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg></button>
-              <button class="tool pen" type="button" aria-pressed="false" title="Dessiner sur la diapo" aria-label="Dessiner sur la diapo"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg></button>
+              <button class="tool laser" type="button" aria-pressed="false" title="Pointeur laser (⌘L)" aria-label="Pointeur laser"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg><span>Pointeur laser</span></button>
+              <button class="tool pen" type="button" aria-pressed="false" title="Dessiner sur la diapo (⌘P)" aria-label="Dessiner sur la diapo"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg><span>Stylo</span><kbd>⌘P</kbd></button>
               <button class="tool clear" type="button" title="Effacer les annotations" aria-label="Effacer les annotations" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#close"></use></svg></button>
             </div>
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="Changez le prix du café avec le curseur et comparez les deux écrans." aria-live="polite">Utilisez les flèches pour avancer pas à pas.</span>
+          <span class="hint" data-price="Faites glisser le curseur du prix du café pour voir l’effet en direct." aria-live="polite">Utilisez les flèches pour avancer pas à pas.</span>
           <a href="../examples/Sample.fr.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>Télécharger l’exemple</a>
         </div>
         <noscript><a href="../examples/Sample.fr.html">Ouvrir la présentation</a></noscript>

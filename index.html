@@ -85,55 +85,32 @@
         <p class="requires"><a href="./releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 or later</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Interactive presenter preview">
+      <section class="showcase" id="demo" aria-label="Interactive slide show preview">
         <div class="console" tabindex="0" role="group" aria-label="Use the left and right arrow keys to move through the steps">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="filename">Sample.html</div>
+            <div class="filename">OverPoint.ophtml</div>
             <a class="tool open" href="./examples/Sample.en.html" target="_blank" rel="noopener" title="Open slides in a new tab" aria-label="Open slides in a new tab"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#expand"></use></svg></a>
           </div>
-          <div class="panes">
-            <div class="current">
-              <div class="section-label"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#slide"></use></svg>Current slide<span class="count" aria-live="polite">1 / 12</span></div>
-              <div class="stage">
-                <iframe src="./examples/Sample.en.html" title="Current slide. Use arrow keys to navigate." id="current"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="side">
-              <div class="switch" role="group" aria-label="Preview">
-                <button class="next-mode" type="button" aria-pressed="true"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#right"></use></svg>Next step</button>
-                <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#display"></use></svg>Audience</button>
-              </div>
-              <div class="stage" aria-hidden="true" inert>
-                <iframe src="./examples/Sample.en.html#2" title="Preview" id="preview" tabindex="-1"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-                <span class="end" hidden>End of presentation</span>
-              </div>
-              <div class="section-label note-label"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#notes"></use></svg>Speaker notes</div>
-              <p class="notes">Let’s see how to make a presentation with AI.</p>
-            </div>
+          <div class="stage">
+            <iframe src="./examples/Sample.en.html" title="Slide show. Use arrow keys to navigate." id="current"></iframe>
+            <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
             <div class="stepper">
               <button class="tool back" type="button" aria-label="Previous step" title="Previous step" disabled><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#left"></use></svg></button>
               <button class="tool forward" type="button" aria-label="Next step" title="Next step"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#right"></use></svg></button>
-              <span class="pages" aria-hidden="true">1 / 12</span>
-            </div>
-            <div class="timer">
-              <button type="button" class="tool start" aria-pressed="false" aria-label="Start or pause timer" title="Start or pause timer"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pause"></use></svg></button>
-              <span class="clock" role="timer">00:00</span>
-              <button class="tool reset" type="button" aria-label="Reset timer" title="Reset timer"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#reset"></use></svg></button>
+              <span class="pages" aria-live="polite">1 / 12</span>
             </div>
             <div class="annotation">
-              <button class="tool laser" type="button" aria-pressed="false" title="Laser pointer" aria-label="Laser pointer"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pointer"></use></svg></button>
-              <button class="tool pen" type="button" aria-pressed="false" title="Draw on the slide" aria-label="Draw on the slide"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pen"></use></svg></button>
+              <button class="tool laser" type="button" aria-pressed="false" title="Laser pointer (⌘L)" aria-label="Laser pointer"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pointer"></use></svg><span>Laser pointer</span></button>
+              <button class="tool pen" type="button" aria-pressed="false" title="Draw on the slide (⌘P)" aria-label="Draw on the slide"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#pen"></use></svg><span>Pen</span><kbd>⌘P</kbd></button>
               <button class="tool clear" type="button" title="Clear drawings" aria-label="Clear drawings" hidden><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#close"></use></svg></button>
             </div>
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="Drag the coffee price slider and watch both screens update." aria-live="polite">Use the arrows to advance one step at a time.</span>
+          <span class="hint" data-price="Drag the coffee price slider to see customer count and revenue update live." aria-live="polite">Use the arrows to advance one step at a time.</span>
           <a href="./examples/Sample.en.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="./assets/icons.svg#down"></use></svg>Download sample deck</a>
         </div>
         <noscript><a href="./examples/Sample.en.html">Open the demo deck</a></noscript>

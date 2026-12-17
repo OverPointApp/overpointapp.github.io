@@ -52,7 +52,7 @@ details.language summary .icon:last-child { margin: 0; width: 17px; height: 17px
 
 /* Intro */
 .sky { position: relative; isolation: isolate; overflow: clip; padding-bottom: 116px }
-.intro { position: relative; text-align: center; padding-top: clamp(50px, 5.9vh, 70px); padding-bottom: 49px }
+.intro { position: relative; text-align: center; padding-top: clamp(32px, 4.2vh, 56px); padding-bottom: 34px }
 h1 { line-height: 1.06; letter-spacing: -.045em; word-spacing: .015em; font-size: clamp(55px, 6.22vw, 90px); font-weight: 675; text-wrap: balance }
 h1 em { font-family: "Times New Roman", Times, serif; display: inline-block; font-weight: 500; color: var(--blue); font-size: 1.125em; line-height: .9; letter-spacing: -.052em; padding-right: .03em; margin-left: .016em }
 h1 em span { color: #ff7021 }
@@ -94,10 +94,10 @@ html:is(:lang(ja), :lang(zh)) :is(.summary, details p, .notes) { line-height: 1.
 html:lang(de) h1 { font-size: clamp(41px, 5.45vw, 79px) }
 html:lang(fr) h1 { font-size: clamp(44px, 5.95vw, 85px) }
 
-/* Browser demo. The main view and preview both run the downloadable HTML file. */
-.showcase { position: relative; margin-inline: auto; width: min(1050px, 83.5%); scroll-margin-top: 4vh }
+/* Browser demo and introduction film share the same width so switching feels seamless. */
+.film, .showcase { position: relative; margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 530px) * 16 / 9)); scroll-margin-top: 4vh }
 .console {
-  --rim: #ffffff1a; --gap: clamp(12px, 1.43vw, 21px); --label: clamp(37px, 3.4vw, 48px);
+  --rim: #ffffff1a; --gap: clamp(12px, 1.3vw, 18px);
   background: #191c24; color: #fdfdff; border: 1px solid #131622; border-radius: 18px; overflow: hidden;
   box-shadow: 0 32px 60px -22px #0b194765, 0 14px 25px -13px #13192f47, 0 0 0 6px #ffffff59, 0 0 0 7px #ffffff70;
   font-size: 14px; letter-spacing: -.01em; font-weight: 500;
@@ -105,75 +105,46 @@ html:lang(fr) h1 { font-size: clamp(44px, 5.95vw, 85px) }
 .console:focus-visible { outline-offset: 9px }
 .console :focus-visible { outline: 2px solid #8abaef; outline-offset: -1px }
 .titlebar, .toolbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-inline: var(--gap); user-select: none }
-.titlebar { background: linear-gradient(#30323a, #292b32); height: clamp(40px, 3.4vw, 46px); font-size: 13px; border-top: 1px solid #ffffff2e; border-bottom: 1px solid #0007 }
+.titlebar { background: linear-gradient(#30323a, #292b32); height: 34px; font-size: 13px; border-top: 1px solid #ffffff2e; border-bottom: 1px solid #0007 }
 .lights { display: flex; gap: 8px }
-.lights i { background: #ff6056; height: 12px; width: 12px; border-radius: 50%; box-shadow: inset 0 0 1px #0003 }
+.lights i { background: #ff6056; height: 11px; width: 11px; border-radius: 50%; box-shadow: inset 0 0 1px #0003 }
 .lights i:nth-child(2) { background: #ffbd44 }
 .lights i:nth-child(3) { background: #30cc4d }
-.filename { font-weight: 550; color: #ebebee; font-size: 14px }
+.filename { font-weight: 550; color: #ebebee; font-size: 13px }
 .open, .annotation { justify-self: end }
 .open { margin-right: -7px }
-.panes { display: grid; grid-template-columns: 68.8% 31.2%; background: #141720 }
-.current, .side { display: flex; flex-direction: column; min-width: 0; padding: 0 var(--gap) var(--gap) }
-.current { padding-right: calc(var(--gap) * .96) }
-.side { padding-inline: calc(var(--gap) * .8); background: #20232e; border-left: 1px solid var(--rim) }
-.section-label, .switch, .switch button { display: flex; align-items: center; gap: 8px; font-size: clamp(12px, 1.04vw, 14px); font-weight: 590; height: var(--label) }
-.section-label { color: #91beff; user-select: none }
-.section-label .icon, .switch .icon { stroke-width: 2; width: 1.17em; height: 1.17em }
-.count { color: #c0c6d3; font-variant-numeric: tabular-nums; margin-left: 3px }
-.stage { width: 100%; aspect-ratio: 16/9; position: relative; border-radius: 6px; overflow: hidden; background: #061634; box-shadow: 0 0 0 1px #ffffff13, 0 3px 14px #05071324 }
-iframe, .drawing, .end { width: 100%; height: 100%; position: absolute; inset: 0; border: 0 }
+.stage { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; background: #061634 }
+iframe, .drawing { width: 100%; height: 100%; position: absolute; inset: 0; border: 0 }
 .drawing { pointer-events: none }
-.marking .current .drawing { pointer-events: auto; touch-action: none; cursor: crosshair }
-.end { display: grid; place-items: center; background: #0c101b; color: #ced3db; font-size: 13px }
-.switch { gap: clamp(9px, 1.6vw, 24px) }
-.switch button { color: #aeb4c4; gap: 6px; height: 32px; letter-spacing: -.02em; border-radius: 5px }
-.switch button:hover { color: white }
-.next-mode .icon { stroke-width: 3; margin-left: -3px }
-.next-mode[aria-pressed=true] { color: #cab0ff }
-.mirror-mode[aria-pressed=true] { color: #70ebbf }
-.mirroring .side .stage { box-shadow: 0 0 0 1.5px #54dca3a1 }
-.note-label { color: #6addd1; margin-top: 3px; height: calc(var(--label) * .9) }
-.notes { white-space: pre-line; padding: 12px 13px; border-radius: 8px; background: #2a2f3c; box-shadow: inset 0 0 0 1px #ffffff0c; color: #eff0f6; font-size: clamp(13px, 1.13vw, 16px); font-weight: 410; line-height: 1.48; letter-spacing: -.006em; flex: 1; min-height: 0; overflow-y: auto }
-:lang(ko) .notes { letter-spacing: -.02em }
-.toolbar { height: 58px; background: linear-gradient(105deg,#262c3b,#282c39 65%,#232d39); border-top: 1px solid var(--rim) }
-.stepper, .timer, .annotation { display: flex; align-items: center; gap: 7px }
-.tool { display: inline-grid; place-items: center; min-width: 34px; height: 33px; border-radius: 8px; color: #e5e9f4; outline-offset: 1px; transition: background-color .15s }
-.tool .icon { width: 18px; height: 18px; stroke-width: 2 }
+.marking .drawing { pointer-events: auto; touch-action: none; cursor: crosshair }
+.lasering .drawing { cursor: none }
+.toolbar { grid-template-columns: auto 1fr auto; height: 42px; background: linear-gradient(105deg,#262c3b,#282c39 65%,#232d39); border-top: 1px solid var(--rim) }
+.stepper, .annotation { display: flex; align-items: center; gap: 7px }
+.annotation { grid-column: 3 }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 30px; border-radius: 8px; color: #e5e9f4; outline-offset: 1px; transition: background-color .15s, color .15s }
+.tool .icon { width: 17px; height: 17px; stroke-width: 2 }
 .stepper .tool, .annotation .tool { background-color: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff0a }
+.annotation .laser, .annotation .pen { padding-inline: 11px; font-size: 13px; font-weight: 540; white-space: nowrap }
+.tool kbd { font-family: inherit; font-size: 11.5px; opacity: .78; padding: 1px 5px; border-radius: 5px; background: #ffffff14; margin-left: 1px }
 .tool:not(:disabled):hover { background-color: #ffffff21 }
-.tool[aria-pressed=true]:not(.start) { color: white; background: #195ee0 }
-.pages { margin-left: 6px; font-variant-numeric: tabular-nums }
-.timer { gap: 0 }
-.start { color: #77ebd7 }
-.start .icon { width: 16px; height: 16px }
-.start[aria-pressed=false] .icon:nth-child(2), .start[aria-pressed=true] .icon:first-child { display: none }
-.clock { font-size: 20px; font-weight: 580; text-align: center; font-variant-numeric: tabular-nums; margin-inline: 3px }
-.reset { color: #c5cdda }
-.reset .icon { width: 16px; height: 16px }
+.tool[aria-pressed=true] { color: white; background: #195ee0 }
+.tool[aria-pressed=true] kbd { opacity: 1; background: #ffffff28 }
+.pages { margin-left: 5px; font-size: 13.5px; color: #d1d6e2; font-variant-numeric: tabular-nums }
 .laser { color: #ffb36d }
 .pen { color: #c8a4ff }
-.pen .icon { width: 20px; height: 20px }
-.caption { display: flex; justify-content: space-between; align-items: center; margin: 33px 2px 0; gap: 16px; color: #536079; font-size: 14px; letter-spacing: -.008em; line-height: 1.5 }
+.pen .icon { width: 18px; height: 18px }
+.caption { display: flex; justify-content: space-between; align-items: center; margin: 22px 2px 0; gap: 16px; color: #536079; font-size: 14px; letter-spacing: -.008em; line-height: 1.5 }
 .caption a, .text-link, .faq a { display: inline-flex; gap: 7px; align-items: center; font-weight: 550; color: #1249b5; white-space: nowrap }
 .caption a { padding: 7px 0 }
 .caption a:hover, .text-link:hover, .faq a:hover { text-decoration: underline; text-underline-offset: .25em }
 
-/* Only the current slide should size the grid row. Long notes scroll in place. */
-@media (min-width: 731px) {
-  .side { contain: size }
-  .side .stage { flex: none }
-}
-
 /* Introduction film. It stands in for the demo until someone asks for the demo, and fits the first screen. */
-.film { margin-inline: auto; width: min(820px, 83.5%, max(560px, (100vh - 510px) * 16 / 9)) }
 .player { position: relative; border-radius: 18px; overflow: hidden; background: #0d1226; box-shadow: 0 32px 60px -22px #0b194765, 0 14px 25px -13px #13192f47, 0 0 0 6px #ffffff59, 0 0 0 7px #ffffff70 }
 .player video { display: block; width: 100%; height: auto; aspect-ratio: 16/9 }
 .player button { position: absolute; inset: 0; width: 100% }
 .player button:focus-visible { outline-offset: -6px; border-radius: 18px }
 .player button .icon { position: absolute; left: 6.25%; top: 64%; width: 72px; height: 72px; padding: 22px 20px 22px 24px; border-radius: 50%; color: white; fill: currentColor; background: #1358ed; box-shadow: 0 10px 30px #0006; transition: transform .2s }
 .player button:hover .icon { transform: scale(1.07) }
-.caption .watch { margin-left: auto }
 
 /* Native app screenshots and questions */
 h2 { font-size: clamp(36px, 3.5vw, 49px); letter-spacing: -.04em; line-height: 1.1; font-weight: 660; text-wrap: balance }
@@ -217,23 +188,18 @@ footer .wordmark { color: var(--ink); font-size: 18px; gap: 6px }
 footer .icon { margin-right: 3px }
 
 @media (max-height: 820px) and (min-width: 921px) {
-  .film { width: min(820px, 83.5%, max(560px, (100vh - 450px) * 16 / 9)) }
-  .topbar { height: 74px }
-  .intro { padding-top: 34px; padding-bottom: 39px }
+  .film, .showcase { width: min(820px, 83.5%, max(560px, (100vh - 480px) * 16 / 9)) }
+  .topbar { height: 70px }
+  .intro { padding-top: 24px; padding-bottom: 26px }
   h1 { font-size: min(6.25vw, 76px) }
   :lang(ko) h1 { font-size: min(5.9vw,72px) }
-  .summary, :lang(ko) .summary { margin-top: 15px; font-size: 18px }
-  .actions { margin-top: 23px }
-  .requires { margin-top: 12px }
+  .summary, :lang(ko) .summary { margin-top: 14px; font-size: 18px }
+  .actions { margin-top: 21px }
+  .requires { margin-top: 11px }
 }
 @media (max-width: 1100px) {
-  .showcase { width: 88% }
   .features, .faq { grid-template-columns: 40% 55% }
   .choices p { font-size: 15px }
-  .notes { font-size: 13px; padding: 10px; line-height: 1.43 }
-  .switch { gap: 14px }
-  .switch button { gap: 4px }
-  .side { position: relative }
 }
 @media (max-width: 920px) {
   .wrap { width: 90% }
@@ -244,16 +210,10 @@ footer .icon { margin-right: 3px }
   .language { margin-left: 19px; padding-left: 20px }
   .intro { padding-top: 55px; padding-bottom: 48px }
   .summary, :lang(ko) .summary { font-size: 17px }
-  .showcase { width: 91% }
+  .film, .showcase { width: min(91%, 680px) }
   .console { --gap: 12px; border-radius: 14px }
-  .panes { grid-template-columns: 67% 33% }
-  .toolbar { height: 49px }
-  .clock { font-size: 18px }
-  .notes { font-size: 12px; padding: 7px 9px }
-  .switch { gap: 12px }
-  .note-label { margin-top: 0 }
+  .toolbar { height: 46px }
   .sky { padding-bottom: 75px }
-  .film { width: min(91%, 680px) }
   .features { grid-template-columns: 1fr; padding-bottom: 80px; gap: 32px }
   .features, .faq { max-width: 680px }
   .choices { margin-block: 15px 22px }
@@ -266,7 +226,6 @@ footer .icon { margin-right: 3px }
   .language { padding-left: 12px; margin-left: 12px }
   .topbar { font-size: 13px }
   .summary { max-width: 650px }
-  .switch .icon { display: none }
 }
 @media (max-width: 730px) {
   .topbar { height: 68px }
@@ -295,35 +254,21 @@ footer .icon { margin-right: 3px }
   .requires { margin-top: 13px; font-size: 12px }
   .aura { background: radial-gradient(ellipse 100% 30% at 85% 64%, #c4d4fd, transparent), radial-gradient(ellipse 110% 35% at 0 60%, #bfe3ff, transparent), linear-gradient(white 20%,#f4f8ff 40%,#fff) }
   .aura svg { height: 68%; transform: scaleX(1.7) }
-  .showcase { max-width: 565px; width: 92% }
-  .console { --gap: 10px; --label: 34px; box-shadow: 0 17px 34px -15px #0b194757, 0 0 0 4px #ffffff75; border-radius: 12px }
-  .titlebar { height: 36px; padding-inline: 13px }
+  .film, .showcase { max-width: 565px; width: 92% }
+  .console { --gap: 10px; box-shadow: 0 17px 34px -15px #0b194757, 0 0 0 4px #ffffff75; border-radius: 12px }
+  .titlebar { height: 34px; padding-inline: 13px }
   .lights { gap: 5px }
   .lights i { width: 9px; height: 9px }
   .filename { font-size: 12px }
-  .panes { display: block }
-  .current { padding: 0 var(--gap) var(--gap) }
-  .section-label, .switch button { font-size: 11.5px }
-  .side { display: grid; grid-template-columns: 45% 1fr; grid-template-rows: var(--label) auto; gap: 0 11px; padding: 0 var(--gap) var(--gap); background: #1b1f29; border: 0; border-top: 1px solid var(--rim) }
-  .side .stage { grid-row: 2; align-self: start }
-  .switch { gap: 12px; white-space: nowrap }
-  .switch .icon { display: none }
-  .note-label { height: var(--label) }
-  .note-label .icon { width: 12px }
-  .switch { justify-self: start }
-  .note-label { min-width: 0; gap: 4px }
-  .notes { height: 0; min-height: 100%; margin: 0; padding: 6px 8px; font-size: clamp(11px, 2.75vw, 13px); border-radius: 5px }
-  .toolbar { height: 46px }
-  .stepper, .annotation { gap: 4px }
-  .pages { display: none }
-  .tool { height: 33px; min-width: 32px; border-radius: 6px }
-  .clock { font-size: 16px; margin: 0 }
+  .toolbar { height: 44px }
+  .stepper, .annotation { gap: 5px }
+  .tool { height: 31px; min-width: 31px; border-radius: 6px }
   .tool .icon { width: 16px; height: 16px }
-  .caption { margin-top: 20px; flex-direction: column; gap: 2px; text-align: center; font-size: 13px }
+  .annotation .laser, .annotation .pen { padding-inline: 9px; font-size: 12px }
+  .tool kbd { display: none }
+  .caption { margin-top: 18px; flex-direction: column; gap: 2px; text-align: center; font-size: 13px }
   .caption .hint { min-height: 20px }
-  .film { max-width: 565px; width: 92% }
   .player { border-radius: 12px }
-  .caption .watch { margin-left: 0 }
   .player button .icon { width: 48px; height: 48px; padding: 14px 13px 14px 16px }
   .features, .faq { width: 88%; padding-block: 10px 70px; scroll-margin-top: 8px }
   .faq { padding-top: 56px }
@@ -334,6 +279,10 @@ footer .icon { margin-right: 3px }
   .closing p { font-size: 14px }
   footer { padding: 28px 0 36px; gap: 8px 24px; flex-wrap: wrap; justify-content: center; font-size: 13px }
   footer .wordmark { width: 100%; margin: 0; justify-content: center }
+}
+@media (max-width: 520px) {
+  .annotation .tool span { display: none }
+  .annotation .laser, .annotation .pen { padding-inline: 0 }
 }
 @media (max-width: 450px) {
   .topbar { width: 90% }
@@ -348,9 +297,7 @@ footer .icon { margin-right: 3px }
 @media (max-width: 375px) {
   .actions { gap: 5px }
   .button { padding-inline: 11px; gap: 6px; font-size: 13px }
-  .switch { gap: 7px }
-  .switch button { font-size: 10.5px }
-  .timer .tool, .annotation .tool { min-width: 26px }
+  .annotation .tool { min-width: 28px }
   .stepper .tool { min-width: 30px }
 }
 @media (max-width: 415px) {
@@ -362,7 +309,6 @@ footer .icon { margin-right: 3px }
   .wordmark { font-size: 18px }
   .language summary { gap: 4px }
   .hamburger { margin-left: 3px }
-  .switch button { font-size: 10px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

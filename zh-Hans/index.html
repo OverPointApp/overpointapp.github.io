@@ -67,55 +67,32 @@
         <p class="requires"><a href="../releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 或更高版本</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="体验演讲者视图">
+      <section class="showcase" id="demo" aria-label="体验幻灯片放映">
         <div class="console" tabindex="0" role="group" aria-label="用左右方向键切换步骤">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="filename">Sample.html</div>
+            <div class="filename">OverPoint.ophtml</div>
             <a class="tool open" href="../examples/Sample.zh-Hans.html" target="_blank" rel="noopener" title="在新标签页中打开幻灯片" aria-label="在新标签页中打开幻灯片"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
-          <div class="panes">
-            <div class="current">
-              <div class="section-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#slide"></use></svg>当前幻灯片<span class="count" aria-live="polite">1 / 12</span></div>
-              <div class="stage">
-                <iframe src="../examples/Sample.zh-Hans.html" title="当前幻灯片。使用方向键切换步骤。" id="current"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="side">
-              <div class="switch" role="group" aria-label="预览">
-                <button class="next-mode" type="button" aria-pressed="true"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg>下一步</button>
-                <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>观众屏幕</button>
-              </div>
-              <div class="stage" aria-hidden="true" inert>
-                <iframe src="../examples/Sample.zh-Hans.html#2" title="预览" id="preview" tabindex="-1"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-                <span class="end" hidden>放映结束</span>
-              </div>
-              <div class="section-label note-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#notes"></use></svg>演讲者备注</div>
-              <p class="notes">今天我们来看看，怎样和 AI 一起制作演示文稿。</p>
-            </div>
+          <div class="stage">
+            <iframe src="../examples/Sample.zh-Hans.html" title="幻灯片放映。使用方向键切换步骤。" id="current"></iframe>
+            <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
             <div class="stepper">
               <button class="tool back" type="button" aria-label="上一步" title="上一步" disabled><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#left"></use></svg></button>
               <button class="tool forward" type="button" aria-label="下一步" title="下一步"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg></button>
-              <span class="pages" aria-hidden="true">1 / 12</span>
-            </div>
-            <div class="timer">
-              <button type="button" class="tool start" aria-pressed="false" aria-label="启动或暂停计时器" title="启动或暂停计时器"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pause"></use></svg></button>
-              <span class="clock" role="timer">00:00</span>
-              <button class="tool reset" type="button" aria-label="重置计时器" title="重置计时器"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#reset"></use></svg></button>
+              <span class="pages" aria-live="polite">1 / 12</span>
             </div>
             <div class="annotation">
-              <button class="tool laser" type="button" aria-pressed="false" title="激光笔" aria-label="激光笔"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg></button>
-              <button class="tool pen" type="button" aria-pressed="false" title="在幻灯片上绘制" aria-label="在幻灯片上绘制"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg></button>
+              <button class="tool laser" type="button" aria-pressed="false" title="激光笔 (⌘L)" aria-label="激光笔"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg><span>激光笔</span></button>
+              <button class="tool pen" type="button" aria-pressed="false" title="在幻灯片上绘制 (⌘P)" aria-label="在幻灯片上绘制"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg><span>画笔</span><kbd>⌘P</kbd></button>
               <button class="tool clear" type="button" title="清除标注" aria-label="清除标注" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#close"></use></svg></button>
             </div>
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="拖动滑块改变咖啡价格，看看两块屏幕如何同步。" aria-live="polite">使用方向键逐步浏览幻灯片。</span>
+          <span class="hint" data-price="拖动滑块改变咖啡价格，实时查看客流与营收的变化。" aria-live="polite">使用方向键逐步浏览幻灯片。</span>
           <a href="../examples/Sample.zh-Hans.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>下载示例</a>
         </div>
         <noscript><a href="../examples/Sample.zh-Hans.html">打开示例</a></noscript>

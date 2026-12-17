@@ -67,55 +67,32 @@
         <p class="requires"><a href="../releases/0.2.2/">v0.2.2</a> <span>·</span> Apple silicon <span>·</span> macOS 13 oder neuer</p>
       </section>
 
-      <section class="showcase" id="demo" aria-label="Interaktive Referentenansicht">
+      <section class="showcase" id="demo" aria-label="Interaktive Folienansicht">
         <div class="console" tabindex="0" role="group" aria-label="Mit den Pfeiltasten nach links und rechts durch die Schritte navigieren">
           <div class="titlebar">
             <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="filename">Sample.html</div>
+            <div class="filename">OverPoint.ophtml</div>
             <a class="tool open" href="../examples/Sample.de.html" target="_blank" rel="noopener" title="Folien in einem neuen Tab öffnen" aria-label="Folien in einem neuen Tab öffnen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#expand"></use></svg></a>
           </div>
-          <div class="panes">
-            <div class="current">
-              <div class="section-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#slide"></use></svg>Aktuelle Folie<span class="count" aria-live="polite">1 / 12</span></div>
-              <div class="stage">
-                <iframe src="../examples/Sample.de.html" title="Aktuelle Folie. Mit den Pfeiltasten navigieren." id="current"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="side">
-              <div class="switch" role="group" aria-label="Vorschau">
-                <button class="next-mode" type="button" aria-pressed="true"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg>Weiter</button>
-                <button class="mirror-mode" type="button" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#display"></use></svg>Publikum</button>
-              </div>
-              <div class="stage" aria-hidden="true" inert>
-                <iframe src="../examples/Sample.de.html#2" title="Vorschau" id="preview" tabindex="-1"></iframe>
-                <canvas class="drawing" aria-hidden="true"></canvas>
-                <span class="end" hidden>Ende der Präsentation</span>
-              </div>
-              <div class="section-label note-label"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#notes"></use></svg>Notizen</div>
-              <p class="notes">Heute zeige ich, wie wir gemeinsam mit KI eine Präsentation erstellen.</p>
-            </div>
+          <div class="stage">
+            <iframe src="../examples/Sample.de.html" title="Folienansicht. Mit den Pfeiltasten navigieren." id="current"></iframe>
+            <canvas class="drawing" aria-hidden="true"></canvas>
           </div>
           <div class="toolbar">
             <div class="stepper">
               <button class="tool back" type="button" aria-label="Vorheriger Schritt" title="Vorheriger Schritt" disabled><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#left"></use></svg></button>
               <button class="tool forward" type="button" aria-label="Nächster Schritt" title="Nächster Schritt"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#right"></use></svg></button>
-              <span class="pages" aria-hidden="true">1 / 12</span>
-            </div>
-            <div class="timer">
-              <button type="button" class="tool start" aria-pressed="false" aria-label="Timer starten oder anhalten" title="Timer starten oder anhalten"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pause"></use></svg></button>
-              <span class="clock" role="timer">00:00</span>
-              <button class="tool reset" type="button" aria-label="Timer zurücksetzen" title="Timer zurücksetzen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#reset"></use></svg></button>
+              <span class="pages" aria-live="polite">1 / 12</span>
             </div>
             <div class="annotation">
-              <button class="tool laser" type="button" aria-pressed="false" title="Laserpointer" aria-label="Laserpointer"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg></button>
-              <button class="tool pen" type="button" aria-pressed="false" title="Auf die Folie zeichnen" aria-label="Auf die Folie zeichnen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg></button>
+              <button class="tool laser" type="button" aria-pressed="false" title="Laserpointer (⌘L)" aria-label="Laserpointer"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pointer"></use></svg><span>Laserpointer</span></button>
+              <button class="tool pen" type="button" aria-pressed="false" title="Auf die Folie zeichnen (⌘P)" aria-label="Auf die Folie zeichnen"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#pen"></use></svg><span>Stift</span><kbd>⌘P</kbd></button>
               <button class="tool clear" type="button" title="Zeichnungen löschen" aria-label="Zeichnungen löschen" hidden><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#close"></use></svg></button>
             </div>
           </div>
         </div>
         <div class="caption">
-          <span class="hint" data-price="Ändere den Kaffeepreis mit dem Regler und vergleiche beide Bildschirme." aria-live="polite">Mit den Pfeiltasten geht es Schritt für Schritt weiter.</span>
+          <span class="hint" data-price="Ändere den Kaffeepreis mit dem Regler und sieh die Wirkung live." aria-live="polite">Mit den Pfeiltasten geht es Schritt für Schritt weiter.</span>
           <a href="../examples/Sample.de.html" download="Sample.html"><svg aria-hidden="true" class="icon"><use href="../assets/icons.svg#down"></use></svg>Beispiel laden</a>
         </div>
         <noscript><a href="../examples/Sample.de.html">Beispiel öffnen</a></noscript>

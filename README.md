@@ -14,7 +14,7 @@ The root page uses the browser’s primary locale. For example, `fr-CA` opens `/
 
 ## Live demo
 
-Each page opens its own [standalone HTML deck](docs/html-format.md) in both preview frames. The same file opens in a new tab and downloads as `Sample.html`.
+Each page shows its own [standalone HTML deck](docs/html-format.md) in a single slide-show window (`OverPoint.ophtml`) with step navigation, a laser pointer (`⌘L`), and a drawing pen (`⌘P`). The same file opens in a new tab and downloads as `Sample.html`.
 
 | Language | Page | Deck |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Each page opens its own [standalone HTML deck](docs/html-format.md) in both prev
 | Français | [/fr/](fr/index.html) | [Sample.fr.html](examples/Sample.fr.html) |
 | Deutsch | [/de/](de/index.html) | [Sample.de.html](examples/Sample.de.html) |
 
-The main frame controls the slide and step. The other frame shows the next reveal or mirrors the current view. The demo button jumps to the coffee price slider.
+On pages without an introduction film, the demo button jumps to the coffee price slider.
 
 ## Editing
 
@@ -35,7 +35,7 @@ The main frame controls the slide and step. The other frame shows the next revea
 - The user guide and the HTML slide format sources are in `docs/`, each in English and Korean, with the pictures they use. Edit both languages together, then run `python3 scripts/build-docs.py` to regenerate the web pages under `guide/`, `html-format/`, `releases/`, and `ko/`. Run `python3 scripts/build-docs.py --check` to verify that generated pages and internal links are up to date.
 - Maintain the six `Sample*.html` files in the app’s `Examples/` directory. Copy them into `examples/` when updating the demo between releases. Keep the slide IDs, step counts and `OverPointDeck` methods consistent across languages.
 - Social previews in `assets/sample-<language>.jpg` are 1200 × 675 captures of each cover with reduced motion enabled.
-- Only the Korean page has the introduction film, because its captions are in Korean. The film is `assets/film-ko.mp4` and its cover is `assets/film-ko.jpg`. It takes the demo’s place until a visitor presses the demo button, and the demo frames load only then.
+- Only the Korean page has the introduction film, because its captions are in Korean. The film is `assets/film-ko.mp4` and its cover is `assets/film-ko.jpg`. It shares the same width as the slide-show demo and stands in for it until a visitor presses the demo button, which then switches to playing the film again; the demo frame loads only when opened.
 
 ## Before publishing
 
