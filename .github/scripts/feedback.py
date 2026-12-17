@@ -45,6 +45,7 @@ def queue_token():
 
 def clean(value):
     # Keep user-supplied text inert, including mentions, closing references and bidi overrides.
+    value = value.encode("utf-8", "replace").decode("utf-8")
     value = re.sub(r"[\x00-\x08\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]", "", value)
     return re.sub(r"#(?=[0-9])", "＃", value.replace("@", "＠"))
 
@@ -89,7 +90,7 @@ def publish(token, items, acknowledge):
             raise RuntimeError("Issue creation could not be verified")
         # One authorized production submission, limited to its exact contents.
         test = hashlib.sha256(json.dumps(item["report"], sort_keys=True).encode()).hexdigest()
-        if test == "af07c86cf16c358a043fac9d56ec83caa6c0ec337bbb8abd5e925d3f848d45ed":
+        if item["id"] == "bbacc00d-d151-45ee-b5da-340dd1920fdb" and test == "af07c86cf16c358a043fac9d56ec83caa6c0ec337bbb8abd5e925d3f848d45ed":
             closed = request(ISSUES + "/" + str(result["number"]), token, {"state": "closed"}, "PATCH")
             if closed["state"] != "closed":
                 raise RuntimeError("Could not verify closure")

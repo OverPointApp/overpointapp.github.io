@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/feedback.yml'
-      - '.github/scripts/feedback.py'
+      - '.github/scripts/*.py'
 
 permissions:
   contents: read
@@ -29,6 +29,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
+      - name: Check formatting and delivery safeguards
+        if: github.event_name == 'push'
+        run: python3 .github/scripts/test_feedback.py
       - name: Publish pending reports
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
