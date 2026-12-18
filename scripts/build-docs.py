@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Builds static web pages for OverPoint documentation, feedback and release notes.
+"""Builds static web pages and sitemap for OverPoint documentation, feedback and release notes.
 
 Reads the localized Markdown sources in docs/ and releases/ across six
 languages (en, ko, ja, zh-Hans, fr, de) and writes styled, self-contained HTML
 pages under guide/, ophtml/, support/, releases/ and each language directory,
-plus redirect pages at html-format/ and ko/html-format/. Needs only the Python
-standard library.
+redirect pages at html-format/ and ko/html-format/, 404.html, and sitemap.xml.
+Needs only the Python standard library.
 
     python3 scripts/build-docs.py          build all pages and validate links
     python3 scripts/build-docs.py --check  verify generated pages are up to date
@@ -68,7 +68,11 @@ STRINGS = {
         "toc_heading": "On this page",
         "lang_name": "English",
         "lang_label": "Language · English",
+        "og_locale": "en_US",
         "og_image": "assets/sample-en.jpg",
+        "og_alt": "The OverPoint cover with a ring of blue and white blocks and an orange ball",
+        "not_found_title": "Page not found",
+        "not_found_lead": "The page you’re looking for may have moved or doesn’t exist.",
         "menu": "Menu",
         "contact": "Contact",
         "enlarge": "Enlarge screenshot",
@@ -104,7 +108,11 @@ STRINGS = {
         "toc_heading": "이 페이지의 목차",
         "lang_name": "한국어",
         "lang_label": "언어 · 한국어",
+        "og_locale": "ko_KR",
         "og_image": "assets/sample-ko.jpg",
+        "og_alt": "파란색과 흰색 블록으로 된 고리와 주황색 공이 있는 OverPoint 표지",
+        "not_found_title": "페이지를 찾을 수 없습니다",
+        "not_found_lead": "요청하신 페이지의 주소가 바뀌었거나 존재하지 않습니다.",
         "menu": "메뉴",
         "contact": "문의",
         "enlarge": "스크린샷 확대",
@@ -140,7 +148,11 @@ STRINGS = {
         "toc_heading": "このページの目次",
         "lang_name": "日本語",
         "lang_label": "言語 · 日本語",
+        "og_locale": "ja_JP",
         "og_image": "assets/sample-ja.jpg",
+        "og_alt": "青と白のブロックでできたリングとオレンジのボールが描かれたOverPointの表紙",
+        "not_found_title": "ページが見つかりません",
+        "not_found_lead": "お探しのページは移動したか、存在しない可能性があります。",
         "menu": "メニュー",
         "contact": "お問い合わせ",
         "enlarge": "スクリーンショットを拡大",
@@ -176,7 +188,11 @@ STRINGS = {
         "toc_heading": "本页目录",
         "lang_name": "简体中文",
         "lang_label": "语言 · 简体中文",
+        "og_locale": "zh_CN",
         "og_image": "assets/sample-zh-Hans.jpg",
+        "og_alt": "带有蓝白方块圆环和橙色小球的 OverPoint 封面",
+        "not_found_title": "找不到页面",
+        "not_found_lead": "你访问的页面可能已移动或不存在。",
         "menu": "菜单",
         "contact": "联系",
         "enlarge": "放大截图",
@@ -212,7 +228,11 @@ STRINGS = {
         "toc_heading": "Sur cette page",
         "lang_name": "Français",
         "lang_label": "Langue · Français",
+        "og_locale": "fr_FR",
         "og_image": "assets/sample-fr.jpg",
+        "og_alt": "Couverture d’OverPoint avec un anneau de blocs bleus et blancs et une boule orange",
+        "not_found_title": "Page introuvable",
+        "not_found_lead": "La page que vous cherchez a peut-être été déplacée ou n’existe pas.",
         "menu": "Menu",
         "contact": "Contact",
         "enlarge": "Agrandir la capture",
@@ -248,7 +268,11 @@ STRINGS = {
         "toc_heading": "Auf dieser Seite",
         "lang_name": "Deutsch",
         "lang_label": "Sprache · Deutsch",
+        "og_locale": "de_DE",
         "og_image": "assets/sample-de.jpg",
+        "og_alt": "Das OverPoint-Titelbild mit einem Ring aus blauen und weißen Blöcken und einer orangen Kugel",
+        "not_found_title": "Seite nicht gefunden",
+        "not_found_lead": "Die gesuchte Seite wurde möglicherweise verschoben oder existiert nicht.",
         "menu": "Menü",
         "contact": "Kontakt",
         "enlarge": "Bildschirmfoto vergrößern",
@@ -1053,6 +1077,53 @@ def render_page(
       </article>
     </div>"""
 
+    og_type = "website" if active_section == "support" or page_subpath == "releases/" else "article"
+    breadcrumb_items = []
+    for pos, (label, target) in enumerate(crumbs, 1):
+        if target is None:
+            item_url = canonical
+        else:
+            clean_t = target.strip("/")
+            item_url = f"{SITE_ORIGIN}/{clean_t}/" if clean_t else f"{SITE_ORIGIN}/"
+        breadcrumb_items.append({
+            "@type": "ListItem",
+            "position": pos,
+            "name": label,
+            "item": item_url,
+        })
+    ld_graph = [{
+        "@type": "BreadcrumbList",
+        "itemListElement": breadcrumb_items,
+    }]
+    if og_type == "article":
+        ld_graph.append({
+            "@type": "TechArticle",
+            "headline": h1_title,
+            "description": description,
+            "url": canonical,
+            "inLanguage": lang,
+            "image": f"{SITE_ORIGIN}/{s['og_image']}",
+            "author": {
+                "@type": "Organization",
+                "name": "OverPoint",
+                "url": f"{SITE_ORIGIN}/",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "OverPoint",
+                "url": f"{SITE_ORIGIN}/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{SITE_ORIGIN}/assets/overpoint.png",
+                },
+            },
+        })
+    json_ld = json.dumps(
+        {"@context": "https://schema.org", "@graph": ld_graph},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1062,11 +1133,19 @@ def render_page(
   <meta name="description" content="{escape(description, quote=True)}">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{escape(canonical, quote=True)}">
+  <meta property="og:site_name" content="OverPoint">
+  <meta property="og:locale" content="{s["og_locale"]}">
   <meta property="og:title" content="{escape(page_title, quote=True)}">
   <meta property="og:description" content="{escape(description, quote=True)}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:url" content="{escape(canonical, quote=True)}">
   <meta property="og:image" content="{SITE_ORIGIN}/{s["og_image"]}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="{escape(s["og_alt"], quote=True)}">
+  <meta name="twitter:card" content="summary_large_image">
 {hreflang_links}
+  <script type="application/ld+json">{json_ld}</script>
   <link rel="icon" href="{escape(favicon, quote=True)}">
   <link rel="apple-touch-icon" href="{escape(apple_icon, quote=True)}">
   <link rel="stylesheet" href="{escape(site_css, quote=True)}">
@@ -1136,6 +1215,166 @@ def render_redirect(lang, target_rel, canonical_url, title, fragment_map):
 </head>
 <body>
   <p><a href="{escape(target_rel, quote=True)}">{escape(label, quote=False)}</a></p>
+</body>
+</html>
+"""
+
+
+def render_sitemap(versions):
+    """Generates an XML sitemap with xhtml:link hreflang clusters for all canonical pages."""
+    subpaths = [
+        "",
+        "guide/",
+        "ophtml/",
+        "releases/",
+        *[f"releases/{ver}/" for ver in versions],
+        "support/",
+    ]
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for sub in subpaths:
+        cluster = {lg: f"{SITE_ORIGIN}/{lang_prefix(lg)}{sub}" for lg in LANGUAGES}
+        alt_lines = [
+            f'    <xhtml:link rel="alternate" hreflang="{lg}" href="{escape(cluster[lg], quote=True)}" />'
+            for lg in LANGUAGES
+        ]
+        alt_lines.append(
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{escape(cluster["en"], quote=True)}" />'
+        )
+        for lg in LANGUAGES:
+            lines.append("  <url>")
+            lines.append(f'    <loc>{escape(cluster[lg], quote=False)}</loc>')
+            lines.extend(alt_lines)
+            lines.append("  </url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def render_404(latest_version):
+    """Generates a root-relative custom 404 page (noindex) with client-side localization."""
+    s = STRINGS["en"]
+    latest_rel = f"releases/{latest_version}/" if latest_version else "releases/"
+    i18n = {
+        lg: {
+            "title": f'{STRINGS[lg]["not_found_title"]} — OverPoint',
+            "heading": STRINGS[lg]["not_found_title"],
+            "lead": STRINGS[lg]["not_found_lead"],
+            "home": STRINGS[lg]["home"],
+            "guide": STRINGS[lg]["guide"],
+            "ophtml": STRINGS[lg]["ophtml"],
+            "homeHref": "/?lang=en" if lg == "en" else f"/{lg}/",
+            "guideHref": f"/{lang_prefix(lg)}guide/",
+            "ophtmlHref": f"/{lang_prefix(lg)}ophtml/",
+        }
+        for lg in LANGUAGES
+    }
+    i18n_json = json.dumps(i18n, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    cur_attr = ' aria-current="page"'
+    lang_menu_items = "\n".join(
+        f'          <a href="{"/?lang=en" if lg == "en" else f"/{lg}/"}" hreflang="{lg}" lang="{lg}"'
+        f'{cur_attr if lg == "en" else ""}>{escape(STRINGS[lg]["lang_name"], quote=False)}</a>'
+        for lg in LANGUAGES
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(s["not_found_title"], quote=False)} — OverPoint</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/overpoint.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">{escape(s["skip"], quote=False)}</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="/?lang=en" class="wordmark" data-404-home-link><img src="/assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="{escape(s["nav_label"], quote=True)}">
+        <a href="/?lang=en#features">{escape(s["features"], quote=False)}</a>
+        <a href="/guide/" data-404-guide-link>{escape(s["guide"], quote=False)}</a>
+        <a href="/{latest_rel}">{escape(s["releases"], quote=False)}</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="{escape(s["lang_label"], quote=True)}"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#globe"></use></svg>{escape(s["lang_name"], quote=False)}</summary>
+        <div>
+{lang_menu_items}
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="{escape(s["menu"], quote=True)}" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="/?lang=en" data-404-home-crumb>{escape(s["home"], quote=False)}</a><span class="sep" aria-hidden="true">/</span><span>404</span></div>
+        <h1 id="not-found-heading">{escape(s["not_found_title"], quote=False)}</h1>
+        <p class="doc-lead" id="not-found-lead">{escape(s["not_found_lead"], quote=False)}</p>
+        <div class="doc-banner-actions">
+          <a class="button primary" href="/?lang=en" id="not-found-home">{escape(s["home"], quote=False)}</a>
+          <a class="button secondary" href="/guide/" id="not-found-guide">{escape(s["guide"], quote=False)}</a>
+          <a class="button secondary" href="/ophtml/" id="not-found-ophtml">{escape(s["ophtml"], quote=False)}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="/?lang=en" data-404-home-footer><img src="/assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="/guide/" data-404-guide-footer>{escape(s["guide"], quote=False)}</a>
+      <a href="/releases/">{escape(s["releases"], quote=False)}</a>
+      <a href="/support/">{escape(SUPPORT["en"]["link"])}</a>
+      <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
+    </footer>
+  </div>
+  <script>
+    (() => {{
+      const copy = {i18n_json};
+      const seg = location.pathname.split("/").filter(Boolean)[0];
+      let lang = copy[seg] ? seg : "";
+      if (!lang) {{
+        const locales = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+        for (const tag of locales) {{
+          try {{
+            const loc = new Intl.Locale(tag);
+            const code = loc.language === "zh" ? `zh-${{loc.maximize().script}}` : loc.language;
+            if (copy[code]) {{ lang = code; break; }}
+          }} catch {{}}
+        }}
+      }}
+      const t = copy[lang];
+      if (!t || lang === "en") return;
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.getElementById("not-found-heading").textContent = t.heading;
+      document.getElementById("not-found-lead").textContent = t.lead;
+      const homeBtn = document.getElementById("not-found-home");
+      homeBtn.textContent = t.home;
+      homeBtn.href = t.homeHref;
+      const guideBtn = document.getElementById("not-found-guide");
+      guideBtn.textContent = t.guide;
+      guideBtn.href = t.guideHref;
+      const ophtmlBtn = document.getElementById("not-found-ophtml");
+      ophtmlBtn.textContent = t.ophtml;
+      ophtmlBtn.href = t.ophtmlHref;
+      for (const el of document.querySelectorAll("[data-404-home-link],[data-404-home-footer]")) el.href = t.homeHref;
+      const crumb = document.querySelector("[data-404-home-crumb]");
+      crumb.textContent = t.home;
+      crumb.href = t.homeHref;
+      for (const el of document.querySelectorAll("[data-404-guide-link],[data-404-guide-footer]")) {{
+        el.textContent = t.guide;
+        el.href = t.guideHref;
+      }}
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -1362,6 +1601,8 @@ def build_all():
             include_dialog=False,
         )
 
+    outputs[pathlib.Path("404.html")] = render_404(latest)
+    outputs[pathlib.Path("sitemap.xml")] = render_sitemap(versions)
     return outputs
 
 
@@ -1370,6 +1611,10 @@ class PageInspector(HTMLParser):
         super().__init__()
         self.ids = set()
         self.refs = []
+        self.noindex = False
+        self.json_ld = []
+        self._in_ld = False
+        self._ld_buf = []
 
     def handle_starttag(self, tag, attrs):
         attr_map = dict(attrs)
@@ -1378,12 +1623,28 @@ class PageInspector(HTMLParser):
         for key in ("href", "src", "poster"):
             if key in attr_map and attr_map[key]:
                 self.refs.append((tag, key, attr_map[key]))
-        if tag == "meta" and attr_map.get("property") == "og:image" and attr_map.get("content"):
-            self.refs.append((tag, "content", attr_map["content"]))
+        if tag == "meta":
+            if attr_map.get("property") == "og:image" and attr_map.get("content"):
+                self.refs.append((tag, "content", attr_map["content"]))
+            if attr_map.get("name") == "robots" and "noindex" in (attr_map.get("content") or "").lower():
+                self.noindex = True
+        if tag == "script" and (attr_map.get("type") or "").lower() == "application/ld+json":
+            self._in_ld = True
+            self._ld_buf = []
+
+    def handle_data(self, data):
+        if self._in_ld:
+            self._ld_buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._in_ld:
+            self.json_ld.append("".join(self._ld_buf))
+            self._in_ld = False
+            self._ld_buf = []
 
 
 def validate_site(generated_paths):
-    """Validates internal links, heading/example fragments, posters, SVG icons, and canonical URLs."""
+    """Validates internal links, heading/example fragments, posters, SVG icons, JSON-LD, robots.txt, and sitemap.xml."""
     home_pages = [
         ROOT / "index.html",
         ROOT / "ko" / "index.html",
@@ -1392,7 +1653,8 @@ def validate_site(generated_paths):
         ROOT / "fr" / "index.html",
         ROOT / "de" / "index.html",
     ]
-    pages_to_check = [p for p in home_pages if p.is_file()] + [ROOT / p for p in generated_paths]
+    html_generated = [ROOT / p for p in generated_paths if p.suffix == ".html"]
+    pages_to_check = [p for p in home_pages if p.is_file()] + html_generated
     example_pages = sorted((ROOT / "examples").glob("*.html")) if (ROOT / "examples").is_dir() else []
     parsed_pages = {}
     example_ids = {}
@@ -1411,6 +1673,11 @@ def validate_site(generated_paths):
         inspector = PageInspector()
         inspector.feed(path.read_text(encoding="utf-8"))
         parsed_pages[path.resolve()] = inspector
+        for idx, raw_ld in enumerate(inspector.json_ld, 1):
+            try:
+                json.loads(raw_ld)
+            except ValueError as exc:
+                errors.append(f"{path.relative_to(ROOT)}: invalid JSON-LD block #{idx}: {exc}")
 
     for ex in example_pages:
         inspector = PageInspector()
@@ -1442,6 +1709,9 @@ def validate_site(generated_paths):
             base = unquote(parsed.path)
             if not base:
                 target_file = path
+            elif base.startswith("/"):
+                candidate = (ROOT / base.lstrip("/")).resolve()
+                target_file = candidate / "index.html" if candidate.is_dir() else candidate
             else:
                 candidate = (page_dir / base).resolve()
                 if candidate.is_dir():
@@ -1461,6 +1731,39 @@ def validate_site(generated_paths):
             elif frag and target_file in example_ids:
                 if not frag.isdigit() and frag not in example_ids[target_file]:
                     errors.append(f"{rel_page}: broken example fragment #{frag} in {raw}")
+
+    robots_path = ROOT / "robots.txt"
+    if not robots_path.is_file():
+        errors.append("Missing robots.txt")
+    elif f"Sitemap: {SITE_ORIGIN}/sitemap.xml" not in robots_path.read_text(encoding="utf-8"):
+        errors.append("robots.txt: missing Sitemap declaration")
+
+    sitemap_path = ROOT / "sitemap.xml"
+    if not sitemap_path.is_file():
+        errors.append("Missing sitemap.xml")
+    else:
+        try:
+            sm_root = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+            ns = {
+                "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                "xhtml": "http://www.w3.org/1999/xhtml",
+            }
+            locs = [el.text or "" for el in sm_root.findall("sm:url/sm:loc", ns)]
+            if not locs:
+                errors.append("sitemap.xml: contains 0 <loc> entries")
+            for loc in locs:
+                if not (loc == f"{SITE_ORIGIN}/" or loc.startswith(SITE_ORIGIN + "/")):
+                    errors.append(f"sitemap.xml: unexpected origin in <loc> {loc}")
+                    continue
+                rel = unquote(urlsplit(loc).path).lstrip("/")
+                candidate = (ROOT / rel).resolve() if rel else ROOT.resolve()
+                target_file = candidate / "index.html" if candidate.is_dir() else candidate
+                if not target_file.is_file():
+                    errors.append(f"sitemap.xml: missing page for {loc}")
+                elif target_file in parsed_pages and parsed_pages[target_file].noindex:
+                    errors.append(f"sitemap.xml: includes noindex page {loc}")
+        except ET.ParseError as exc:
+            errors.append(f"sitemap.xml: XML parse error: {exc}")
 
     return errors
 

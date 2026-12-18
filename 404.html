@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — OverPoint</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/overpoint.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="/?lang=en" class="wordmark" data-404-home-link><img src="/assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/?lang=en#features">Create with AI</a>
+        <a href="/guide/" data-404-guide-link>User guide</a>
+        <a href="/releases/0.2.3/">Release notes</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Language · English"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#globe"></use></svg>English</summary>
+        <div>
+          <a href="/?lang=en" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+          <a href="/zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="/?lang=en" data-404-home-crumb>Home</a><span class="sep" aria-hidden="true">/</span><span>404</span></div>
+        <h1 id="not-found-heading">Page not found</h1>
+        <p class="doc-lead" id="not-found-lead">The page you’re looking for may have moved or doesn’t exist.</p>
+        <div class="doc-banner-actions">
+          <a class="button primary" href="/?lang=en" id="not-found-home">Home</a>
+          <a class="button secondary" href="/guide/" id="not-found-guide">User guide</a>
+          <a class="button secondary" href="/ophtml/" id="not-found-ophtml">OPHTML format</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="/?lang=en" data-404-home-footer><img src="/assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="/guide/" data-404-guide-footer>User guide</a>
+      <a href="/releases/">Release notes</a>
+      <a href="/support/">Issues and suggestions</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"></use></svg><span>Contact</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const copy = {"en":{"title":"Page not found — OverPoint","heading":"Page not found","lead":"The page you’re looking for may have moved or doesn’t exist.","home":"Home","guide":"User guide","ophtml":"OPHTML format","homeHref":"/?lang=en","guideHref":"/guide/","ophtmlHref":"/ophtml/"},"ko":{"title":"페이지를 찾을 수 없습니다 — OverPoint","heading":"페이지를 찾을 수 없습니다","lead":"요청하신 페이지의 주소가 바뀌었거나 존재하지 않습니다.","home":"홈","guide":"사용 설명서","ophtml":"OPHTML 규격","homeHref":"/ko/","guideHref":"/ko/guide/","ophtmlHref":"/ko/ophtml/"},"ja":{"title":"ページが見つかりません — OverPoint","heading":"ページが見つかりません","lead":"お探しのページは移動したか、存在しない可能性があります。","home":"ホーム","guide":"ユーザーガイド","ophtml":"OPHTML仕様","homeHref":"/ja/","guideHref":"/ja/guide/","ophtmlHref":"/ja/ophtml/"},"zh-Hans":{"title":"找不到页面 — OverPoint","heading":"找不到页面","lead":"你访问的页面可能已移动或不存在。","home":"首页","guide":"使用指南","ophtml":"OPHTML 规范","homeHref":"/zh-Hans/","guideHref":"/zh-Hans/guide/","ophtmlHref":"/zh-Hans/ophtml/"},"fr":{"title":"Page introuvable — OverPoint","heading":"Page introuvable","lead":"La page que vous cherchez a peut-être été déplacée ou n’existe pas.","home":"Accueil","guide":"Guide","ophtml":"Format OPHTML","homeHref":"/fr/","guideHref":"/fr/guide/","ophtmlHref":"/fr/ophtml/"},"de":{"title":"Seite nicht gefunden — OverPoint","heading":"Seite nicht gefunden","lead":"Die gesuchte Seite wurde möglicherweise verschoben oder existiert nicht.","home":"Startseite","guide":"Anleitung","ophtml":"OPHTML-Format","homeHref":"/de/","guideHref":"/de/guide/","ophtmlHref":"/de/ophtml/"}};
+      const seg = location.pathname.split("/").filter(Boolean)[0];
+      let lang = copy[seg] ? seg : "";
+      if (!lang) {
+        const locales = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+        for (const tag of locales) {
+          try {
+            const loc = new Intl.Locale(tag);
+            const code = loc.language === "zh" ? `zh-${loc.maximize().script}` : loc.language;
+            if (copy[code]) { lang = code; break; }
+          } catch {}
+        }
+      }
+      const t = copy[lang];
+      if (!t || lang === "en") return;
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.getElementById("not-found-heading").textContent = t.heading;
+      document.getElementById("not-found-lead").textContent = t.lead;
+      const homeBtn = document.getElementById("not-found-home");
+      homeBtn.textContent = t.home;
+      homeBtn.href = t.homeHref;
+      const guideBtn = document.getElementById("not-found-guide");
+      guideBtn.textContent = t.guide;
+      guideBtn.href = t.guideHref;
+      const ophtmlBtn = document.getElementById("not-found-ophtml");
+      ophtmlBtn.textContent = t.ophtml;
+      ophtmlBtn.href = t.ophtmlHref;
+      for (const el of document.querySelectorAll("[data-404-home-link],[data-404-home-footer]")) el.href = t.homeHref;
+      const crumb = document.querySelector("[data-404-home-crumb]");
+      crumb.textContent = t.home;
+      crumb.href = t.homeHref;
+      for (const el of document.querySelectorAll("[data-404-guide-link],[data-404-guide-footer]")) {
+        el.textContent = t.guide;
+        el.href = t.guideHref;
+      }
+    })();
+  </script>
+</body>
+</html>
