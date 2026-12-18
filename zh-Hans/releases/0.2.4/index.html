@@ -10,14 +10,14 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OverPoint 0.2.4 — 发行说明 — OverPoint</title>
-  <meta name="description" content="本次更新全面强化了编辑、导出、演示稳定性、智能体工作流以及应用安全性。">
+  <meta name="description" content="全面提升了编辑、导出、演示与 AI 智能体使用的稳定性与安全性。">
   <meta name="keywords" content="OverPoint, AI 演示文稿, AI 幻灯片, AI PPT, 自动制作幻灯片, 自动生成幻灯片, PowerPoint, PPT 自动生成, HTML 幻灯片, HTML 演示文稿, 幻灯片, 演示文稿, AI">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://overpoint.app/zh-Hans/releases/0.2.4/">
   <meta property="og:site_name" content="OverPoint">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="OverPoint 0.2.4 — 发行说明 — OverPoint">
-  <meta property="og:description" content="本次更新全面强化了编辑、导出、演示稳定性、智能体工作流以及应用安全性。">
+  <meta property="og:description" content="全面提升了编辑、导出、演示与 AI 智能体使用的稳定性与安全性。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://overpoint.app/zh-Hans/releases/0.2.4/">
   <meta property="og:image" content="https://overpoint.app/assets/sample-zh-Hans.jpg">
@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.4/">
   <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.4/">
   <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.4/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://overpoint.app/zh-Hans/"},{"@type":"ListItem","position":2,"name":"发行说明","item":"https://overpoint.app/zh-Hans/releases/"},{"@type":"ListItem","position":3,"name":"v0.2.4","item":"https://overpoint.app/zh-Hans/releases/0.2.4/"}]},{"@type":"TechArticle","headline":"OverPoint 0.2.4","description":"本次更新全面强化了编辑、导出、演示稳定性、智能体工作流以及应用安全性。","url":"https://overpoint.app/zh-Hans/releases/0.2.4/","inLanguage":"zh-Hans","image":"https://overpoint.app/assets/sample-zh-Hans.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://overpoint.app/zh-Hans/"},{"@type":"ListItem","position":2,"name":"发行说明","item":"https://overpoint.app/zh-Hans/releases/"},{"@type":"ListItem","position":3,"name":"v0.2.4","item":"https://overpoint.app/zh-Hans/releases/0.2.4/"}]},{"@type":"TechArticle","headline":"OverPoint 0.2.4","description":"全面提升了编辑、导出、演示与 AI 智能体使用的稳定性与安全性。","url":"https://overpoint.app/zh-Hans/releases/0.2.4/","inLanguage":"zh-Hans","image":"https://overpoint.app/assets/sample-zh-Hans.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
   <link rel="icon" href="../../../assets/favicon.png">
   <link rel="apple-touch-icon" href="../../../assets/overpoint.png">
   <link rel="stylesheet" href="../../../assets/site.css">
@@ -69,7 +69,7 @@
       <div class="wrap">
         <div class="doc-crumbs"><a href="../../">首页</a><span class="sep" aria-hidden="true">/</span><a href="../">发行说明</a><span class="sep" aria-hidden="true">/</span><span>v0.2.4</span></div>
         <h1>OverPoint 0.2.4</h1>
-        <p class="doc-lead">本次更新全面强化了编辑、导出、演示稳定性、智能体工作流以及应用安全性。</p>
+        <p class="doc-lead">全面提升了编辑、导出、演示与 AI 智能体使用的稳定性与安全性。</p>
         <div class="doc-banner-actions"><a class="button primary" href="../../../downloads/OverPoint-0.2.4.dmg"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#apple"></use></svg>下载 DMG (0.2.4)</a> <a class="button secondary" href="../../../downloads/OverPoint-0.2.4.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
       </div>
     </section>
@@ -114,7 +114,7 @@
         </div>
         <div class="doc-prose">
 <h2 id="问题修复">问题修复<a class="heading-anchor" href="#问题修复" aria-label="本节链接: 问题修复">#</a></h2>
-<ul><li><strong>更安全的 HTML 与 PDF 导出。</strong> 导出不含备注的 HTML 时，会在演讲者、观众、下一张幻灯片和浏览器视图中检验脚本副本，拦截通过启动或延迟定时器、脚本数据、Shadow DOM、iframe 或外部模块 <code>import</code> 注入的备注。PDF 导出不再把演讲者备注或淡出中的非活动幻灯片混入可搜索文本层，会等待延迟显示的幻灯片与自定义渲染引擎，在捕获期间暂停媒体播放，并在关闭文稿或开始演示时安全取消。</li><li><strong>更准确的幻灯片与文字编辑。</strong> 即使脚本重排行、添加页码或切换加载类名，幻灯片上的就地文字编辑也能准确对应文件中的原段落，目标不明确时不会误改。对象 ID 比对现已规范化 HTML 及声明的 XHTML 字符实体。修复了类名空白不规则时删除首张幻灯片、<code>[data-slide]</code> 文稿新增幻灯片、CSS <code>transform</code> 舞台上拖动和缩放文本框，以及幻灯片间备注撤销记录串扰的问题。</li><li><strong>演示与窗口稳定性。</strong> 修复了编辑尚未落盘时退出（⌘Q）卡死、仅显示幻灯片的全屏演示遮挡警告框与设置窗口、演示中点击外部链接导致观众屏幕跳离幻灯片，以及激光笔上方弹出对话框时光标持续隐藏的问题。同时防止极端自定义演讲时长与无显示器 Mac 上的崩溃。</li><li><strong>智能体、附件与中日韩输入法改进。</strong> 智能体、安装与登录命令现运行在独立进程组中，点击<strong>停止</strong>会彻底清理所有子进程，解决了管道 EOF 导致的 CPU 满载、<code>SIGPIPE</code> 崩溃以及末尾输出丢失。附件和 <code>.pptx</code> 解析会拦截符号链接、路径穿越、ZIP 炸弹和无效图片文件，避免图片重名覆盖，并在后台安全提取 Word、RTF 与 ODT 文本。支持智能体修复损坏的 HTML、在 OPHTML 修正轮次中保留更优草稿，并修复了对话框中韩、日、中文输入法组合与清空异常。</li><li><strong>安全性与更新程序加固。</strong> 禁止嵌入的 <code>&lt;iframe&gt;</code> 伪造 OverPoint 桥接消息，阻止通过 <code>file://</code> 启动本地可执行文件；针对已签名构建加强了 Developer ID 信任校验，增加了磁盘映像推出重试以及拷贝途中退出时的临时文件清理。</li></ul>
+<ul><li><strong>导出为不含备注的 HTML</strong> 会更仔细地检查带脚本的演示文稿，避免隐藏的演讲者备注留在副本中。</li><li><strong>导出为 PDF</strong> 不再把演讲者备注或隐藏幻灯片的文字混入搜索和拷贝结果，在导出途中关闭文稿或开始演示也能顺利取消。</li><li>直接修改幻灯片文字、移动或调整文本框大小更加准确，演讲者备注的撤销记录不再串到其他幻灯片。</li><li>全屏演示时警告框和设置窗口不再被遮挡在幻灯片后面，演示中点击链接也不会让观众屏幕跳离幻灯片。</li><li>对话框中的中文、韩文和日文输入更加流畅，点击<strong>停止</strong>可彻底中止正在运行的智能体任务。</li><li>准备 Word、PowerPoint 和 PDF 附件时应用不再卡顿，同时拦截不安全的文件与链接。</li><li>编辑正在保存时退出应用不再卡死，并加强了自动更新的校验与清理。</li></ul>
 <h2 id="安装">安装<a class="heading-anchor" href="#安装" aria-label="本节链接: 安装">#</a></h2>
 <p><strong>需要配备 Apple 芯片（M1 或更新机型）并运行 macOS 13 Ventura 或更高版本的 Mac。</strong></p>
 <ol><li>下载 <a href="../../../downloads/OverPoint-0.2.4.dmg">OverPoint-0.2.4.dmg</a>。</li><li>打开磁盘映像，将 OverPoint 拖入“应用程序”文件夹。</li><li>推出磁盘映像，然后从“应用程序”文件夹打开 OverPoint。</li></ol>
