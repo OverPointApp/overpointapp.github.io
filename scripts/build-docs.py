@@ -136,7 +136,7 @@ STRINGS = {
         "checksum": "SHA-256",
         "releases_title": "릴리즈 노트",
         "releases_lead": "Mac용 OverPoint의 버전별 변경 사항, 설치 파일, SHA-256 체크섬을 확인할 수 있습니다.",
-        "guide_desc": "주제나 파워포인트(PPTX)·PDF 파일로 AI 슬라이드 자동 제작, HTML 슬라이드 직접 편집, 발표자 화면 발표 방법을 안내하는 OverPoint 사용 설명서입니다.",
+        "guide_desc": "주제나 파워포인트·PDF로 AI 슬라이드 자동 제작, HTML 프레젠테이션 편집과 발표를 안내하는 OverPoint 사용 설명서입니다.",
         "format_desc": "OverPoint의 편집 가능하고 상호작용하는 HTML 프레젠테이션 및 AI 슬라이드 규격인 OPHTML 1.0 문서입니다.",
         "releases_desc": "OverPoint 버전별 릴리즈 노트, 설치 파일 다운로드, SHA-256 체크섬 안내입니다.",
         "keywords": "OverPoint, AI 프레젠테이션, AI 슬라이드, 슬라이드 자동 제작, PPT 자동 제작, 파워포인트, 파워포인트 AI, 프레젠테이션 제작, HTML 슬라이드, HTML 프레젠테이션, 슬라이드, AI",
