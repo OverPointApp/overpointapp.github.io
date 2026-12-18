@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OverPoint 0.2.3 — リリースノート — OverPoint</title>
+  <meta name="description" content="資料をPDFや、発表者ノートを除いたWebページとして書き出せるようになり、スライド上の文章をその場で書き直せるようになりました。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/ja/releases/0.2.3/">
+  <meta property="og:title" content="OverPoint 0.2.3 — リリースノート — OverPoint">
+  <meta property="og:description" content="資料をPDFや、発表者ノートを除いたWebページとして書き出せるようになり、スライド上の文章をその場で書き直せるようになりました。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-ja.jpg">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.3/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.3/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.3/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.3/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.3/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.3/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.3/">
+  <link rel="icon" href="../../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/docs.css">
+  <script src="../../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../../" class="wordmark"><img src="../../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="メインメニュー">
+        <a href="../../#features">AIとつくる</a>
+        <a href="../../guide/">ユーザーガイド</a>
+        <a href="./" aria-current="page">リリースノート</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="言語 · 日本語"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#globe"></use></svg>日本語</summary>
+        <div>
+          <a href="../../../releases/0.2.3/" hreflang="en" lang="en">English</a>
+          <a href="../../../ko/releases/0.2.3/" hreflang="ko" lang="ko">한국어</a>
+          <a href="./" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../../../zh-Hans/releases/0.2.3/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../../fr/releases/0.2.3/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../../de/releases/0.2.3/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../../">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="../">リリースノート</a><span class="sep" aria-hidden="true">/</span><span>v0.2.3</span></div>
+        <h1>OverPoint 0.2.3</h1>
+        <p class="doc-lead">資料をPDFや、発表者ノートを除いたWebページとして書き出せるようになり、スライド上の文章をその場で書き直せるようになりました。</p>
+        <div class="doc-banner-actions"><a class="button primary" href="../../../downloads/OverPoint-0.2.3.dmg"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#apple"></use></svg>DMGをダウンロード (0.2.3)</a> <a class="button secondary" href="../../../downloads/OverPoint-0.2.3.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="ドキュメント">
+        <div class="side-group">
+          <p class="side-heading">ドキュメント</p>
+          <ul class="side-nav">
+            <li><a href="../../guide/">ユーザーガイド</a></li>
+            <li><a href="../../ophtml/">OPHTML仕様</a></li>
+            <li><a href="../" aria-current="page">リリースノート</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">このページの目次</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#新機能">新機能</a></li>
+          <li class="level-2"><a href="#修正内容">修正内容</a></li>
+          <li class="level-2"><a href="#インストール">インストール</a></li>
+          <li class="level-2"><a href="#ダウンロードの検証">ダウンロードの検証</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../../guide/">ユーザーガイド</a>
+            <a href="../../ophtml/">OPHTML仕様</a>
+            <a href="../" aria-current="page">リリースノート</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>このページの目次<svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#新機能">新機能</a></li>
+          <li class="level-2"><a href="#修正内容">修正内容</a></li>
+          <li class="level-2"><a href="#インストール">インストール</a></li>
+          <li class="level-2"><a href="#ダウンロードの検証">ダウンロードの検証</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<h2 id="新機能">新機能<a class="heading-anchor" href="#新機能" aria-label="このセクションへのリンク: 新機能">#</a></h2>
+<ul><li><strong>PDFに書き出す。</strong> <strong>ファイル → PDFに書き出す…</strong> を選ぶと、最後のステップまで進んだスライドが1ページに1枚ずつ入ったPDFが作られます。発表者ノートは含まれず、PDF内のテキストは検索やコピーができます。詳しくは<a href="../../guide/#ophtml-ファイルと-html-ファイル"><code>.ophtml</code> ファイルと <code>.html</code> ファイル</a>をご覧ください。</li><li><strong>ノートなしのHTMLに書き出す。</strong> <strong>ファイル → ノートなしのHTMLに書き出す…</strong> を選ぶと、発表者ノートを取り除いた、Webブラウザで開ける <code>.html</code> のコピーが作られます。開いている資料はそのまま残ります。ノートをスクリプトが出力している資料ではコピーを作らず、その理由を表示します。</li><li><strong>スライド上の文章を書き直す。</strong> エディタで、文字だけの見出し、段落、リスト項目、表のセルをダブルクリックして入力し、<code>Return</code> か <code>Esc</code> を押すか、外側をクリックして終えます。ファイルではその文章だけが変わります。詳しくは<a href="../../guide/#スライドテキスト画像発表者ノート">スライド、テキスト、画像、発表者ノート</a>をご覧ください。</li><li><strong>エージェントの成果物を確認。</strong> OPHTMLの資料では、エージェントが作ったバージョンを反映する前に、<a href="../../ophtml/">OPHTML仕様</a>に合っているかを確認します。スライド、タイトル、ノート、ステップ、矢印キーでの移動が対象です。エージェントが壊した箇所は一度だけ差し戻して直させ、それでも残った問題はチャットに表示します。</li><li><strong>印刷。</strong> 新しい資料とスターター資料は、Webブラウザで印刷すると1ページに1枚ずつスライドが出力されます。詳しくは<a href="../../ophtml/#印刷とpdf">印刷とPDF</a>をご覧ください。</li><li><strong>スクリプトからのセクション名。</strong> <code>window.OverPointDeck</code> を実装した資料は、<code>section(index)</code> で各スライドのセクション名を返せます。</li></ul>
+<h2 id="修正内容">修正内容<a class="heading-anchor" href="#修正内容" aria-label="このセクションへのリンク: 修正内容">#</a></h2>
+<ul><li>HTMLソース内でコピーしたオブジェクトに固有のIDが付くようになり、コピーを編集または削除しても元のオブジェクトが変わらなくなりました。</li><li>別のプログラムがファイルを変更したあとにスライドを削除すると、選んだスライドだけが削除されます。どのスライドか特定できない場合は何も削除しません。</li><li>エージェントが返したHTMLが不完全な場合は反映しません。スライドが見つからないバージョンは、<strong>このまま反映</strong> を選んだ場合にのみ反映します。</li><li>次のスライドのプレビューに、その読み込み中に行った編集も表示されるようになりました。</li><li>入力したまま送信していないリクエストは、同じウインドウで別の資料を開くと消去されます。</li><li>ウインドウの幅が狭くても、エージェントのメニューとモデルのメニューが重ならなくなりました。</li></ul>
+<h2 id="インストール">インストール<a class="heading-anchor" href="#インストール" aria-label="このセクションへのリンク: インストール">#</a></h2>
+<p><strong>macOS 13 Ventura以降を搭載したAppleシリコン搭載Mac（M1以降）が必要です。</strong></p>
+<ol><li><a href="../../../downloads/OverPoint-0.2.3.dmg">OverPoint-0.2.3.dmg</a> をダウンロードします。</li><li>ディスクイメージを開き、OverPointを「アプリケーション」フォルダにドラッグします。</li><li>ディスクイメージを取り出し、「アプリケーション」フォルダからOverPointを起動します。</li></ol>
+<p>アプリとDMGはDeveloper IDで署名され、Appleの公証を受けています。</p>
+<h2 id="ダウンロードの検証">ダウンロードの検証<a class="heading-anchor" href="#ダウンロードの検証" aria-label="このセクションへのリンク: ダウンロードの検証">#</a></h2>
+<p>対応する <a href="../../../downloads/OverPoint-0.2.3.dmg.sha256">SHA-256チェックサム</a> をDMGと同じフォルダにダウンロードし、ターミナルでそのフォルダから次のコマンドを実行します。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Shell</span><button type="button" class="copy-code" data-done="コピー済み">コピー</button></div><pre><code>shasum -a 256 -c OverPoint-0.2.3.dmg.sha256</code></pre></div>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../"><span class="pager-label">前へ</span><span class="pager-title">← すべてのリリース</span></a>
+          <a class="pager-next" href="../0.2.2/"><span class="pager-label">次へ</span><span class="pager-title">OverPoint 0.2.2 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../../"><img src="../../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../../guide/">ユーザーガイド</a>
+      <a href="../">リリースノート</a>
+      <a href="../../support/">不具合の報告・ご提案</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#mail"></use></svg><span>お問い合わせ</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>
