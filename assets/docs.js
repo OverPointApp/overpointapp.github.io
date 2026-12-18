@@ -110,3 +110,24 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   }, { rootMargin: '-24px 0px -72% 0px', threshold: 0 });
   headings.forEach(h => observer.observe(h));
 }
+
+// Track DMG, checksum, and sample deck downloads in GA4.
+document.addEventListener('click', e => {
+  if (typeof window.gtag !== 'function') return;
+  const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+  if (!link) return;
+  let url;
+  try { url = new URL(link.href, location.href); } catch { return; }
+  const file = decodeHash(url.pathname.split('/').pop() || '');
+  const match = /\.(dmg|sha256|ophtml)$/i.exec(file);
+  const ext = match ? match[1].toLowerCase() : (link.hasAttribute('download') ? (file.split('.').pop() || '').toLowerCase() : '');
+  if (!ext) return;
+  const info = {
+    file_extension: ext,
+    file_name: link.getAttribute('download') || file,
+    link_text: link.textContent.trim().replace(/\s+/g, ' '),
+    link_url: url.href,
+  };
+  window.gtag('event', 'file_download', info);
+  if (ext === 'dmg') window.gtag('event', 'download_dmg', info);
+});

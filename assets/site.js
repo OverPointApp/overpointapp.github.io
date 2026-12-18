@@ -2,7 +2,30 @@
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
+const track = (name, params) => {
+  if (typeof window.gtag === 'function') window.gtag('event', name, params);
+};
 const languages = $('.language');
+
+document.addEventListener('click', e => {
+  const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+  if (!link) return;
+  let url;
+  try { url = new URL(link.href, location.href); } catch { return; }
+  let file = url.pathname.split('/').pop() || '';
+  try { file = decodeURIComponent(file); } catch {}
+  const match = /\.(dmg|sha256|ophtml)$/i.exec(file);
+  const ext = match ? match[1].toLowerCase() : (link.hasAttribute('download') ? (file.split('.').pop() || '').toLowerCase() : '');
+  if (!ext) return;
+  const info = {
+    file_extension: ext,
+    file_name: link.getAttribute('download') || file,
+    link_text: link.textContent.trim().replace(/\s+/g, ' '),
+    link_url: url.href,
+  };
+  track('file_download', info);
+  if (ext === 'dmg') track('download_dmg', info);
+});
 
 // Navigation and the gallery work independently of the live preview.
 const menu = $('.hamburger');
@@ -100,6 +123,7 @@ if (film) {
       setDemoVisible(false, { autoplay: true });
       history.replaceState(null, '', '#film');
     } else {
+      track('try_demo', { link_text: defaultLabel });
       setDemoVisible(true);
       history.replaceState(null, '', '#demo');
     }
@@ -299,6 +323,7 @@ function setupSlideshow() {
   if (!film) {
     const startDemo = e => {
       e?.preventDefault();
+      if (e) track('try_demo', { link_text: tryDemo.textContent.trim().replace(/\s+/g, ' ') });
       ink.reset();
       if (priceSlide >= 0) presenter.goto(priceSlide);
       surface.focus({ preventScroll: true });
