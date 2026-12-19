@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5SNB9SX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OverPoint 0.2.5 — Notes de version — OverPoint</title>
+  <meta name="description" content="OverPoint peut désormais choisir le modèle de l’agent IA à votre place. Cette version corrige aussi plusieurs problèmes liés à l’envoi de modifications récentes aux agents, à l’enregistrement, à la gestion des diapositives et aux exports HTML et PDF.">
+  <meta name="keywords" content="OverPoint, présentation IA, générateur de présentation IA, diapositives IA, slides IA, création automatique de diapositives, PowerPoint, PowerPoint IA, diapositives HTML, présentation HTML, diapositives, présentations, IA">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/fr/releases/0.2.5/">
+  <meta property="og:site_name" content="OverPoint">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="OverPoint 0.2.5 — Notes de version — OverPoint">
+  <meta property="og:description" content="OverPoint peut désormais choisir le modèle de l’agent IA à votre place. Cette version corrige aussi plusieurs problèmes liés à l’envoi de modifications récentes aux agents, à l’enregistrement, à la gestion des diapositives et aux exports HTML et PDF.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://overpoint.app/fr/releases/0.2.5/">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-fr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Couverture d’OverPoint avec un anneau de blocs bleus et blancs et une boule orange">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://overpoint.app/fr/"},{"@type":"ListItem","position":2,"name":"Notes de version","item":"https://overpoint.app/fr/releases/"},{"@type":"ListItem","position":3,"name":"v0.2.5","item":"https://overpoint.app/fr/releases/0.2.5/"}]},{"@type":"TechArticle","headline":"OverPoint 0.2.5","description":"OverPoint peut désormais choisir le modèle de l’agent IA à votre place. Cette version corrige aussi plusieurs problèmes liés à l’envoi de modifications récentes aux agents, à l’enregistrement, à la gestion des diapositives et aux exports HTML et PDF.","url":"https://overpoint.app/fr/releases/0.2.5/","inLanguage":"fr","image":"https://overpoint.app/assets/sample-fr.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
+  <link rel="icon" href="../../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/docs.css">
+  <script src="../../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../../" class="wordmark"><img src="../../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="../../#features">Créer avec l’IA</a>
+        <a href="../../guide/">Guide</a>
+        <a href="./" aria-current="page">Notes de version</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Langue · Français"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#globe"></use></svg>Français</summary>
+        <div>
+          <a href="../../../releases/0.2.5/" hreflang="en" lang="en">English</a>
+          <a href="../../../ko/releases/0.2.5/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../../ja/releases/0.2.5/" hreflang="ja" lang="ja">日本語</a>
+          <a href="../../../zh-Hans/releases/0.2.5/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="./" hreflang="fr" lang="fr" aria-current="page">Français</a>
+          <a href="../../../de/releases/0.2.5/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../../">Accueil</a><span class="sep" aria-hidden="true">/</span><a href="../">Notes de version</a><span class="sep" aria-hidden="true">/</span><span>v0.2.5</span></div>
+        <h1>OverPoint 0.2.5</h1>
+        <p class="doc-lead">OverPoint peut désormais choisir le modèle de l’agent IA à votre place. Cette version corrige aussi plusieurs problèmes liés à l’envoi de modifications récentes aux agents, à l’enregistrement, à la gestion des diapositives et aux exports HTML et PDF.</p>
+        <div class="doc-banner-actions"><a class="button primary" href="../../../downloads/OverPoint-0.2.5.dmg"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#apple"></use></svg>Télécharger le DMG (0.2.5)</a> <a class="button secondary" href="../../../downloads/OverPoint-0.2.5.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="Documentation">
+        <div class="side-group">
+          <p class="side-heading">Documentation</p>
+          <ul class="side-nav">
+            <li><a href="../../guide/">Guide</a></li>
+            <li><a href="../../ophtml/">Format OPHTML</a></li>
+            <li><a href="../" aria-current="page">Notes de version</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">Sur cette page</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#nouveautés">Nouveautés</a></li>
+          <li class="level-2"><a href="#corrections">Corrections</a></li>
+          <li class="level-2"><a href="#installation">Installation</a></li>
+          <li class="level-2"><a href="#vérifier-le-téléchargement">Vérifier le téléchargement</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../../guide/">Guide</a>
+            <a href="../../ophtml/">Format OPHTML</a>
+            <a href="../" aria-current="page">Notes de version</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>Sur cette page<svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#nouveautés">Nouveautés</a></li>
+          <li class="level-2"><a href="#corrections">Corrections</a></li>
+          <li class="level-2"><a href="#installation">Installation</a></li>
+          <li class="level-2"><a href="#vérifier-le-téléchargement">Vérifier le téléchargement</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<h2 id="nouveautés">Nouveautés<a class="heading-anchor" href="#nouveautés" aria-label="Lien vers la section: Nouveautés">#</a></h2>
+<ul><li><strong>Auto.</strong> Choisissez <strong>Auto</strong> dans le menu des modèles : OverPoint utilise le modèle recommandé de l’agent, avec un effort de réflexion plus élevé pour créer, convertir ou refondre une présentation, et plus faible pour modifier des diapositives. <strong>Auto</strong> remplace <strong>Modèle par défaut</strong>.</li></ul>
+<h2 id="corrections">Corrections<a class="heading-anchor" href="#corrections" aria-label="Lien vers la section: Corrections">#</a></h2>
+<ul><li>Les notes et le texte d’une diapositive modifiés juste avant un envoi à l’agent sont désormais conservés dans votre présentation et dans la copie transmise à l’agent.</li><li><strong>Enregistrer sous</strong> écrit exactement dans le fichier choisi sans écraser le fichier d’origine.</li><li><strong>Exporter en HTML sans les notes</strong> détecte les notes placées dans un cadre intégré et ne bloque plus l’export à cause d’un commentaire ou d’un texte courant, comme les noms d’un graphique. Si un script de la présentation contient le même texte qu’une note, ce texte reste dans le fichier exporté.</li><li><strong>Exporter en PDF</strong> conserve le texte recherchable sur chaque page des présentations à défilement horizontal et réussit sur les diapositives réduites ou positionnées différemment.</li><li>La modification du texte sur une diapositive n’écrase plus un autre élément, la suppression de la première diapositive fonctionne de façon fiable et l’ajout d’une diapositive laisse la navigation au clavier atteindre la dernière page.</li><li>Un texte présent plusieurs fois sur une diapositive, comme le même nombre dans deux cellules d’un tableau, peut désormais être modifié.</li></ul>
+<h2 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Lien vers la section: Installation">#</a></h2>
+<p><strong>Nécessite un Mac avec puce Apple (M1 ou ultérieure) sous macOS 13 Ventura ou ultérieur.</strong></p>
+<ol><li>Téléchargez <a href="../../../downloads/OverPoint-0.2.5.dmg">OverPoint-0.2.5.dmg</a>.</li><li>Ouvrez l’image disque et faites glisser OverPoint dans Applications.</li><li>Éjectez l’image disque, puis ouvrez OverPoint depuis Applications.</li></ol>
+<p>L’application et l’image disque DMG sont signées avec un identifiant Developer ID et notariées par Apple.</p>
+<h2 id="vérifier-le-téléchargement">Vérifier le téléchargement<a class="heading-anchor" href="#vérifier-le-téléchargement" aria-label="Lien vers la section: Vérifier le téléchargement">#</a></h2>
+<p>Téléchargez la <a href="../../../downloads/OverPoint-0.2.5.dmg.sha256">somme de contrôle SHA-256</a> correspondante dans le même dossier que le fichier DMG. Dans Terminal, exécutez cette commande depuis ce dossier :</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Shell</span><button type="button" class="copy-code" data-done="Copié">Copier</button></div><pre><code>shasum -a 256 -c OverPoint-0.2.5.dmg.sha256</code></pre></div>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../"><span class="pager-label">Précédent</span><span class="pager-title">← Toutes les versions</span></a>
+          <a class="pager-next" href="../0.2.4/"><span class="pager-label">Suivant</span><span class="pager-title">OverPoint 0.2.4 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../../"><img src="../../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../../guide/">Guide</a>
+      <a href="../">Notes de version</a>
+      <a href="../../support/">Problèmes et suggestions</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#mail"></use></svg><span>Contact</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5SNB9SX9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OverPoint 0.2.5 — リリースノート — OverPoint</title>
+  <meta name="description" content="AIエージェントのモデルをOverPointに任せられるようになりました。編集直後のエージェント送信、保存、スライド操作、HTML・PDF書き出しの不具合も修正しました。">
+  <meta name="keywords" content="OverPoint, AIプレゼン, AIプレゼンテーション, AIスライド, AIスライド作成, スライド自動作成, パワーポイント, PowerPoint, パワポ自動作成, HTMLスライド, HTMLプレゼンテーション, スライド, プレゼンテーション, AI">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/ja/releases/0.2.5/">
+  <meta property="og:site_name" content="OverPoint">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="OverPoint 0.2.5 — リリースノート — OverPoint">
+  <meta property="og:description" content="AIエージェントのモデルをOverPointに任せられるようになりました。編集直後のエージェント送信、保存、スライド操作、HTML・PDF書き出しの不具合も修正しました。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://overpoint.app/ja/releases/0.2.5/">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-ja.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="青と白のブロックでできたリングとオレンジのボールが描かれたOverPointの表紙">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://overpoint.app/ja/"},{"@type":"ListItem","position":2,"name":"リリースノート","item":"https://overpoint.app/ja/releases/"},{"@type":"ListItem","position":3,"name":"v0.2.5","item":"https://overpoint.app/ja/releases/0.2.5/"}]},{"@type":"TechArticle","headline":"OverPoint 0.2.5","description":"AIエージェントのモデルをOverPointに任せられるようになりました。編集直後のエージェント送信、保存、スライド操作、HTML・PDF書き出しの不具合も修正しました。","url":"https://overpoint.app/ja/releases/0.2.5/","inLanguage":"ja","image":"https://overpoint.app/assets/sample-ja.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
+  <link rel="icon" href="../../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/docs.css">
+  <script src="../../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../../" class="wordmark"><img src="../../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="メインメニュー">
+        <a href="../../#features">AIとつくる</a>
+        <a href="../../guide/">ユーザーガイド</a>
+        <a href="./" aria-current="page">リリースノート</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="言語 · 日本語"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#globe"></use></svg>日本語</summary>
+        <div>
+          <a href="../../../releases/0.2.5/" hreflang="en" lang="en">English</a>
+          <a href="../../../ko/releases/0.2.5/" hreflang="ko" lang="ko">한국어</a>
+          <a href="./" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../../../zh-Hans/releases/0.2.5/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../../fr/releases/0.2.5/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../../de/releases/0.2.5/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../../">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="../">リリースノート</a><span class="sep" aria-hidden="true">/</span><span>v0.2.5</span></div>
+        <h1>OverPoint 0.2.5</h1>
+        <p class="doc-lead">AIエージェントのモデルをOverPointに任せられるようになりました。編集直後のエージェント送信、保存、スライド操作、HTML・PDF書き出しの不具合も修正しました。</p>
+        <div class="doc-banner-actions"><a class="button primary" href="../../../downloads/OverPoint-0.2.5.dmg"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#apple"></use></svg>DMGをダウンロード (0.2.5)</a> <a class="button secondary" href="../../../downloads/OverPoint-0.2.5.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="ドキュメント">
+        <div class="side-group">
+          <p class="side-heading">ドキュメント</p>
+          <ul class="side-nav">
+            <li><a href="../../guide/">ユーザーガイド</a></li>
+            <li><a href="../../ophtml/">OPHTML仕様</a></li>
+            <li><a href="../" aria-current="page">リリースノート</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">このページの目次</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#新機能">新機能</a></li>
+          <li class="level-2"><a href="#修正内容">修正内容</a></li>
+          <li class="level-2"><a href="#インストール">インストール</a></li>
+          <li class="level-2"><a href="#ダウンロードの検証">ダウンロードの検証</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../../guide/">ユーザーガイド</a>
+            <a href="../../ophtml/">OPHTML仕様</a>
+            <a href="../" aria-current="page">リリースノート</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>このページの目次<svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#新機能">新機能</a></li>
+          <li class="level-2"><a href="#修正内容">修正内容</a></li>
+          <li class="level-2"><a href="#インストール">インストール</a></li>
+          <li class="level-2"><a href="#ダウンロードの検証">ダウンロードの検証</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<h2 id="新機能">新機能<a class="heading-anchor" href="#新機能" aria-label="このセクションへのリンク: 新機能">#</a></h2>
+<ul><li><strong>Auto。</strong> モデルメニューで <strong>Auto</strong> を選ぶと、エージェントのおすすめモデルを使い、新規作成・資料変換・全面リデザインには深い思考、スライドの修正にはそれより軽い思考を自動で選びます。<strong>Auto</strong> は<strong>デフォルトのモデル</strong>に代わるものです。</li></ul>
+<h2 id="修正内容">修正内容<a class="heading-anchor" href="#修正内容" aria-label="このセクションへのリンク: 修正内容">#</a></h2>
+<ul><li>発表者ノートやスライドの文章を書き直した直後にエージェントへ送信しても、直前の入力内容が資料とエージェント側のコピーの両方に反映されるようになりました。</li><li><strong>別名で保存</strong>で選んだファイルに正確に保存され、元のファイルが意図せず上書きされなくなりました。</li><li><strong>ノートなしのHTMLに書き出す</strong>で埋め込みフレーム内の発表者ノートも検出するようになり、グラフの項目名などの通常の文言やコメントが原因で書き出しが止まらなくなりました。ノートと同じ文言がスクリプトにもある場合、その文言は書き出したファイルに残ります。</li><li><strong>PDFに書き出す</strong>で横に並ぶスライド構成でもすべてのページで文字の検索・コピーができ、縮小や特殊な配置を使ったスライドも問題なく書き出せます。</li><li>スライド上の文章編集が別の項目を誤って上書きしなくなり、最初のスライドの削除や新しいスライド追加後の矢印キー移動も確実に動きます。</li><li>表の2つのセルにある同じ数字のように、1枚のスライドに2回以上出てくる文章も書き直せるようになりました。</li></ul>
+<h2 id="インストール">インストール<a class="heading-anchor" href="#インストール" aria-label="このセクションへのリンク: インストール">#</a></h2>
+<p><strong>macOS 13 Ventura以降を搭載したAppleシリコン搭載Mac（M1以降）が必要です。</strong></p>
+<ol><li><a href="../../../downloads/OverPoint-0.2.5.dmg">OverPoint-0.2.5.dmg</a> をダウンロードします。</li><li>ディスクイメージを開き、OverPointを「アプリケーション」フォルダにドラッグします。</li><li>ディスクイメージを取り出し、「アプリケーション」フォルダからOverPointを起動します。</li></ol>
+<p>アプリとDMGはDeveloper IDで署名され、Appleの公証を受けています。</p>
+<h2 id="ダウンロードの検証">ダウンロードの検証<a class="heading-anchor" href="#ダウンロードの検証" aria-label="このセクションへのリンク: ダウンロードの検証">#</a></h2>
+<p>対応する <a href="../../../downloads/OverPoint-0.2.5.dmg.sha256">SHA-256チェックサム</a> をDMGと同じフォルダにダウンロードし、ターミナルでそのフォルダから次のコマンドを実行します。</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Shell</span><button type="button" class="copy-code" data-done="コピー済み">コピー</button></div><pre><code>shasum -a 256 -c OverPoint-0.2.5.dmg.sha256</code></pre></div>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../"><span class="pager-label">前へ</span><span class="pager-title">← すべてのリリース</span></a>
+          <a class="pager-next" href="../0.2.4/"><span class="pager-label">次へ</span><span class="pager-title">OverPoint 0.2.4 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../../"><img src="../../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../../guide/">ユーザーガイド</a>
+      <a href="../">リリースノート</a>
+      <a href="../../support/">不具合の報告・ご提案</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#mail"></use></svg><span>お問い合わせ</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -241,6 +241,66 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/" />
   </url>
   <url>
+    <loc>https://overpoint.app/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ko/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ja/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/zh-Hans/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/fr/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/de/releases/0.2.5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.2.5/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.2.5/" />
+  </url>
+  <url>
     <loc>https://overpoint.app/releases/0.2.4/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.2.4/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.2.4/" />
