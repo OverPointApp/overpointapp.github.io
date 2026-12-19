@@ -660,4 +660,64 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/support/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/support/" />
   </url>
+  <url>
+    <loc>https://overpoint.app/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ko/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ja/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/zh-Hans/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/privacy/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/privacy/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
+  </url>
 </urlset>

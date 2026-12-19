@@ -102,6 +102,8 @@ STRINGS = {
         "keywords": "OverPoint, AI presentation, AI presentation maker, AI slides, AI slide generator, automatic slide creation, PowerPoint, PowerPoint AI, HTML slides, HTML presentation, slides, presentation, AI",
         "screenshot_dialog": "OverPoint screenshot",
         "mac_req": "Apple silicon · macOS 13 or later",
+        "privacy": "Privacy",
+        "privacy_desc": "How OverPoint handles your presentations locally on your Mac and what minimal anonymous statistics the website and app collect.",
     },
     "ko": {
         "skip": "본문으로 건너뛰기",
@@ -143,6 +145,8 @@ STRINGS = {
         "keywords": "OverPoint, AI 프레젠테이션, AI 슬라이드, 슬라이드 자동 제작, PPT 자동 제작, 파워포인트, 파워포인트 AI, 프레젠테이션 제작, HTML 슬라이드, HTML 프레젠테이션, 슬라이드, AI",
         "screenshot_dialog": "OverPoint 스크린샷",
         "mac_req": "Apple silicon · macOS 13 이상",
+        "privacy": "개인정보 안내",
+        "privacy_desc": "발표 자료는 Mac에만 머무르며, 웹사이트와 앱이 수집하는 최소한의 익명 이용 통계를 안내합니다.",
     },
     "ja": {
         "skip": "本文へ移動",
@@ -184,6 +188,8 @@ STRINGS = {
         "keywords": "OverPoint, AIプレゼン, AIプレゼンテーション, AIスライド, AIスライド作成, スライド自動作成, パワーポイント, PowerPoint, パワポ自動作成, HTMLスライド, HTMLプレゼンテーション, スライド, プレゼンテーション, AI",
         "screenshot_dialog": "OverPointのスクリーンショット",
         "mac_req": "Apple silicon · macOS 13以降",
+        "privacy": "プライバシー",
+        "privacy_desc": "OverPointにおけるプレゼンテーションデータのローカル処理と、WebサイトおよびMacアプリの最小限の匿名統計に関する案内です。",
     },
     "zh-Hans": {
         "skip": "跳至正文",
@@ -225,6 +231,8 @@ STRINGS = {
         "keywords": "OverPoint, AI 演示文稿, AI 幻灯片, AI PPT, 自动制作幻灯片, 自动生成幻灯片, PowerPoint, PPT 自动生成, HTML 幻灯片, HTML 演示文稿, 幻灯片, 演示文稿, AI",
         "screenshot_dialog": "OverPoint 截图",
         "mac_req": "Apple silicon · macOS 13 或更高版本",
+        "privacy": "隐私说明",
+        "privacy_desc": "了解 OverPoint 如何在本地处理演示文稿文件，以及网站和 Mac 应用仅收集的最少匿名统计信息。",
     },
     "fr": {
         "skip": "Aller au contenu",
@@ -266,6 +274,8 @@ STRINGS = {
         "keywords": "OverPoint, présentation IA, générateur de présentation IA, diapositives IA, slides IA, création automatique de diapositives, PowerPoint, PowerPoint IA, diapositives HTML, présentation HTML, diapositives, présentations, IA",
         "screenshot_dialog": "Capture d’écran d’OverPoint",
         "mac_req": "Apple silicon · macOS 13 ou ultérieur",
+        "privacy": "Confidentialité",
+        "privacy_desc": "Découvrez comment OverPoint traite vos présentations localement et quelles statistiques anonymes minimales le site et l’application Mac recueillent.",
     },
     "de": {
         "skip": "Zum Inhalt",
@@ -307,6 +317,8 @@ STRINGS = {
         "keywords": "OverPoint, KI-Präsentation, KI-Präsentation erstellen, KI-Folien, automatische Folienerstellung, PowerPoint, PowerPoint KI, HTML-Folien, HTML-Präsentation, Folien, Präsentationen, KI",
         "screenshot_dialog": "Bildschirmfoto von OverPoint",
         "mac_req": "Apple silicon · macOS 13 oder neuer",
+        "privacy": "Datenschutz",
+        "privacy_desc": "Erfahre, wie OverPoint deine Präsentationen lokal auf dem Mac verarbeitet und welche minimalen anonymen Nutzungsstatistiken Website und App erheben.",
     },
 }
 
@@ -364,6 +376,11 @@ def map_repo_path(repo_rel, lang):
     m = re.fullmatch(r"docs/(?:ophtml|html-format)\.([A-Za-z-]+)\.md", norm)
     if m and m.group(1) in LANGUAGES:
         return f"{lang_prefix(m.group(1))}ophtml/"
+    if norm == "docs/privacy.md":
+        return "privacy/"
+    m = re.fullmatch(r"docs/privacy\.([A-Za-z-]+)\.md", norm)
+    if m and m.group(1) in LANGUAGES:
+        return f"{lang_prefix(m.group(1))}privacy/"
     if norm in ("releases", "releases/"):
         return f"{prefix}releases/"
     m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.md", norm)
@@ -951,6 +968,7 @@ def render_page(
     home_href = rel_url(out_dir, home_target) + ("?lang=en" if lang == "en" else "")
     features_href = rel_url(out_dir, home_target) + ("?lang=en#features" if lang == "en" else "#features")
     support_href = rel_url(out_dir, f"{prefix}support/")
+    privacy_href = rel_url(out_dir, f"{prefix}privacy/")
     guide_href = rel_url(out_dir, guide_target)
     format_href = rel_url(out_dir, format_target)
     releases_href = rel_url(out_dir, releases_index_target)
@@ -1091,7 +1109,7 @@ def render_page(
       </article>
     </div>"""
 
-    og_type = "website" if active_section == "support" or page_subpath == "releases/" else "article"
+    og_type = "website" if active_section in ("support", "privacy") or page_subpath == "releases/" else "article"
     breadcrumb_items = []
     for pos, (label, target) in enumerate(crumbs, 1):
         if target is None:
@@ -1198,6 +1216,7 @@ def render_page(
       <a href="{escape(guide_href, quote=True)}">{escape(s["guide"], quote=False)}</a>
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
       <a href="{support_href}">{escape(SUPPORT[lang]["link"])}</a>
+      <a href="{privacy_href}">{escape(s["privacy"], quote=False)}</a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
@@ -1245,6 +1264,7 @@ def render_sitemap(versions):
         "releases/",
         *[f"releases/{ver}/" for ver in versions],
         "support/",
+        "privacy/",
     ]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1280,9 +1300,11 @@ def render_404(latest_version):
             "home": STRINGS[lg]["home"],
             "guide": STRINGS[lg]["guide"],
             "ophtml": STRINGS[lg]["ophtml"],
+            "privacy": STRINGS[lg]["privacy"],
             "homeHref": "/?lang=en" if lg == "en" else f"/{lg}/",
             "guideHref": f"/{lang_prefix(lg)}guide/",
             "ophtmlHref": f"/{lang_prefix(lg)}ophtml/",
+            "privacyHref": f"/{lang_prefix(lg)}privacy/",
         }
         for lg in LANGUAGES
     }
@@ -1349,6 +1371,7 @@ def render_404(latest_version):
       <a href="/guide/" data-404-guide-footer>{escape(s["guide"], quote=False)}</a>
       <a href="/releases/">{escape(s["releases"], quote=False)}</a>
       <a href="/support/">{escape(SUPPORT["en"]["link"])}</a>
+      <a href="/privacy/" data-404-privacy-footer>{escape(s["privacy"], quote=False)}</a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>
@@ -1390,6 +1413,11 @@ def render_404(latest_version):
         el.textContent = t.guide;
         el.href = t.guideHref;
       }}
+      const privFooter = document.querySelector("[data-404-privacy-footer]");
+      if (privFooter) {{
+        privFooter.textContent = t.privacy;
+        privFooter.href = t.privacyHref;
+      }}
     }})();
   </script>
 </body>
@@ -1425,6 +1453,27 @@ def build_all():
             article_html=render_support(lang, support_dir),
             pager=None,
             latest_version=latest,
+        )
+
+        privacy_src = ROOT / "docs" / f"privacy{suffix}"
+        privacy_dir = f"{prefix}privacy"
+        parsed_priv = parse_markdown(privacy_src.read_text(encoding="utf-8"), "docs", privacy_dir, lang)
+        outputs[pathlib.Path(privacy_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=privacy_dir,
+            page_title=f'{parsed_priv["title"]} — OverPoint',
+            h1_title=parsed_priv["title"],
+            description=s["privacy_desc"],
+            active_section="privacy",
+            page_subpath="privacy/",
+            crumbs=[(s["home"], prefix), (s["privacy"], None)],
+            lead_html=parsed_priv["lead"],
+            banner_actions_html="",
+            toc=parsed_priv["toc"],
+            article_html=parsed_priv["html"],
+            pager=None,
+            latest_version=latest,
+            include_dialog=False,
         )
 
         # 1. User guide
