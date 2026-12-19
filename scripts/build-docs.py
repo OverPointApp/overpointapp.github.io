@@ -28,12 +28,13 @@ GH_BLOB_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/blob/ma
 GH_TREE_PREFIX = "https://github.com/OverPointApp/overpointapp.github.io/tree/main/"
 SUPPORT = json.loads((ROOT / "scripts/support.json").read_text(encoding="utf-8"))
 CONTACT_EMAIL = "overpoint@overpoint.app"
-GOOGLE_TAG_ID = "GTM-5SNB9SX9"
-GOOGLE_TAG_HTML = f"""  <script async src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG_ID}"></script>
+GOOGLE_TAG_ID = "G-9GKBJZQ5QP"
+GOOGLE_TAG_HTML = f"""  <script async src="https://www.googletagmanager.com/gtag/js?id={GOOGLE_TAG_ID}"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
     gtag('js', new Date());
+    gtag('config', '{GOOGLE_TAG_ID}');
   </script>"""
 
 CODE_LANG_NAMES = {
