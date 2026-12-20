@@ -35,7 +35,7 @@ Das Standarddateiformat von OverPoint ist **`.ophtml`** und enthält gewöhnlich
 - **Erstellen und öffnen** – Beim Start öffnet OverPoint eine leere Titelfolie, die du sofort bearbeiten kannst. Drücke **⌘O** (**Ablage → Öffnen …**) oder ziehe eine Datei ins Fenster, um `.ophtml`-, `.html`- oder `.htm`-Präsentationen zu öffnen, oder doppelklicke im Finder auf eine beliebige `.ophtml`-Datei.
 - **Webadresse öffnen** – Drücke **⇧⌘O** (**Ablage → Adresse öffnen …**), um eine Online-Präsentation über ihre URL zu laden (nur zum Vortragen).
 - **Für Browser teilen** – Um eine Kopie weiterzugeben, die sich direkt in jedem Webbrowser öffnen lässt, wähle **Ablage → Als HTML ohne Notizen exportieren …**: OverPoint erstellt eine `.html`-Kopie ohne die Vortragsnotizen und lässt die geöffnete Präsentation unverändert. Sollen die Notizen mitgeschickt werden, wähle **Sichern unter …** (⇧⌘S) und lass den Dateinamen auf `.html` enden.
-- **Als PDF exportieren** – **Ablage → Als PDF exportieren …** setzt jede Folie auf eine eigene Seite, so wie sie bei ihrem letzten Schritt aussieht. Vortragsnotizen sind nicht enthalten, und der Text im PDF lässt sich durchsuchen und kopieren.
+- **Als PDF exportieren** – **Ablage → Als PDF exportieren …** setzt jede Folie auf eine eigene Seite, so wie sie bei ihrem letzten Schritt aussieht. Vortragsnotizen sind nicht enthalten, der Text im PDF lässt sich durchsuchen und kopieren, und sichtbare Web- und E-Mail-Links auf der Folie bleiben anklickbar.
 
 ### Sichern, Widerrufen und Sicherungskopien
 
@@ -61,7 +61,7 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 
 ### Folien, Text, Bilder und Notizen
 
-- **Neue Folie (⇧⌘N) und Löschen** – Fügt direkt nach der aktuellen Folie eine neue Folie im Stil der Präsentation ein. Um eine Folie zu löschen, hebe die Auswahl aller Objekte auf und klicke auf das Papierkorb-Symbol oder wähle **Bearbeiten → Folie löschen** (mindestens eine Folie muss erhalten bleiben).
+- **Folien anordnen, hinzufügen, kopieren und löschen** – Ziehe Folien in der Liste **Folien** auf der linken Seite an eine andere Stelle, um ihre Reihenfolge zu ändern, oder klicke dort mit der rechten Maustaste für **Neue Folie** (`⇧⌘N`), **Leere Folie einfügen**, **Ausschneiden**, **Kopieren**, **Einfügen** (auch in eine andere Präsentation), **Duplizieren** (`⇧⌘D`) oder **Folie löschen** (mindestens eine Folie muss erhalten bleiben). Ist kein Objekt ausgewählt, löscht auch das Papierkorb-Symbol in der Werkzeugleiste die aktuelle Folie.
 - **Text (⌥⌘T)** – Klicke oder ziehe auf der Folie, um ein Textfeld zu platzieren, tippe deinen Text ein und drücke zum Abschluss `Esc` oder klicke außerhalb des Felds. Beim Ändern der Fenstergröße skaliert der Text proportional mit der Folie.
 - **Bild (⌥⌘I)** – Bettet ein Bild direkt in die Datei ein, sodass deine Präsentation als einzelne Datei portabel bleibt. Große Fotos werden automatisch optimiert.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.

@@ -35,7 +35,7 @@ OverPoint’s default file format is **`.ophtml`**, which contains standard UTF-
 - **Create and open** — Launching OverPoint opens a blank title slide ready to edit. Press **⌘O** or drop a file onto the window to open `.ophtml`, `.html`, or `.htm` decks, or double-click any `.ophtml` file in Finder.
 - **Open a URL** — Press **⇧⌘O** to load an online deck from a web address (presentation only).
 - **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **File → Export as HTML without Notes…**, which makes an `.html` copy with the speaker notes taken out and leaves the open deck as it is. To send the notes along too, choose **Save As…** (⇧⌘S) and end the filename with `.html`.
-- **Export as PDF** — **File → Export as PDF…** gives each slide a page of its own, as it looks at its last step. Speaker notes are left out, and the text in the PDF can be searched and copied.
+- **Export as PDF** — **File → Export as PDF…** gives each slide a page of its own, as it looks at its last step. Speaker notes are left out, the text in the PDF can be searched and copied, and web and email links on the slide remain clickable.
 
 ### Save, undo, and backups
 
@@ -61,7 +61,7 @@ The top ribbon organizes tools into four groups:
 
 ### Slides, text, pictures, and notes
 
-- **New Slide (⇧⌘N) and Delete** — Inserts a new slide matching the deck’s style right after the current one. To delete a slide, deselect all objects and click the trash button or choose **Edit → Delete Slide** (at least one slide must remain).
+- **Arrange, add, copy, and delete slides** — Drag slides in the **Slides** list on the left to reorder them, or right-click there to insert a **New Slide** (`⇧⌘N`) or a **Blank Slide**, **Cut**, **Copy**, **Paste** (within the deck or into another), **Duplicate** (`⇧⌘D`), or **Delete Slide** (at least one slide must remain). On the slide itself, clicking the trash button with no object selected also deletes the current slide.
 - **Text (⌥⌘T)** — Click or drag on the slide to place a text box, type, and press `Esc` or click outside when done. Text scales proportionally with the slide when the window resizes.
 - **Picture (⌥⌘I)** — Embeds an image directly inside the file so your deck stays portable as a single file. Large photos are optimized automatically.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.

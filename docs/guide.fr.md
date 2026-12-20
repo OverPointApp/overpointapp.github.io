@@ -35,7 +35,7 @@ Le format de fichier par défaut d’OverPoint est **`.ophtml`**, qui contient d
 - **Créer et ouvrir** — Au lancement, OverPoint ouvre une diapositive de titre vierge prête à être modifiée. Appuyez sur **⌘O** (**Fichier → Ouvrir…**) ou déposez un fichier sur la fenêtre pour ouvrir une présentation `.ophtml`, `.html` ou `.htm`, ou double-cliquez sur n’importe quel fichier `.ophtml` dans le Finder.
 - **Ouvrir une adresse web** — Appuyez sur **⇧⌘O** (**Fichier → Ouvrir l’adresse…**) pour charger une présentation en ligne à partir d’une URL (mode présentation uniquement).
 - **Partager pour un navigateur** — Pour partager une copie que tout le monde peut ouvrir directement dans un navigateur web, choisissez **Fichier → Exporter en HTML sans les notes…** : OverPoint crée une copie `.html` sans les notes du présentateur et laisse la présentation ouverte telle quelle. Pour transmettre aussi les notes, choisissez **Enregistrer sous…** (⇧⌘S) et terminez le nom du fichier par `.html`.
-- **Exporter en PDF** — **Fichier → Exporter en PDF…** place chaque diapositive sur sa propre page, telle qu’elle apparaît à sa dernière étape. Les notes du présentateur n’y figurent pas, et le texte du PDF peut être recherché et copié.
+- **Exporter en PDF** — **Fichier → Exporter en PDF…** place chaque diapositive sur sa propre page, telle qu’elle apparaît à sa dernière étape. Les notes du présentateur n’y figurent pas, le texte du PDF peut être recherché et copié, et les liens web ou e-mail visibles sur la diapositive restent cliquables.
 
 ### Enregistrement, annulation et sauvegardes
 
@@ -61,7 +61,7 @@ Le ruban supérieur regroupe les outils en quatre sections :
 
 ### Diapositives, texte, images et notes
 
-- **Nouvelle diapositive (⇧⌘N) et Supprimer** — Insère juste après la diapositive active une nouvelle diapositive reprenant le style de la présentation. Pour retirer une diapositive, désélectionnez tous les objets puis cliquez sur l’icône de corbeille ou choisissez **Édition → Supprimer la diapositive** (au moins une diapositive doit subsister).
+- **Réorganiser, ajouter, copier et supprimer des diapositives** — Dans la liste **Diapositives** à gauche, faites glisser une diapositive pour changer son ordre, ou faites un clic droit pour insérer une **Nouvelle diapositive** (`⇧⌘N`) ou une **Diapositive vierge**, **Couper**, **Copier**, **Coller** (dans la même présentation ou dans une autre), **Dupliquer** (`⇧⌘D`) ou **Supprimer la diapositive** (au moins une diapositive doit subsister). Lorsqu’aucun objet n’est sélectionné, l’icône de corbeille du ruban supprime aussi la diapositive active.
 - **Texte (⌥⌘T)** — Cliquez ou faites glisser sur la diapositive pour placer une zone de texte, saisissez votre texte, puis appuyez sur `Esc` ou cliquez à l’extérieur une fois terminé. Le texte s’adapte proportionnellement à la diapositive lorsque la fenêtre est redimensionnée.
 - **Image (⌥⌘I)** — Intègre une image directement dans le fichier afin que votre présentation reste autonome en un seul fichier. Les photos volumineuses sont optimisées automatiquement.
 - **Espace réservé (⌥⌘P)** — Tracez un cadre en pointillés et décrivez la figure ou l’illustration que vous prévoyez d’ajouter. Remplacez-le vous-même plus tard ou demandez à l’IA de le remplir.
