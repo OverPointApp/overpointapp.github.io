@@ -66,12 +66,13 @@
       <a href="/releases/">Release notes</a>
       <a href="/support/">Issues and suggestions</a>
       <a href="/privacy/" data-404-privacy-footer>Privacy</a>
+      <a href="/license/" data-404-license-footer>License</a>
       <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"></use></svg><span>Contact</span>overpoint@overpoint.app</a>
     </footer>
   </div>
   <script>
     (() => {
-      const copy = {"en":{"title":"Page not found — OverPoint","heading":"Page not found","lead":"The page you’re looking for may have moved or doesn’t exist.","home":"Home","guide":"User guide","ophtml":"OPHTML format","privacy":"Privacy","homeHref":"/?lang=en","guideHref":"/guide/","ophtmlHref":"/ophtml/","privacyHref":"/privacy/"},"ko":{"title":"페이지를 찾을 수 없습니다 — OverPoint","heading":"페이지를 찾을 수 없습니다","lead":"요청하신 페이지의 주소가 바뀌었거나 존재하지 않습니다.","home":"홈","guide":"사용 설명서","ophtml":"OPHTML 규격","privacy":"개인정보 안내","homeHref":"/ko/","guideHref":"/ko/guide/","ophtmlHref":"/ko/ophtml/","privacyHref":"/ko/privacy/"},"ja":{"title":"ページが見つかりません — OverPoint","heading":"ページが見つかりません","lead":"お探しのページは移動したか、存在しない可能性があります。","home":"ホーム","guide":"ユーザーガイド","ophtml":"OPHTML仕様","privacy":"プライバシー","homeHref":"/ja/","guideHref":"/ja/guide/","ophtmlHref":"/ja/ophtml/","privacyHref":"/ja/privacy/"},"zh-Hans":{"title":"找不到页面 — OverPoint","heading":"找不到页面","lead":"你访问的页面可能已移动或不存在。","home":"首页","guide":"使用指南","ophtml":"OPHTML 规范","privacy":"隐私说明","homeHref":"/zh-Hans/","guideHref":"/zh-Hans/guide/","ophtmlHref":"/zh-Hans/ophtml/","privacyHref":"/zh-Hans/privacy/"},"fr":{"title":"Page introuvable — OverPoint","heading":"Page introuvable","lead":"La page que vous cherchez a peut-être été déplacée ou n’existe pas.","home":"Accueil","guide":"Guide","ophtml":"Format OPHTML","privacy":"Confidentialité","homeHref":"/fr/","guideHref":"/fr/guide/","ophtmlHref":"/fr/ophtml/","privacyHref":"/fr/privacy/"},"de":{"title":"Seite nicht gefunden — OverPoint","heading":"Seite nicht gefunden","lead":"Die gesuchte Seite wurde möglicherweise verschoben oder existiert nicht.","home":"Startseite","guide":"Anleitung","ophtml":"OPHTML-Format","privacy":"Datenschutz","homeHref":"/de/","guideHref":"/de/guide/","ophtmlHref":"/de/ophtml/","privacyHref":"/de/privacy/"}};
+      const copy = {"en":{"title":"Page not found — OverPoint","heading":"Page not found","lead":"The page you’re looking for may have moved or doesn’t exist.","home":"Home","guide":"User guide","ophtml":"OPHTML format","privacy":"Privacy","license":"License","homeHref":"/?lang=en","guideHref":"/guide/","ophtmlHref":"/ophtml/","privacyHref":"/privacy/","licenseHref":"/license/"},"ko":{"title":"페이지를 찾을 수 없습니다 — OverPoint","heading":"페이지를 찾을 수 없습니다","lead":"요청하신 페이지의 주소가 바뀌었거나 존재하지 않습니다.","home":"홈","guide":"사용 설명서","ophtml":"OPHTML 규격","privacy":"개인정보 안내","license":"라이선스","homeHref":"/ko/","guideHref":"/ko/guide/","ophtmlHref":"/ko/ophtml/","privacyHref":"/ko/privacy/","licenseHref":"/ko/license/"},"ja":{"title":"ページが見つかりません — OverPoint","heading":"ページが見つかりません","lead":"お探しのページは移動したか、存在しない可能性があります。","home":"ホーム","guide":"ユーザーガイド","ophtml":"OPHTML仕様","privacy":"プライバシー","license":"ライセンス","homeHref":"/ja/","guideHref":"/ja/guide/","ophtmlHref":"/ja/ophtml/","privacyHref":"/ja/privacy/","licenseHref":"/ja/license/"},"zh-Hans":{"title":"找不到页面 — OverPoint","heading":"找不到页面","lead":"你访问的页面可能已移动或不存在。","home":"首页","guide":"使用指南","ophtml":"OPHTML 规范","privacy":"隐私说明","license":"许可协议","homeHref":"/zh-Hans/","guideHref":"/zh-Hans/guide/","ophtmlHref":"/zh-Hans/ophtml/","privacyHref":"/zh-Hans/privacy/","licenseHref":"/zh-Hans/license/"},"fr":{"title":"Page introuvable — OverPoint","heading":"Page introuvable","lead":"La page que vous cherchez a peut-être été déplacée ou n’existe pas.","home":"Accueil","guide":"Guide","ophtml":"Format OPHTML","privacy":"Confidentialité","license":"Licence","homeHref":"/fr/","guideHref":"/fr/guide/","ophtmlHref":"/fr/ophtml/","privacyHref":"/fr/privacy/","licenseHref":"/fr/license/"},"de":{"title":"Seite nicht gefunden — OverPoint","heading":"Seite nicht gefunden","lead":"Die gesuchte Seite wurde möglicherweise verschoben oder existiert nicht.","home":"Startseite","guide":"Anleitung","ophtml":"OPHTML-Format","privacy":"Datenschutz","license":"Lizenz","homeHref":"/de/","guideHref":"/de/guide/","ophtmlHref":"/de/ophtml/","privacyHref":"/de/privacy/","licenseHref":"/de/license/"}};
       const seg = location.pathname.split("/").filter(Boolean)[0];
       let lang = copy[seg] ? seg : "";
       if (!lang) {
@@ -111,6 +112,11 @@
       if (privFooter) {
         privFooter.textContent = t.privacy;
         privFooter.href = t.privacyHref;
+      }
+      const licFooter = document.querySelector("[data-404-license-footer]");
+      if (licFooter) {
+        licFooter.textContent = t.license;
+        licFooter.href = t.licenseHref;
       }
     })();
   </script>

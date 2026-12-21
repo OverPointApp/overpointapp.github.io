@@ -315,3 +315,7 @@ OverPoint 앱 안에서는 **⌘K**로 AI 편집기를 바로 쓸 수 있습니�
 [`starter.ko.html`](../examples/starter.ko.html)의 전체 원본입니다. 앞에서 설명한 스타일 시트, 이동 스크립트, 인쇄 규칙이 모두 들어 있습니다. `.ophtml`이나 `.html`로 저장하고 `<main>` 안의 슬라이드를 발표할 내용으로 바꿔 쓰세요.
 
 <!-- code: ../examples/starter.ko.html -->
+
+## 10. 라이선스
+
+Copyright © 2026 OverPoint. 본 OPHTML 규격 문서의 설명 본문은 [크리에이티브 커먼즈 저작자표시 4.0 국제 라이선스(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)로 제공되며, 시작용 자료와 문서 안의 HTML·CSS·JavaScript 코드 조각은 OverPoint 상표·브랜드 자산을 제외하고 [MIT No Attribution(MIT-0)](license.ko.md) 라이선스로 제공됩니다. 누구나 별도의 로열티나 허락 없이 OPHTML 호환 발표 자료, 편집기, 뷰어, AI 도구를 자유롭게 구현할 수 있습니다.

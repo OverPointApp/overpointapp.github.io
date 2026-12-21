@@ -315,3 +315,7 @@ OverPoint内では、**⌘K** を押すと内蔵のAIパネルで直接編集で
 [`starter.html`](../examples/starter.html) のソース全体です。ここまでに説明したスタイルシート、ナビゲーションスクリプト、印刷用の規則がすべて含まれています。`.ophtml` または `.html` として保存し、`<main>` 内のスライドを発表する内容に置き換えてください。
 
 <!-- code: ../examples/starter.html -->
+
+## 10. ライセンス
+
+Copyright © 2026 OverPoint. 本OPHTML仕様書の本文は [クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) で提供され、スターター資料および本書のHTML・CSS・JavaScriptコード断片は（OverPointの商標およびブランド素材を除き）[MIT No Attribution（MIT-0）](license.ja.md) ライセンスで提供されます。どなたでもロイヤリティなしにOPHTML対応スライド、エディタ、ビューア、AIツールを自由に実装できます。

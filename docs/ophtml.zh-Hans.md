@@ -315,3 +315,7 @@ OverPoint 在 0.1.1 及更早版本中曾名为 **WebPoint**，当时的格式�
 以下是 [`starter.html`](../examples/starter.html) 的完整源代码，包含前文介绍的样式表、导航脚本和打印规则。将其存储为 `.ophtml` 或 `.html`，再把 `<main>` 中的幻灯片换成你自己的内容即可。
 
 <!-- code: ../examples/starter.html -->
+
+## 10. 许可协议
+
+Copyright © 2026 OverPoint. 本 OPHTML 规范文档的正文采用 [知识共享 署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 发布，入门示例与本文档中的 HTML、CSS 及 JavaScript 代码片段（不含 OverPoint 商标与品牌资产）采用 [MIT No Attribution（MIT-0）](license.zh-Hans.md) 许可发布。任何人均可免版税自由创建与实现兼容 OPHTML 的演示文稿、编辑器、查看器及 AI 工具。

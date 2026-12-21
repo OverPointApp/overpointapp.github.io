@@ -1,0 +1,134 @@
+OverPoint Licenses
+Copyright © 2026 OverPoint. All rights reserved.
+
+This repository distributes OverPoint for Mac installer disk images, the OPHTML
+specification, starter and example HTML slide decks, and the overpoint.app
+website. Different components are governed by the specific license terms set out
+below:
+
+  - Part I:   OverPoint for Mac Application (downloads/*.dmg) — Proprietary
+  - Part II:  OPHTML Specification (docs/ophtml*.md, ophtml/) — CC BY 4.0
+  - Part III: Starter & Example Decks and Spec Code Snippets — MIT-0
+  - Part IV:  Website Content, Media, and Trademarks — All Rights Reserved
+
+================================================================================
+PART I — OVERPOINT FOR MAC SOFTWARE LICENSE (downloads/*.dmg)
+================================================================================
+
+Copyright © 2026 OverPoint. All rights reserved.
+
+The OverPoint for Mac application and installer disk images (.dmg) (collectively,
+the "Software") are proprietary software owned by OverPoint and are licensed,
+not sold, under the terms below.
+
+1. Version-Specific Free License Grant
+Subject to your compliance with these terms, OverPoint grants you a personal,
+worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable,
+revocable license to download, install, and run this version of the Software on
+Apple-branded Mac computers that you own or control, for personal, academic, or
+commercial use in creating, editing, and presenting slides.
+
+2. Future Versions and Paid Licensing
+This free-of-charge license applies solely to the specific version of the
+Software distributed under these terms. OverPoint has no obligation to provide
+maintenance, technical support, or updates. OverPoint expressly reserves the
+right to offer future versions, updates, upgrades, or additional features under
+different license terms, including paid licenses or subscriptions, or to
+discontinue free distribution of future releases at any time.
+
+3. Ownership of Your Presentations
+You retain all rights, title, and copyright in the presentations, speaker notes,
+HTML files, and PDF exports that you create or edit using the Software.
+OverPoint claims no ownership over your presentation content.
+
+4. Restrictions
+Except to the extent applicable law expressly prohibits such restriction, you
+may not:
+  (a) copy, redistribute, mirror, publish, sell, rent, lease, lend, or
+      sublicense the Software or its installer;
+  (b) modify, adapt, translate, or create derivative works of the Software;
+  (c) decompile, disassemble, reverse-engineer, or otherwise attempt to derive
+      the source code of the Software; or
+  (d) remove, obscure, or alter any copyright, trademark, or proprietary notices
+      in the Software.
+
+5. Termination
+This license is effective for this version of the Software until terminated.
+Your rights under this license terminate automatically without notice if you
+fail to comply with any of its terms. Upon termination, you must cease using the
+Software and destroy any copies in your possession.
+
+6. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+YOUR USE OF THE SOFTWARE IS AT YOUR SOLE RISK.
+
+7. Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL OVERPOINT
+OR ITS AUTHORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+EXEMPLARY, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, REVENUE, OR
+BUSINESS, ARISING OUT OF OR IN CONNECTION WITH THE USE OR INABILITY TO USE THE
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. IN NO EVENT SHALL
+OVERPOINT'S TOTAL CUMULATIVE LIABILITY EXCEED THE AMOUNT YOU PAID OVERPOINT FOR
+THIS VERSION OF THE SOFTWARE (OR USD $0.00 IF OBTAINED FREE OF CHARGE).
+
+================================================================================
+PART II — OPHTML SPECIFICATION (docs/ophtml*.md, ophtml/, <lang>/ophtml/)
+================================================================================
+
+Copyright © 2026 OverPoint.
+
+The prose text of the OPHTML specification (docs/ophtml*.md and the rendered
+specification pages under ophtml/ and <lang>/ophtml/) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+To view a copy of this license, visit:
+https://creativecommons.org/licenses/by/4.0/
+
+Anyone is free to create OPHTML presentations and to build, distribute, or sell
+software, editors, viewers, and AI tools that read or write the OPHTML format
+without royalties or additional permission. Redistributing, translating, or
+adapting the specification text itself requires attribution to OverPoint under
+CC BY 4.0.
+
+================================================================================
+PART III — STARTER & EXAMPLE DECKS AND CODE SNIPPETS (examples/*.html) — MIT-0
+================================================================================
+
+The starter templates and example HTML slide decks in examples/*.html, together
+with the HTML, CSS, and JavaScript code snippets included in docs/ophtml*.md
+(excluding the OverPoint name, logo, app icons, and brand assets), are licensed
+under the MIT No Attribution License (MIT-0):
+
+MIT No Attribution
+
+Copyright 2026 OverPoint
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+PART IV — WEBSITE CONTENT, MEDIA, AND TRADEMARKS
+================================================================================
+
+Copyright © 2026 OverPoint. All rights reserved.
+
+Except as expressly licensed under Part II (CC BY 4.0) and Part III (MIT-0),
+all other contents of this repository—including the overpoint.app website
+layout and stylesheets, user guide prose, product screenshots, promotional
+videos, icons, and the "OverPoint" name and logo—are proprietary to OverPoint
+and may not be reproduced, redistributed, or used to endorse third-party
+products without prior written permission.

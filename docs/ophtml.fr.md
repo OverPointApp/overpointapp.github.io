@@ -315,3 +315,7 @@ Dans OverPoint, appuyez sur **⌘K** pour modifier directement votre présentati
 Voici le code source intégral de [`starter.html`](../examples/starter.html), avec la feuille de style, le script de navigation et les règles d’impression décrits plus haut. Enregistrez-le en `.ophtml` ou en `.html`, puis remplacez les diapositives contenues dans `<main>` par les vôtres.
 
 <!-- code: ../examples/starter.html -->
+
+## 10. Licence
+
+Copyright © 2026 OverPoint. Le texte de cette spécification OPHTML est publié sous licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), et la présentation de départ ainsi que les extraits HTML, CSS et JavaScript de ce document sont publiés sous licence [MIT No Attribution (MIT-0)](license.fr.md) (à l’exclusion des marques et éléments de marque OverPoint). Chacun peut librement créer des présentations et développer des éditeurs, visionneuses ou outils d’IA compatibles avec OPHTML sans redevance.

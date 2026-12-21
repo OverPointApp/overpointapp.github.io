@@ -104,6 +104,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13 or later",
         "privacy": "Privacy",
         "privacy_desc": "How OverPoint handles your presentations locally on your Mac and what minimal anonymous statistics the website and app collect.",
+        "license": "License",
+        "license_desc": "Software license for OverPoint for Mac, CC BY 4.0 terms for the OPHTML specification, and MIT-0 terms for starter templates.",
     },
     "ko": {
         "skip": "본문으로 건너뛰기",
@@ -147,6 +149,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13 이상",
         "privacy": "개인정보 안내",
         "privacy_desc": "발표 자료는 Mac에만 머무르며, 웹사이트와 앱이 수집하는 최소한의 익명 이용 통계를 안내합니다.",
+        "license": "라이선스",
+        "license_desc": "Mac용 OverPoint 앱 사용권, OPHTML 규격(CC BY 4.0), 시작용·예제 슬라이드 코드(MIT-0) 라이선스 안내입니다.",
     },
     "ja": {
         "skip": "本文へ移動",
@@ -190,6 +194,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13以降",
         "privacy": "プライバシー",
         "privacy_desc": "OverPointにおけるプレゼンテーションデータのローカル処理と、WebサイトおよびMacアプリの最小限の匿名統計に関する案内です。",
+        "license": "ライセンス",
+        "license_desc": "Mac版OverPointの利用許諾、OPHTML仕様（CC BY 4.0）、スターターおよびサンプルコード（MIT-0）のライセンス案内です。",
     },
     "zh-Hans": {
         "skip": "跳至正文",
@@ -233,6 +239,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13 或更高版本",
         "privacy": "隐私说明",
         "privacy_desc": "了解 OverPoint 如何在本地处理演示文稿文件，以及网站和 Mac 应用仅收集的最少匿名统计信息。",
+        "license": "许可协议",
+        "license_desc": "Mac 版 OverPoint 软件使用许可、OPHTML 规范（CC BY 4.0）以及入门与示例代码（MIT-0）许可说明。",
     },
     "fr": {
         "skip": "Aller au contenu",
@@ -276,6 +284,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13 ou ultérieur",
         "privacy": "Confidentialité",
         "privacy_desc": "Découvrez comment OverPoint traite vos présentations localement et quelles statistiques anonymes minimales le site et l’application Mac recueillent.",
+        "license": "Licence",
+        "license_desc": "Conditions de licence d’OverPoint pour Mac, de la spécification OPHTML (CC BY 4.0) et des modèles de départ (MIT-0).",
     },
     "de": {
         "skip": "Zum Inhalt",
@@ -319,6 +329,8 @@ STRINGS = {
         "mac_req": "Apple silicon · macOS 13 oder neuer",
         "privacy": "Datenschutz",
         "privacy_desc": "Erfahre, wie OverPoint deine Präsentationen lokal auf dem Mac verarbeitet und welche minimalen anonymen Nutzungsstatistiken Website und App erheben.",
+        "license": "Lizenz",
+        "license_desc": "Lizenzbedingungen für OverPoint für Mac, die OPHTML-Spezifikation (CC BY 4.0) und die Startvorlagen (MIT-0).",
     },
 }
 
@@ -381,6 +393,11 @@ def map_repo_path(repo_rel, lang):
     m = re.fullmatch(r"docs/privacy\.([A-Za-z-]+)\.md", norm)
     if m and m.group(1) in LANGUAGES:
         return f"{lang_prefix(m.group(1))}privacy/"
+    if norm == "docs/license.md":
+        return "license/"
+    m = re.fullmatch(r"docs/license\.([A-Za-z-]+)\.md", norm)
+    if m and m.group(1) in LANGUAGES:
+        return f"{lang_prefix(m.group(1))}license/"
     if norm in ("releases", "releases/"):
         return f"{prefix}releases/"
     m = re.fullmatch(r"releases/(\d+\.\d+\.\d+)\.md", norm)
@@ -969,6 +986,7 @@ def render_page(
     features_href = rel_url(out_dir, home_target) + ("?lang=en#features" if lang == "en" else "#features")
     support_href = rel_url(out_dir, f"{prefix}support/")
     privacy_href = rel_url(out_dir, f"{prefix}privacy/")
+    license_href = rel_url(out_dir, f"{prefix}license/")
     guide_href = rel_url(out_dir, guide_target)
     format_href = rel_url(out_dir, format_target)
     releases_href = rel_url(out_dir, releases_index_target)
@@ -1109,7 +1127,7 @@ def render_page(
       </article>
     </div>"""
 
-    og_type = "website" if active_section in ("support", "privacy") or page_subpath == "releases/" else "article"
+    og_type = "website" if active_section in ("support", "privacy", "license") or page_subpath == "releases/" else "article"
     breadcrumb_items = []
     for pos, (label, target) in enumerate(crumbs, 1):
         if target is None:
@@ -1217,6 +1235,7 @@ def render_page(
       <a href="{escape(releases_href, quote=True)}">{escape(s["releases"], quote=False)}</a>
       <a href="{support_href}">{escape(SUPPORT[lang]["link"])}</a>
       <a href="{privacy_href}">{escape(s["privacy"], quote=False)}</a>
+      <a href="{license_href}">{escape(s["license"], quote=False)}</a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="{icons}#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>{dialog_block}
@@ -1265,6 +1284,7 @@ def render_sitemap(versions):
         *[f"releases/{ver}/" for ver in versions],
         "support/",
         "privacy/",
+        "license/",
     ]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1301,10 +1321,12 @@ def render_404(latest_version):
             "guide": STRINGS[lg]["guide"],
             "ophtml": STRINGS[lg]["ophtml"],
             "privacy": STRINGS[lg]["privacy"],
+            "license": STRINGS[lg]["license"],
             "homeHref": "/?lang=en" if lg == "en" else f"/{lg}/",
             "guideHref": f"/{lang_prefix(lg)}guide/",
             "ophtmlHref": f"/{lang_prefix(lg)}ophtml/",
             "privacyHref": f"/{lang_prefix(lg)}privacy/",
+            "licenseHref": f"/{lang_prefix(lg)}license/",
         }
         for lg in LANGUAGES
     }
@@ -1372,6 +1394,7 @@ def render_404(latest_version):
       <a href="/releases/">{escape(s["releases"], quote=False)}</a>
       <a href="/support/">{escape(SUPPORT["en"]["link"])}</a>
       <a href="/privacy/" data-404-privacy-footer>{escape(s["privacy"], quote=False)}</a>
+      <a href="/license/" data-404-license-footer>{escape(s["license"], quote=False)}</a>
       <a class="contact" href="mailto:{CONTACT_EMAIL}"><svg aria-hidden="true" class="icon"><use href="/assets/icons.svg#mail"></use></svg><span>{escape(s["contact"], quote=False)}</span>{CONTACT_EMAIL}</a>
     </footer>
   </div>
@@ -1417,6 +1440,11 @@ def render_404(latest_version):
       if (privFooter) {{
         privFooter.textContent = t.privacy;
         privFooter.href = t.privacyHref;
+      }}
+      const licFooter = document.querySelector("[data-404-license-footer]");
+      if (licFooter) {{
+        licFooter.textContent = t.license;
+        licFooter.href = t.licenseHref;
       }}
     }})();
   </script>
@@ -1471,6 +1499,27 @@ def build_all():
             banner_actions_html="",
             toc=parsed_priv["toc"],
             article_html=parsed_priv["html"],
+            pager=None,
+            latest_version=latest,
+            include_dialog=False,
+        )
+
+        license_src = ROOT / "docs" / f"license{suffix}"
+        license_dir = f"{prefix}license"
+        parsed_lic = parse_markdown(license_src.read_text(encoding="utf-8"), "docs", license_dir, lang)
+        outputs[pathlib.Path(license_dir) / "index.html"] = render_page(
+            lang=lang,
+            out_dir=license_dir,
+            page_title=f'{parsed_lic["title"]} — OverPoint',
+            h1_title=parsed_lic["title"],
+            description=s["license_desc"],
+            active_section="license",
+            page_subpath="license/",
+            crumbs=[(s["home"], prefix), (s["license"], None)],
+            lead_html=parsed_lic["lead"],
+            banner_actions_html="",
+            toc=parsed_lic["toc"],
+            article_html=parsed_lic["html"],
             pager=None,
             latest_version=latest,
             include_dialog=False,

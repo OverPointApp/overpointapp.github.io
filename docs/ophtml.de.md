@@ -315,3 +315,7 @@ Innerhalb von OverPoint kannst du direkt mit **⌘K** über den integrierten KI-
 Dies ist der vollständige Quelltext von [`starter.html`](../examples/starter.html) mit dem Stylesheet, dem Navigationsskript und den Druckregeln, die oben beschrieben sind. Sichere ihn als `.ophtml` oder `.html` und ersetze die Folien in `<main>` durch deine eigenen.
 
 <!-- code: ../examples/starter.html -->
+
+## 10. Lizenz
+
+Copyright © 2026 OverPoint. Der Text dieser OPHTML-Spezifikation steht unter der Lizenz [Creative Commons Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); die Startpräsentation sowie die HTML-, CSS- und JavaScript-Codebeispiele in diesem Dokument stehen (mit Ausnahme der Marken und Markenassets von OverPoint) unter der Lizenz [MIT No Attribution (MIT-0)](license.de.md). Jeder darf lizenzgebührenfrei OPHTML-kompatible Präsentationen, Editoren, Viewer und KI-Tools erstellen und entwickeln.

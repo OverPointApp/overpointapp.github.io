@@ -315,3 +315,7 @@ Inside OverPoint, press **⌘K** to edit directly with the built-in AI panel. Wh
 This is the full source of [`starter.html`](../examples/starter.html), with the style sheet, navigation script, and print rules described above. Save it as `.ophtml` or `.html`, and replace the slides inside `<main>` with your own.
 
 <!-- code: ../examples/starter.html -->
+
+## 10. License
+
+Copyright © 2026 OverPoint. The prose text of this OPHTML specification is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), and the starter deck and HTML, CSS, and JavaScript code snippets in this document are licensed under [MIT No Attribution (MIT-0)](license.md) (excluding OverPoint trademarks and brand assets). Anyone may implement OPHTML-compatible decks, editors, viewers, and AI tools freely without royalties.

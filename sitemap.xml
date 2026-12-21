@@ -840,4 +840,64 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/privacy/" />
   </url>
+  <url>
+    <loc>https://overpoint.app/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ko/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/ja/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/zh-Hans/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/fr/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
+  <url>
+    <loc>https://overpoint.app/de/license/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overpoint.app/license/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/license/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/license/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/license/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/license/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://overpoint.app/de/license/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overpoint.app/license/" />
+  </url>
 </urlset>
