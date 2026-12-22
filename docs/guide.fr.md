@@ -33,6 +33,7 @@ Les mises à jour automatiques sont activées par défaut. OverPoint recherche p
 Le format de fichier par défaut d’OverPoint est **`.ophtml`**, qui contient du HTML standard encodé en UTF-8.
 
 - **Créer et ouvrir** — Au lancement, OverPoint ouvre une diapositive de titre vierge prête à être modifiée. Appuyez sur **⌘O** (**Fichier → Ouvrir…**) ou déposez un fichier sur la fenêtre pour ouvrir une présentation `.ophtml`, `.html` ou `.htm`, ou double-cliquez sur n’importe quel fichier `.ophtml` dans le Finder.
+- **Importer un fichier PowerPoint ou PDF** — Choisissez **Fichier → Importer…** (**⇧⌘I**) pour convertir un fichier existant en une nouvelle présentation OverPoint avec l’IA. Les présentations PowerPoint (`.pptx` et `.ppt`) sont converties diapositive par diapositive en conservant leur structure, le texte, les tableaux, les images et les notes du présentateur ; les fichiers PDF s’ouvrent d’abord dans la discussion afin que vous puissiez préciser le type de diapositives souhaité.
 - **Ouvrir une adresse web** — Appuyez sur **⇧⌘O** (**Fichier → Ouvrir l’adresse…**) pour charger une présentation en ligne à partir d’une URL (mode présentation uniquement).
 - **Partager pour un navigateur** — Pour partager une copie que tout le monde peut ouvrir directement dans un navigateur web, choisissez **Fichier → Exporter en HTML sans les notes…** : OverPoint crée une copie `.html` sans les notes du présentateur et laisse la présentation ouverte telle quelle. Pour transmettre aussi les notes, choisissez **Enregistrer sous…** (⇧⌘S) et terminez le nom du fichier par `.html`.
 - **Exporter en PDF** — **Fichier → Exporter en PDF…** place chaque diapositive sur sa propre page, telle qu’elle apparaît à sa dernière étape. Les notes du présentateur n’y figurent pas, le texte du PDF peut être recherché et copié, et les liens web ou e-mail visibles sur la diapositive restent cliquables.
@@ -61,7 +62,8 @@ Le ruban supérieur regroupe les outils en quatre sections :
 
 ### Diapositives, texte, images et notes
 
-- **Réorganiser, ajouter, copier et supprimer des diapositives** — Dans la liste **Diapositives** à gauche, faites glisser une diapositive pour changer son ordre, ou faites un clic droit pour insérer une **Nouvelle diapositive** (`⇧⌘N`) ou une **Diapositive vierge**, **Couper**, **Copier**, **Coller** (dans la même présentation ou dans une autre), **Dupliquer** (`⇧⌘D`) ou **Supprimer la diapositive** (au moins une diapositive doit subsister). Lorsqu’aucun objet n’est sélectionné, l’icône de corbeille du ruban supprime aussi la diapositive active.
+- **Réorganiser, ajouter, copier et supprimer des diapositives** — Dans la liste **Diapositives** à gauche, faites glisser une diapositive pour changer son ordre, ou utilisez `⇧`-clic et `⌘`-clic pour sélectionner plusieurs diapositives et les déplacer ou les supprimer ensemble. Faites un clic droit pour insérer une **Nouvelle diapositive** (`⇧⌘N`) ou une **Diapositive vierge**, **Couper**, **Copier**, **Coller** (dans la même présentation ou dans une autre), **Dupliquer** (`⇧⌘D`) ou **Supprimer la diapositive** (au moins une diapositive doit subsister). Lorsqu’aucun objet n’est sélectionné, l’icône de corbeille du ruban supprime aussi la diapositive active.
+- **Coller depuis d’autres applications (⌘V)** — Collez des cellules depuis Excel, Numbers ou Google Sheets pour insérer un tableau modifiable (double-cliquez sur une cellule pour modifier son texte), collez des formes, graphiques, dessins vectoriels, captures d’écran ou images copiées dans le Finder en conservant la transparence, ou collez du texte brut sous forme de zone de texte. Vous pouvez aussi **Couper** (`⌘X`), **Copier** (`⌘C`) et **Coller** (`⌘V`) les objets placés sur la diapositive.
 - **Texte (⌥⌘T)** — Cliquez ou faites glisser sur la diapositive pour placer une zone de texte, saisissez votre texte, puis appuyez sur `Esc` ou cliquez à l’extérieur une fois terminé. Le texte s’adapte proportionnellement à la diapositive lorsque la fenêtre est redimensionnée.
 - **Image (⌥⌘I)** — Intègre une image directement dans le fichier afin que votre présentation reste autonome en un seul fichier. Les photos volumineuses sont optimisées automatiquement.
 - **Espace réservé (⌥⌘P)** — Tracez un cadre en pointillés et décrivez la figure ou l’illustration que vous prévoyez d’ajouter. Remplacez-le vous-même plus tard ou demandez à l’IA de le remplir.
@@ -90,11 +92,11 @@ Si vous installez l’outil ou vous connectez depuis Terminal ou une application
 | Type de fichier | Ce que reçoit l’IA |
 | --- | --- |
 | PDF | Texte extrait page par page et images rendues des pages (jusqu’à 80 pages) |
-| PowerPoint (`.pptx`) | Texte des diapositives, tableaux, notes du présentateur et images intégrées (joignez aussi un export PDF si la mise en page visuelle et les couleurs comptent) |
+| PowerPoint (`.pptx`, `.ppt`) | Texte des diapositives, positions de mise en page, tableaux, notes du présentateur et images intégrées |
 | Word · RTF · ODT | Texte extrait du document |
 | Images et fichiers texte | Contenu d’origine (les images HEIC, TIFF et BMP sont automatiquement converties en PNG) |
 
-Exportez vos fichiers Keynote, Pages, Numbers ainsi que les anciens fichiers `.ppt` au format PDF ou `.pptx` avant de les joindre.
+Exportez vos fichiers Keynote, Pages et Numbers au format PDF ou `.pptx` avant de les joindre.
 
 > **Vérification de confidentialité avant l’envoi :** L’envoi d’une demande transmet au fournisseur d’IA sélectionné une copie de la présentation en cours (modifications non enregistrées comprises) ainsi que les fichiers joints. Joignez toute feuille CSS externe ou image liée dont l’agent a besoin, et assurez-vous qu’aucune donnée sensible n’y figure avant l’envoi.
 
@@ -167,9 +169,11 @@ Lorsque la diapositive a le focus, les touches ordinaires (flèches, `Space`, et
 | Raccourci | Action |
 | --- | --- |
 | ⌘N / ⌘O / ⇧⌘O | Nouvelle présentation / ouvrir un fichier / ouvrir une adresse web |
+| ⇧⌘I | Importer un fichier PowerPoint (`.ppt`, `.pptx`) ou PDF |
 | ⌘S / ⇧⌘S | Enregistrer / Enregistrer sous… |
 | ⌘Z / ⇧⌘Z | Annuler / Rétablir (couvre les retouches manuelles et les modifications de l’IA) |
-| ⇧⌘N | Insérer une nouvelle diapositive après la diapositive active |
+| ⌘X / ⌘C / ⌘V | Couper / Copier / Coller des objets, diapositives, tableaux, graphiques ou du texte |
+| ⇧⌘N / ⇧⌘D | Insérer une nouvelle diapositive / dupliquer la diapositive sélectionnée |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insérer une zone de texte / une image / un espace réservé |
 | ⌥⌘N / ⌘K | Placer le curseur dans les notes du présentateur / le volet de discussion IA |
 | ⌘R | Recharger la présentation à la diapositive active |

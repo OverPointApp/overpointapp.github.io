@@ -33,6 +33,7 @@ Automatische Updates sind standardmäßig aktiviert. OverPoint sucht im Hintergr
 Das Standarddateiformat von OverPoint ist **`.ophtml`** und enthält gewöhnliches UTF-8-HTML.
 
 - **Erstellen und öffnen** – Beim Start öffnet OverPoint eine leere Titelfolie, die du sofort bearbeiten kannst. Drücke **⌘O** (**Ablage → Öffnen …**) oder ziehe eine Datei ins Fenster, um `.ophtml`-, `.html`- oder `.htm`-Präsentationen zu öffnen, oder doppelklicke im Finder auf eine beliebige `.ophtml`-Datei.
+- **PowerPoint oder PDF importieren** – Wähle **Ablage → Importieren…** (**⇧⌘I**), um eine vorhandene Datei mit KI in eine neue OverPoint-Präsentation umzuwandeln. PowerPoint-Dateien (`.pptx` und `.ppt`) werden Folie für Folie mitsamt Layout, Text, Tabellen, Bildern und Vortragsnotizen übernommen; bei PDF-Dateien fragt OverPoint zuerst im Chat nach, welche Art von Folien erstellt werden soll.
 - **Webadresse öffnen** – Drücke **⇧⌘O** (**Ablage → Adresse öffnen …**), um eine Online-Präsentation über ihre URL zu laden (nur zum Vortragen).
 - **Für Browser teilen** – Um eine Kopie weiterzugeben, die sich direkt in jedem Webbrowser öffnen lässt, wähle **Ablage → Als HTML ohne Notizen exportieren …**: OverPoint erstellt eine `.html`-Kopie ohne die Vortragsnotizen und lässt die geöffnete Präsentation unverändert. Sollen die Notizen mitgeschickt werden, wähle **Sichern unter …** (⇧⌘S) und lass den Dateinamen auf `.html` enden.
 - **Als PDF exportieren** – **Ablage → Als PDF exportieren …** setzt jede Folie auf eine eigene Seite, so wie sie bei ihrem letzten Schritt aussieht. Vortragsnotizen sind nicht enthalten, der Text im PDF lässt sich durchsuchen und kopieren, und sichtbare Web- und E-Mail-Links auf der Folie bleiben anklickbar.
@@ -61,7 +62,8 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 
 ### Folien, Text, Bilder und Notizen
 
-- **Folien anordnen, hinzufügen, kopieren und löschen** – Ziehe Folien in der Liste **Folien** auf der linken Seite an eine andere Stelle, um ihre Reihenfolge zu ändern, oder klicke dort mit der rechten Maustaste für **Neue Folie** (`⇧⌘N`), **Leere Folie einfügen**, **Ausschneiden**, **Kopieren**, **Einfügen** (auch in eine andere Präsentation), **Duplizieren** (`⇧⌘D`) oder **Folie löschen** (mindestens eine Folie muss erhalten bleiben). Ist kein Objekt ausgewählt, löscht auch das Papierkorb-Symbol in der Werkzeugleiste die aktuelle Folie.
+- **Folien anordnen, hinzufügen, kopieren und löschen** – Ziehe Folien in der Liste **Folien** auf der linken Seite an eine andere Stelle, um ihre Reihenfolge zu ändern, oder wähle mit `⇧`-Klick und `⌘`-Klick mehrere Folien aus, um sie gemeinsam zu verschieben oder zu löschen. Klicke mit der rechten Maustaste für **Neue Folie** (`⇧⌘N`), **Leere Folie einfügen**, **Ausschneiden**, **Kopieren**, **Einfügen** (auch in eine andere Präsentation), **Duplizieren** (`⇧⌘D`) oder **Folie löschen** (mindestens eine Folie muss erhalten bleiben). Ist kein Objekt ausgewählt, löscht auch das Papierkorb-Symbol in der Werkzeugleiste die aktuelle Folie.
+- **Aus anderen Apps einfügen (⌘V)** – Füge Zellen aus Excel, Numbers oder Google Tabellen als bearbeitbare Tabelle ein (Doppelklick auf eine Zelle bearbeitet den Text), füge Formen, Diagramme, Vektorgrafiken, Bildschirmfotos oder im Finder kopierte Bilddateien unter Erhalt der Transparenz ein oder füge reinen Text als Textfeld ein. Auf der Folie platzierte Objekte lassen sich ebenfalls mit **Ausschneiden** (`⌘X`), **Kopieren** (`⌘C`) und **Einfügen** (`⌘V`) bearbeiten.
 - **Text (⌥⌘T)** – Klicke oder ziehe auf der Folie, um ein Textfeld zu platzieren, tippe deinen Text ein und drücke zum Abschluss `Esc` oder klicke außerhalb des Felds. Beim Ändern der Fenstergröße skaliert der Text proportional mit der Folie.
 - **Bild (⌥⌘I)** – Bettet ein Bild direkt in die Datei ein, sodass deine Präsentation als einzelne Datei portabel bleibt. Große Fotos werden automatisch optimiert.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.
@@ -90,11 +92,11 @@ Wenn du die Installation oder Anmeldung außerhalb von OverPoint im Terminal ode
 | Dateityp | Was die KI erhält |
 | --- | --- |
 | PDF | Text pro Seite sowie gerenderte Seitenbilder (bis zu 80 Seiten) |
-| PowerPoint (`.pptx`) | Folientext, Tabellen, Vortragsnotizen und eingebettete Bilder (hänge zusätzlich einen PDF-Export an, wenn visuelles Layout und Farben wichtig sind) |
+| PowerPoint (`.pptx`, `.ppt`) | Folientext, Layoutpositionen, Tabellen, Vortragsnotizen und eingebettete Bilder |
 | Word · RTF · ODT | Extrahierter Dokumenttext |
 | Bilder und Textdateien | Originalinhalt (HEIC, TIFF und BMP werden automatisch in PNG umgewandelt) |
 
-Exportiere Dateien aus Keynote, Pages und Numbers sowie ältere `.ppt`-Dateien vor dem Anhängen als PDF oder `.pptx`.
+Exportiere Dateien aus Keynote, Pages und Numbers vor dem Anhängen als PDF oder `.pptx`.
 
 > **Datenschutzprüfung vor dem Senden:** Beim Senden einer Anfrage werden eine Kopie der aktuellen Präsentation (einschließlich ungesicherter Änderungen) sowie alle angehängten Dateien an den gewählten KI-Anbieter hochgeladen. Hänge externe CSS-Dateien oder verknüpfte Bilder an, die der Agent benötigt, und prüfe die Unterlagen vor dem Senden auf vertrauliche Daten.
 
@@ -167,9 +169,11 @@ Hat die Folie den Fokus, gehen gewöhnliche Tasten (Pfeiltasten, `Leertaste` usw
 | Kurzbefehl | Aktion |
 | --- | --- |
 | ⌘N / ⌘O / ⇧⌘O | Neue Präsentation / Datei öffnen / Webadresse öffnen |
+| ⇧⌘I | PowerPoint- (`.ppt`, `.pptx`) oder PDF-Datei importieren |
 | ⌘S / ⇧⌘S | Sichern / Sichern unter … |
 | ⌘Z / ⇧⌘Z | Widerrufen / Wiederholen (umfasst manuelle und KI-Änderungen) |
-| ⇧⌘N | Neue Folie nach der aktuellen einfügen |
+| ⌘X / ⌘C / ⌘V | Objekte, Folien, Tabellen, Grafiken oder Text ausschneiden / kopieren / einfügen |
+| ⇧⌘N / ⇧⌘D | Neue Folie einfügen / ausgewählte Folie duplizieren |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Textfeld / Bild / Bildplatzhalter einfügen |
 | ⌥⌘N / ⌘K | Fokus auf Vortragsnotizen / KI-Chat setzen |
 | ⌘R | Präsentation bei der aktuellen Folie neu laden |

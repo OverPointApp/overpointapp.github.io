@@ -33,6 +33,7 @@ Automatic updates are enabled by default. OverPoint periodically checks for new 
 OverPoint’s default file format is **`.ophtml`**, which contains standard UTF-8 HTML.
 
 - **Create and open** — Launching OverPoint opens a blank title slide ready to edit. Press **⌘O** or drop a file onto the window to open `.ophtml`, `.html`, or `.htm` decks, or double-click any `.ophtml` file in Finder.
+- **Import PowerPoint or PDF** — Choose **File → Import…** (**⇧⌘I**) to turn an existing file into a new OverPoint presentation with AI. PowerPoint files (`.pptx` and `.ppt`) convert slide by slide while keeping their layout, text, tables, pictures, and speaker notes; PDF files open in chat first so you can say what kind of slides you want made.
 - **Open a URL** — Press **⇧⌘O** to load an online deck from a web address (presentation only).
 - **Share for browsers** — To share a copy anyone can open directly in a web browser, choose **File → Export as HTML without Notes…**, which makes an `.html` copy with the speaker notes taken out and leaves the open deck as it is. To send the notes along too, choose **Save As…** (⇧⌘S) and end the filename with `.html`.
 - **Export as PDF** — **File → Export as PDF…** gives each slide a page of its own, as it looks at its last step. Speaker notes are left out, the text in the PDF can be searched and copied, and web and email links on the slide remain clickable.
@@ -61,7 +62,8 @@ The top ribbon organizes tools into four groups:
 
 ### Slides, text, pictures, and notes
 
-- **Arrange, add, copy, and delete slides** — Drag slides in the **Slides** list on the left to reorder them, or right-click there to insert a **New Slide** (`⇧⌘N`) or a **Blank Slide**, **Cut**, **Copy**, **Paste** (within the deck or into another), **Duplicate** (`⇧⌘D`), or **Delete Slide** (at least one slide must remain). On the slide itself, clicking the trash button with no object selected also deletes the current slide.
+- **Arrange, add, copy, and delete slides** — Drag slides in the **Slides** list on the left to reorder them, or `⇧`-click and `⌘`-click to select multiple slides and move or delete them together. Right-click in the list to insert a **New Slide** (`⇧⌘N`) or a **Blank Slide**, **Cut**, **Copy**, **Paste** (within the deck or into another), **Duplicate** (`⇧⌘D`), or **Delete Slide** (at least one slide must remain). On the slide itself, clicking the trash button with no object selected also deletes the current slide.
+- **Paste from other apps (⌘V)** — Paste cells from Excel, Numbers, or Google Sheets to add an editable table (double-click any cell to edit), paste shapes, charts, vector graphics, screenshots, or copied Finder images with transparency preserved, or paste plain text as a text box. You can also **Cut** (`⌘X`), **Copy** (`⌘C`), and **Paste** (`⌘V`) objects placed on the slide.
 - **Text (⌥⌘T)** — Click or drag on the slide to place a text box, type, and press `Esc` or click outside when done. Text scales proportionally with the slide when the window resizes.
 - **Picture (⌥⌘I)** — Embeds an image directly inside the file so your deck stays portable as a single file. Large photos are optimized automatically.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.
@@ -90,11 +92,11 @@ If you install or sign in from Terminal or a desktop app outside OverPoint, clic
 | File type | What the AI receives |
 | --- | --- |
 | PDF | Per-page text and rendered page images (up to 80 pages) |
-| PowerPoint (`.pptx`) | Slide text, tables, speaker notes, and embedded images (attach a PDF export too if visual layout and colors matter) |
+| PowerPoint (`.pptx`, `.ppt`) | Slide text, layout positions, tables, speaker notes, and embedded images |
 | Word · RTF · ODT | Extracted document text |
 | Images and text files | Original contents (HEIC, TIFF, and BMP convert to PNG automatically) |
 
-Export Keynote, Pages, Numbers, and legacy `.ppt` files to PDF or `.pptx` before attaching.
+Export Keynote, Pages, and Numbers files to PDF or `.pptx` before attaching.
 
 > **Privacy check before sending:** Sending a request uploads a copy of the current presentation (including unsaved edits) and attached files to the selected AI provider. Attach any external CSS or linked images the agent needs, and check for sensitive data before sending.
 
@@ -167,9 +169,11 @@ When the slide has focus, ordinary keys (arrows, `Space`, etc.) go to the slide 
 | Shortcut | Action |
 | --- | --- |
 | ⌘N / ⌘O / ⇧⌘O | New deck / open file / open web URL |
+| ⇧⌘I | Import a PowerPoint (`.ppt`, `.pptx`) or PDF file |
 | ⌘S / ⇧⌘S | Save / Save As… |
 | ⌘Z / ⇧⌘Z | Undo / Redo (covers both manual and AI edits) |
-| ⇧⌘N | Insert a new slide after the current one |
+| ⌘X / ⌘C / ⌘V | Cut / Copy / Paste objects, slides, tables, graphics, or text |
+| ⇧⌘N / ⇧⌘D | Insert a new slide / duplicate the selected slide |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insert text box / picture / picture placeholder |
 | ⌥⌘N / ⌘K | Focus speaker notes / AI chat pane |
 | ⌘R | Reload the deck at the current slide |
