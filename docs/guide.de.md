@@ -62,8 +62,8 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 
 ### Folien, Text, Bilder und Notizen
 
-- **Folien anordnen, hinzufügen, kopieren und löschen** – Ziehe Folien in der Liste **Folien** auf der linken Seite an eine andere Stelle, um ihre Reihenfolge zu ändern, oder wähle mit `⇧`-Klick und `⌘`-Klick mehrere Folien aus, um sie gemeinsam zu verschieben oder zu löschen. Klicke mit der rechten Maustaste für **Neue Folie** (`⇧⌘N`), **Leere Folie einfügen**, **Ausschneiden**, **Kopieren**, **Einfügen** (auch in eine andere Präsentation), **Duplizieren** (`⇧⌘D`) oder **Folie löschen** (mindestens eine Folie muss erhalten bleiben). Ist kein Objekt ausgewählt, löscht auch das Papierkorb-Symbol in der Werkzeugleiste die aktuelle Folie.
-- **Aus anderen Apps einfügen (⌘V)** – Füge Zellen aus Excel, Numbers oder Google Tabellen als bearbeitbare Tabelle ein (Doppelklick auf eine Zelle bearbeitet den Text), füge Formen, Diagramme, Vektorgrafiken, Bildschirmfotos oder im Finder kopierte Bilddateien unter Erhalt der Transparenz ein oder füge reinen Text als Textfeld ein. Auf der Folie platzierte Objekte lassen sich ebenfalls mit **Ausschneiden** (`⌘X`), **Kopieren** (`⌘C`) und **Einfügen** (`⌘V`) bearbeiten.
+- **Folien anordnen, hinzufügen, kopieren und löschen** – Ziehe Folien in der Liste **Folien** auf der linken Seite an eine andere Stelle, um ihre Reihenfolge zu ändern, oder wähle mit `⇧`-Klick und `⌘`-Klick mehrere Folien aus, um sie gemeinsam zu verschieben oder zu löschen. Klicke mit der rechten Maustaste für **Neue Folie** (`⇧⌘N`), **Leere Folie einfügen**, **Ausschneiden**, **Kopieren**, **Einsetzen** (auch in eine andere Präsentation), **Duplizieren** (`⇧⌘D`) oder **Folie löschen** (mindestens eine Folie muss erhalten bleiben). Ist kein Objekt ausgewählt, löscht auch das Papierkorb-Symbol in der Werkzeugleiste die aktuelle Folie.
+- **Aus anderen Apps einsetzen (⌘V)** – Setze Zellen aus Excel, Numbers oder Google Tabellen als bearbeitbare Tabelle ein (Doppelklick auf eine Zelle bearbeitet den Text), füge Formen, Diagramme, Vektorgrafiken, Bildschirmfotos oder im Finder kopierte Bilddateien unter Erhalt der Transparenz ein oder setze reinen Text als Textfeld ein. Auf der Folie platzierte Objekte lassen sich ebenfalls mit **Ausschneiden** (`⌘X`), **Kopieren** (`⌘C`) und **Einsetzen** (`⌘V`) bearbeiten.
 - **Text (⌥⌘T)** – Klicke oder ziehe auf der Folie, um ein Textfeld zu platzieren, tippe deinen Text ein und drücke zum Abschluss `Esc` oder klicke außerhalb des Felds. Beim Ändern der Fenstergröße skaliert der Text proportional mit der Folie.
 - **Bild (⌥⌘I)** – Bettet ein Bild direkt in die Datei ein, sodass deine Präsentation als einzelne Datei portabel bleibt. Große Fotos werden automatisch optimiert.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.
@@ -172,7 +172,7 @@ Hat die Folie den Fokus, gehen gewöhnliche Tasten (Pfeiltasten, `Leertaste` usw
 | ⇧⌘I | PowerPoint- (`.ppt`, `.pptx`) oder PDF-Datei importieren |
 | ⌘S / ⇧⌘S | Sichern / Sichern unter … |
 | ⌘Z / ⇧⌘Z | Widerrufen / Wiederholen (umfasst manuelle und KI-Änderungen) |
-| ⌘X / ⌘C / ⌘V | Objekte, Folien, Tabellen, Grafiken oder Text ausschneiden / kopieren / einfügen |
+| ⌘X / ⌘C / ⌘V | Objekte, Folien, Tabellen, Grafiken oder Text ausschneiden / kopieren / einsetzen |
 | ⇧⌘N / ⇧⌘D | Neue Folie einfügen / ausgewählte Folie duplizieren |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Textfeld / Bild / Bildplatzhalter einfügen |
 | ⌥⌘N / ⌘K | Fokus auf Vortragsnotizen / KI-Chat setzen |

@@ -169,7 +169,7 @@ An editor object is an element inside a slide that OverPoint creates and tracks 
 
 | Attribute | Meaning |
 | --- | --- |
-| `data-overpoint` | Object kind. Version 1.0 defines `text` (text box), `picture` (embedded picture), and `image` (placeholder describing a picture to add later). Later versions may add kinds. |
+| `data-overpoint` | Object kind. Version 1.0 defines `text` (text box), `picture` (embedded picture), `table` (editable table), and `image` (placeholder describing a picture to add later). Later versions may add kinds. |
 | `data-overpoint-id` | Document-wide unique identifier used to locate the object again in source. |
 
 OverPoint positions editor objects absolutely within their slide, storing `left`, `top`, and `width` as percentages in the `style` attribute. An `image` placeholder also stores `height` as a percentage.
@@ -177,13 +177,14 @@ OverPoint positions editor objects absolutely within their slide, storing `left`
 - **Slide body and objects** — Write the body of a slide as ordinary HTML (headings, paragraphs, lists, tables) laid out by the deck’s CSS. This text, including its `<br>` line breaks, can be retyped in place in OverPoint with a double-click. Where an element mixes text with other elements, such as `<strong>` or `<img>`, each stretch of text between them is retyped on its own. Use the in-app AI editor or the source for links, buttons, form controls, `<pre>`, and text that a script generates. Only editor objects can be moved, resized, and deleted by hand. Do not turn the whole body into objects for that reason: an object stays at its fixed position, so the layout no longer adapts when the text changes.
 - **Type size** — A new text box or placeholder starts at the slide’s body text size, reusing the deck’s `p` or `li` declaration when it produces the same size (for example `2.25em`, `2.1vw`, or `40px` on a stage scaled as a unit). Otherwise OverPoint uses `em` when slide text scales with the window, and `px` only for fixed-size text.
 - **Pictures (`picture`)** — Contains one `<img>` whose `src` is a `data:` URL so the deck remains a single file. Height follows width automatically.
+- **Tables (`table`)** — Contains a `<table>` pasted onto the slide whose cells can be retyped in place with a double-click.
 - **Headings** — A text box can be a heading element. The title OverPoint adds to a new slide is an `<h2>` (or the heading level used on other slides) and is also a `data-overpoint="text"` object.
 - **Extra properties and preservation** — Any kind-specific properties belong in `data-overpoint-…` attributes on that element. Reserve these attributes for editor objects: preserve their IDs and positions when editing, assign new unique IDs when duplicating, and strip `data-overpoint*` attributes when replacing an `image` placeholder with finished content. If an OverPoint version does not recognize an object kind, it displays the element as drawn, disables direct editing on it, and leaves its source untouched.
 
 ### Adding and removing slides
 
 - **Adding a slide** — OverPoint inserts the new slide directly after the current one, using the current slide’s tag and the classes shared by every slide in the file (without `is-active`) so the deck’s CSS and script recognize it. It assigns a unique `slide-N` `id` and a title `text` object, then reloads the deck because deck scripts usually count slides at load time. If the deck does not count the new element as a slide, OverPoint leaves the file unchanged and reports why.
-- **Removing a slide** — OverPoint removes the slide element and its preceding line break, refusing to remove the last remaining slide. If the removed slide carried the file’s only `is-active`, OverPoint moves `is-active` to the next slide (or the previous slide at the end of the deck) so exactly one slide still starts active, then reloads the deck.
+- **Removing a slide** — OverPoint removes the slide element and its preceding line break, refusing to remove the last remaining slide. If a deck script or another slide references DOM hooks or SVG `<defs>` inside the removed slide, OverPoint may leave a hidden `data-overpoint-stub` placeholder stripped of slide text and notes so the remaining slides keep working. If the removed slide carried the file’s only `is-active`, OverPoint moves `is-active` to the next slide (or the previous slide at the end of the deck) so exactly one slide still starts active, then reloads the deck.
 - **New deck template** — **File → New** creates a minimal OPHTML 1.0 deck containing a cover slide with editable title and subtitle text boxes, a base stylesheet for headings and body text, and the same navigation script and print rules as the starter deck.
 
 ## 5. Extensibility and versioning
@@ -194,7 +195,7 @@ These rules ensure that OPHTML decks authored today remain valid in future versi
 
 | Reserved for OPHTML | Used in 1.0 |
 | --- | --- |
-| `data-overpoint` and every attribute beginning with `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-version` |
+| `data-overpoint` and every attribute beginning with `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-stub`, `data-overpoint-version` |
 | Global `window.OverPointDeck` | The [custom slide engine API](#6-custom-slide-engine-api) |
 | Globals beginning with `__overpoint` or `__OVERPOINT`, and elements named `overpoint-…` | Runtime objects injected while displaying a deck (never saved to the file) |
 
@@ -207,7 +208,7 @@ Every OPHTML attribute lives on the element it describes across three scopes:
 | Scope | Element | Defined in 1.0 |
 | --- | --- | --- |
 | Deck | `<html>` | `data-overpoint-version` |
-| Slide | Slide element | `id`, `data-title`, `data-section`, `data-steps`, `data-step` |
+| Slide | Slide element (or hidden stub) | `id`, `data-title`, `data-section`, `data-steps`, `data-step`, `data-overpoint-stub` |
 | Object / element | Element inside a slide | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
 Future versions extend OPHTML by adding attributes in one of these scopes or introducing new [editor object](#editor-objects) kinds. Values are plain-text integers, keywords, or short strings; boolean switches are enabled by attribute presence, like `hidden`.

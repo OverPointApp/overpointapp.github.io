@@ -169,7 +169,7 @@ Ein Editor-Objekt ist ein Element innerhalb einer Folie, das OverPoint mithilfe 
 
 | Attribut | Bedeutung |
 | --- | --- |
-| `data-overpoint` | Objektart. Version 1.0 definiert `text` (Textfeld), `picture` (eingebettetes Bild) und `image` (Platzhalter mit Beschreibung eines später einzufügenden Bilds). Spätere Versionen können weitere Arten ergänzen. |
+| `data-overpoint` | Objektart. Version 1.0 definiert `text` (Textfeld), `picture` (eingebettetes Bild), `table` (bearbeitbare Tabelle) und `image` (Platzhalter mit Beschreibung eines später einzufügenden Bilds). Spätere Versionen können weitere Arten ergänzen. |
 | `data-overpoint-id` | Dokumentweit eindeutige Kennung, um das Objekt im Quelltext wiederzufinden. |
 
 OverPoint positioniert Editor-Objekte absolut innerhalb ihrer Folie und speichert `left`, `top` und `width` als Prozentwerte im `style`-Attribut. Ein `image`-Platzhalter speichert zusätzlich `height` als Prozentwert.
@@ -177,13 +177,14 @@ OverPoint positioniert Editor-Objekte absolut innerhalb ihrer Folie und speicher
 - **Folieninhalt und Objekte** – Schreibe den Inhalt einer Folie als gewöhnliches HTML (Überschriften, Absätze, Listen, Tabellen), das vom CSS der Präsentation angeordnet wird. Dieser Text lässt sich samt seinen Zeilenumbrüchen mit `<br>` in OverPoint per Doppelklick an Ort und Stelle umschreiben. Stehen in einem Element neben dem Text andere Elemente wie `<strong>` oder `<img>`, wird jeder Textabschnitt dazwischen einzeln umgeschrieben. Links, Schaltflächen, Formularelemente, `<pre>` und Text, den ein Skript erzeugt, änderst du mit dem integrierten KI-Editor oder im Quelltext. Von Hand verschieben, in der Größe ändern und löschen lassen sich nur Editor-Objekte. Mache deshalb aber nicht den gesamten Inhalt zu Objekten: Ein Objekt bleibt an seiner festen Position, sodass sich das Layout nicht mehr anpasst, wenn sich der Text ändert.
 - **Schriftgröße** – Ein neues Textfeld oder ein neuer Platzhalter übernimmt zunächst die Fließtextgröße der Folie und verwendet die `p`- oder `li`-Deklaration der Präsentation wieder, sofern sie dieselbe Größe ergibt (etwa `2.25em`, `2.1vw` oder `40px` auf einer als Einheit skalierten Bühne). Andernfalls nutzt OverPoint `em`, wenn Folientext mit dem Fenster skaliert, und `px` nur bei fester Textgröße.
 - **Bilder (`picture`)** – Enthält ein einzelnes `<img>`-Element mit einer `data:`-URL als `src`, damit die Präsentation eine einzelne Datei bleibt. Die Höhe passt sich automatisch der Breite an.
+- **Tabellen (`table`)** – Enthält ein auf die Folie eingesetztes `<table>`-Element, dessen Zellen sich per Doppelklick an Ort und Stelle umschreiben lassen.
 - **Überschriften** – Ein Textfeld kann ein Überschriftselement sein. Der Titel, den OverPoint einer neuen Folie hinzufügt, ist ein `<h2>` (oder die auf anderen Folien genutzte Überschriftsebene) und zugleich ein `data-overpoint="text"`-Objekt.
 - **Zusätzliche Eigenschaften und Erhalt** – Artspezifische Eigenschaften gehören in `data-overpoint-…`-Attribute auf demselben Element. Halte diese Attribute für Editor-Objekte frei: Bewahre beim Bearbeiten ihre IDs und Positionen, vergib beim Duplizieren neue eindeutige IDs und entferne `data-overpoint*`-Attribute, wenn du einen `image`-Platzhalter durch fertigen Inhalt ersetzt. Erkennt eine OverPoint-Version eine Objektart nicht, zeigt sie das Element wie gezeichnet an, deaktiviert die direkte Bearbeitung daran und lässt seinen Quelltext unangetastet.
 
 ### Folien hinzufügen und entfernen
 
 - **Folie hinzufügen** – OverPoint fügt die neue Folie direkt nach der aktuellen ein und übernimmt das Tag der aktuellen Folie sowie die Klassen, die alle Folien der Datei gemeinsam haben (ohne `is-active`), damit CSS und Skript der Präsentation sie erkennen. Es vergibt eine eindeutige `id` der Form `slide-N` sowie ein Titel-`text`-Objekt und lädt die Präsentation anschließend neu, da Präsentationsskripte Folien meist beim Laden zählen. Zählt die Präsentation das neue Element nicht als Folie, lässt OverPoint die Datei unverändert und meldet den Grund.
-- **Folie entfernen** – OverPoint entfernt das Folienelement samt vorangehendem Zeilenumbruch und verweigert das Löschen der letzten verbleibenden Folie. Trug die entfernte Folie das einzige `is-active` der Datei, verschiebt OverPoint `is-active` auf die nächste Folie (oder am Ende der Präsentation auf die vorherige), sodass weiterhin genau eine Folie aktiv startet, und lädt die Präsentation anschließend neu.
+- **Folie entfernen** – OverPoint entfernt das Folienelement samt vorangehendem Zeilenumbruch und verweigert das Löschen der letzten verbleibenden Folie. Verweist ein Skript der Präsentation oder eine andere Folie auf DOM-Elemente oder SVG-`<defs>` innerhalb der entfernten Folie, kann OverPoint ein ausgeblendetes `data-overpoint-stub`-Platzhalterelement ohne Folientext und Notizen stehen lassen, damit die übrigen Folien weiterhin funktionieren. Trug die entfernte Folie das einzige `is-active` der Datei, verschiebt OverPoint `is-active` auf die nächste Folie (oder am Ende der Präsentation auf die vorherige), sodass weiterhin genau eine Folie aktiv startet, und lädt die Präsentation anschließend neu.
 - **Vorlage für neue Präsentationen** – **Ablage → Neu** erzeugt eine minimale OPHTML-1.0-Präsentation mit einer Titelfolie samt bearbeitbaren Textfeldern für Titel und Untertitel, einem Basis-Stylesheet für Überschriften und Fließtext sowie demselben Navigationsskript und denselben Druckregeln wie in der Startpräsentation.
 
 ## 5. Erweiterbarkeit und Versionierung
@@ -194,7 +195,7 @@ Diese Regeln stellen sicher, dass heute verfasste OPHTML-Präsentationen in kün
 
 | Für OPHTML reserviert | In 1.0 verwendet |
 | --- | --- |
-| `data-overpoint` sowie jedes Attribut mit dem Präfix `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-version` |
+| `data-overpoint` sowie jedes Attribut mit dem Präfix `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-stub`, `data-overpoint-version` |
 | Globales Objekt `window.OverPointDeck` | Die [API für eigene Folien-Engines](#6-api-für-eigene-folien-engines) |
 | Globale Variablen mit Präfix `__overpoint` oder `__OVERPOINT` sowie Elemente der Form `overpoint-…` | Zur Laufzeit während der Anzeige injizierte Objekte (werden nie in die Datei geschrieben) |
 
@@ -207,7 +208,7 @@ Jedes OPHTML-Attribut steht direkt auf dem Element, das es beschreibt, verteilt 
 | Bereich | Element | In 1.0 definiert |
 | --- | --- | --- |
 | Präsentation | `<html>` | `data-overpoint-version` |
-| Folie | Folienelement | `id`, `data-title`, `data-section`, `data-steps`, `data-step` |
+| Folie | Folienelement (oder ausgeblendeter Platzhalter) | `id`, `data-title`, `data-section`, `data-steps`, `data-step`, `data-overpoint-stub` |
 | Objekt / Element | Element innerhalb einer Folie | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
 Künftige Versionen erweitern OPHTML, indem sie Attribute in einem dieser Bereiche ergänzen oder neue Arten für [Editor-Objekte](#editor-objekte) einführen. Werte sind ganze Zahlen, Schlüsselwörter oder kurze Zeichenketten im Klartext; boolesche Schalter werden wie `hidden` allein durch das Vorhandensein des Attributs aktiviert.

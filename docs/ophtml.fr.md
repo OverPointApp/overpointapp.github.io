@@ -169,7 +169,7 @@ Un objet de l’éditeur est un élément placé à l’intérieur d’une diapo
 
 | Attribut | Signification |
 | --- | --- |
-| `data-overpoint` | Type d’objet. La version 1.0 définit `text` (zone de texte), `picture` (image intégrée) et `image` (espace réservé décrivant une image à ajouter plus tard). Les versions ultérieures pourront ajouter d’autres types. |
+| `data-overpoint` | Type d’objet. La version 1.0 définit `text` (zone de texte), `picture` (image intégrée), `table` (tableau modifiable) et `image` (espace réservé décrivant une image à ajouter plus tard). Les versions ultérieures pourront ajouter d’autres types. |
 | `data-overpoint-id` | Identifiant unique à l’échelle du document permettant de retrouver l’objet dans le code source. |
 
 OverPoint positionne les objets de l’éditeur en absolu dans leur diapositive, en enregistrant `left`, `top` et `width` en pourcentages dans l’attribut `style`. Un espace réservé `image` enregistre également `height` en pourcentage.
@@ -177,13 +177,14 @@ OverPoint positionne les objets de l’éditeur en absolu dans leur diapositive,
 - **Contenu de la diapositive et objets** — Rédigez le contenu d’une diapositive en HTML ordinaire (titres, paragraphes, listes, tableaux), mis en page par le CSS de la présentation. Dans OverPoint, un double-clic permet de réécrire ce texte sur place, sauts de ligne `<br>` compris. Si un élément mêle du texte à d’autres éléments, comme `<strong>` ou `<img>`, chaque portion de texte située entre eux se réécrit séparément. Les liens, les boutons, les champs de formulaire, les `<pre>` et le texte que produit un script se modifient avec l’éditeur IA intégré ou dans le code source. Seuls les objets de l’éditeur peuvent être déplacés, redimensionnés et supprimés à la main. Ne transformez pas pour autant tout le contenu en objets : un objet reste à sa position fixe, si bien que la mise en page ne s’adapte plus lorsque le texte change.
 - **Corps du texte** — Une nouvelle zone de texte ou un nouvel espace réservé reprend la taille du texte courant de la diapositive, en réutilisant la déclaration `p` ou `li` de la présentation lorsqu’elle produit la même taille (par exemple `2.25em`, `2.1vw`, ou `40px` sur une scène redimensionnée d’un bloc). Sinon, OverPoint utilise `em` lorsque le texte s’adapte à la fenêtre, et `px` uniquement pour du texte de taille fixe.
 - **Images (`picture`)** — Contient une unique balise `<img>` dont l’attribut `src` est une URL `data:` afin que la présentation tienne toujours en un seul fichier. La hauteur suit automatiquement la largeur.
+- **Tableaux (`table`)** — Contient une balise `<table>` collée sur la diapositive dont chaque cellule peut être réécrite sur place d’un double-clic.
 - **Titres** — Une zone de texte peut être un élément de titre. Le titre qu’OverPoint ajoute à une nouvelle diapositive est un `<h2>` (ou le niveau de titre utilisé sur les autres diapositives) et constitue lui aussi un objet `data-overpoint="text"`.
 - **Propriétés supplémentaires et préservation** — Toute propriété propre à un type d’objet se place dans des attributs `data-overpoint-…` sur cet élément. Réservez ces attributs aux objets de l’éditeur : conservez leurs identifiants et leurs positions lors des modifications, attribuez de nouveaux identifiants uniques en cas de duplication et retirez les attributs `data-overpoint*` lorsque vous remplacez un espace réservé `image` par son contenu définitif. Si une version d’OverPoint ne reconnaît pas un type d’objet, elle affiche l’élément tel quel, désactive son édition directe et laisse son code source intact.
 
 ### Ajout et suppression de diapositives
 
 - **Ajout d’une diapositive** — OverPoint insère la nouvelle diapositive juste après la diapositive active, en reprenant la balise de celle-ci ainsi que les classes communes à toutes les diapositives du fichier (sans `is-active`) afin que le CSS et le script de la présentation la reconnaissent. Il lui attribue un `id` unique `slide-N` et un objet `text` de titre, puis recharge la présentation car les scripts comptent généralement les diapositives au chargement. Si la présentation ne comptabilise pas le nouvel élément comme une diapositive, OverPoint laisse le fichier inchangé et en indique la raison.
-- **Suppression d’une diapositive** — OverPoint retire l’élément de diapositive ainsi que le saut de ligne qui le précède, et refuse de supprimer la dernière diapositive restante. Si la diapositive supprimée portait l’unique classe `is-active` du fichier, OverPoint déplace `is-active` sur la diapositive suivante (ou sur la précédente en fin de présentation) afin qu’exactement une diapositive reste active au démarrage, puis recharge la présentation.
+- **Suppression d’une diapositive** — OverPoint retire l’élément de diapositive ainsi que le saut de ligne qui le précède, et refuse de supprimer la dernière diapositive restante. Si un script de la présentation ou une autre diapositive fait référence à des éléments du DOM ou à des `<defs>` SVG situés dans la diapositive supprimée, OverPoint peut laisser un élément masqué `data-overpoint-stub` vidé de son texte et de ses notes afin que les diapositives restantes continuent de fonctionner. Si la diapositive supprimée portait l’unique classe `is-active` du fichier, OverPoint déplace `is-active` sur la diapositive suivante (ou sur la précédente en fin de présentation) afin qu’exactement une diapositive reste active au démarrage, puis recharge la présentation.
 - **Modèle de nouvelle présentation** — **Fichier → Nouveau** crée une présentation OPHTML 1.0 minimale contenant une diapositive de couverture dotée de zones de texte modifiables pour le titre et le sous-titre, une feuille de style de base pour les titres et le corps de texte, ainsi que le même script de navigation et les mêmes règles d’impression que la présentation de départ.
 
 ## 5. Extensibilité et gestion des versions
@@ -194,7 +195,7 @@ Ces règles garantissent que les présentations OPHTML créées aujourd’hui re
 
 | Réservé à OPHTML | Utilisé en 1.0 |
 | --- | --- |
-| `data-overpoint` et tout attribut commençant par `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-version` |
+| `data-overpoint` et tout attribut commençant par `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-stub`, `data-overpoint-version` |
 | Objet global `window.OverPointDeck` | L’[API de moteur de diapositives personnalisé](#6-api-de-moteur-de-diapositives-personnalisé) |
 | Variables globales commençant par `__overpoint` ou `__OVERPOINT`, et éléments nommés `overpoint-…` | Objets d’exécution injectés pendant l’affichage d’une présentation (jamais enregistrés dans le fichier) |
 
@@ -207,7 +208,7 @@ Chaque attribut OPHTML se place directement sur l’élément qu’il décrit, s
 | Portée | Élément | Défini en 1.0 |
 | --- | --- | --- |
 | Présentation | `<html>` | `data-overpoint-version` |
-| Diapositive | Élément de diapositive | `id`, `data-title`, `data-section`, `data-steps`, `data-step` |
+| Diapositive | Élément de diapositive (ou élément masqué de remplacement) | `id`, `data-title`, `data-section`, `data-steps`, `data-step`, `data-overpoint-stub` |
 | Objet / élément | Élément à l’intérieur d’une diapositive | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
 Les versions futures étendront OPHTML en ajoutant des attributs dans l’une de ces portées ou en introduisant de nouveaux types d’[objets de l’éditeur](#objets-de-léditeur). Les valeurs sont des entiers en texte brut, des mots-clés ou des chaînes courtes ; les indicateurs booléens s’activent par la simple présence de l’attribut, à la manière de `hidden`.
