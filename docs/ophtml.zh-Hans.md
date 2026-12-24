@@ -34,6 +34,7 @@
 | 推荐 | 容器 | 将所有幻灯片作为单个 `<main>` 元素的直接子元素。 |
 | 推荐 | 幻灯片标识 (`id`) | 为每张幻灯片分配以字母开头且在整份文档中唯一的 `id`，并在重新排序或重命名幻灯片时保留该 `id`。内部链接（如 `<a href="#time-plan">`）和源代码编辑都依赖 `id` 来保持与对应幻灯片的关联。 |
 | 可选 | 章节标签 | 在需要在幻灯片列表标题旁显示章节标签的幻灯片上设置 `data-section="议程"` 等属性。 |
+| 可选 | 跳过的幻灯片 | 为幻灯片添加 `data-overpoint-skip`，可让它不出现在演讲中。放映时，OverPoint 无论向前还是向后翻页都会略过它，只有从幻灯片列表中选择它或直接从它开始放映时才会显示。它仍会计入幻灯片总数，并保留在导出的文件和浏览器视图中。 |
 
 使用[自定义幻灯片引擎](#6-自定义幻灯片引擎-api)的演示文稿可以不使用这些元素，自行绘制幻灯片。此时由 `window.OverPointDeck` 代替第 1 至 3 节中的元素和属性，提供幻灯片数量、位置、步骤、标题和备注；方向键仍遵循第 2 节的规则。这类演示文稿可以照常放映，但无法在 OverPoint 中手动编辑幻灯片。
 
@@ -174,17 +175,17 @@ OverPoint 会在三个 Web 视图中同时载入同一份 OPHTML 文档——**�
 
 OverPoint 在所属幻灯片内对编辑器对象采用绝对定位，以百分比（`%`）形式将 `left`、`top` 和 `width` 写入 `style` 属性。`image` 占位符还会以百分比形式记录 `height`。
 
-- **幻灯片正文与对象** — 幻灯片正文使用标题、段落、列表、表格等普通 HTML 编写，由演示文稿的 CSS 排版。这些文字连同其中的 `<br>` 换行，都可以在 OverPoint 中双击并就地改写。如果一个元素中还夹杂 `<strong>`、`<img>` 等其他元素，它们之间的每段文字需分别改写。链接、按钮、表单控件、`<pre>` 以及由脚本生成的文字，请通过应用内 AI 编辑器或源代码修改。能够手动移动、调整大小和删除的只有编辑器对象。但不要因此把整个正文都做成对象：对象固定在指定位置，文字长短变化时版式不会随之调整。
+- **幻灯片正文与对象** — 幻灯片正文使用标题、段落、列表、表格等普通 HTML 编写，由演示文稿的 CSS 排版。这些文字连同其中的 `<br>` 换行，都可以在 OverPoint 中双击并就地改写。如果一个元素中还夹杂 `<strong>`、`<img>` 等其他元素，它们之间的每段文字需分别改写。链接、按钮、表单控件、`<pre>` 以及由脚本生成的文字，请通过应用内 AI 编辑器或源代码修改。能够手动移动、调整大小、设置格式和删除的只有编辑器对象。但不要因此把整个正文都做成对象：对象固定在指定位置，文字长短变化时版式不会随之调整。
 - **字号大小** — 新建的文本框或占位符默认采用幻灯片的正文字号；如果文稿原有的 `p` 或 `li` 声明能产生相同大小（例如 `2.25em`、`2.1vw`，或整体缩放舞台上的 `40px`），则会直接复用该单位。否则，当幻灯片文字随窗口缩放时使用 `em`，仅在固定字号时使用 `px`。
 - **图片 (`picture`)** — 内部包含一个 `src` 为 `data:` URL 的 `<img>`，使演示文稿保持为单个文件。高度随宽度自动等比计算。
-- **表格 (`table`)** — 内部包含粘贴到幻灯片上的 `<table>`，双击任意单元格即可就地改写内容。
+- **表格 (`table`)** — 内部包含一个在 OverPoint 中添加或粘贴到幻灯片上的 `<table>`。双击任意单元格即可就地改写内容；如果没有合并单元格，还可以添加或删除行和列。
 - **标题** — 文本框也可以是标题元素。OverPoint 为新建幻灯片添加的标题是 `<h2>`（或与其他幻灯片一致的标题层级），同时也是 `data-overpoint="text"` 对象。
 - **附加属性与保留规则** — 特定对象类型的附加属性统一存放在该元素的 `data-overpoint-…` 属性中。请将这些属性保留给编辑器对象：编辑时保留其 ID 和位置，复制时分配新的唯一 ID，将 `image` 占位符替换为成品内容时移除 `data-overpoint*` 属性。如果某个版本的 OverPoint 遇到无法识别的对象类型，会按原样渲染显示该元素，禁用对其的直接手动编辑，并保持其源代码不变。
 
 ### 添加与删除幻灯片
 
-- **添加幻灯片** — OverPoint 会在当前幻灯片之后直接插入新幻灯片，复用当前幻灯片的标签名以及文件中所有幻灯片共有的类名（不包含 `is-active`），使文稿的 CSS 和脚本能自动识别它。随后分配唯一的 `slide-N` `id` 和一个标题 `text` 对象，并重新载入演示文稿（因为文稿脚本通常在加载时统计页数）。如果文稿未能将新元素识别为幻灯片，OverPoint 会保持原文件不变并告知原因。
-- **删除幻灯片** — OverPoint 会移除该幻灯片元素及其前方的换行符，并拒绝删除仅剩的最后一张幻灯片。如果文稿脚本或其他幻灯片引用了被删幻灯片内的 DOM 钩子或 SVG `<defs>`，OverPoint 可能会保留一个已清空正文与演讲者备注的隐藏占位元素（`data-overpoint-stub`），以确保其余幻灯片继续正常工作。如果被删除的幻灯片带有文件中唯一的 `is-active`，OverPoint 会将 `is-active` 移交给下一张幻灯片（位于末尾时则移交给上一张），确保初始状态下仍有且仅有一张激活幻灯片，然后重新载入演示文稿。
+- **添加幻灯片** — OverPoint 会在当前幻灯片之后直接插入新幻灯片，复用当前幻灯片的标签名以及文件中所有幻灯片共有的类名（不包含 `is-active`），使文稿的 CSS 和脚本能自动识别它。随后分配唯一的 `slide-N` `id` 和一个标题 `text` 对象，并重新载入演示文稿（因为文稿脚本通常在加载时统计页数）。如果文稿脚本依靠连续的 `data-slide` 编号查找幻灯片，OverPoint 会为后面的幻灯片重新编号。如果文稿未能将新元素识别为幻灯片，或者文稿脚本依靠 `id` 中的连续编号查找幻灯片，而新幻灯片会打断这一顺序，OverPoint 会保持原文件不变并告知原因。
+- **删除幻灯片** — OverPoint 会移除该幻灯片元素及其前方的换行符，并拒绝删除仅剩的最后一张幻灯片。`data-slide` 和 `id` 中的编号按照与添加幻灯片时相同的方式处理。如果文稿脚本或其他幻灯片引用了被删幻灯片内的 DOM 钩子或 SVG `<defs>`，OverPoint 可能会保留一个已清空正文与演讲者备注的隐藏占位元素（`data-overpoint-stub`），以确保其余幻灯片继续正常工作。如果被删除的幻灯片带有文件中唯一的 `is-active`，OverPoint 会将 `is-active` 移交给下一张幻灯片（位于末尾时则移交给上一张），确保初始状态下仍有且仅有一张激活幻灯片，然后重新载入演示文稿。
 - **新建演示文稿模板** — **文件 → 新建**会创建一份极简的 OPHTML 1.0 演示文稿，内含一张带有可编辑标题与副标题文本框的封面幻灯片、一套面向标题与正文的基础样式表，以及与入门示例相同的导航脚本和打印规则。
 
 ## 5. 可扩展性与版本控制
@@ -195,7 +196,7 @@ OverPoint 在所属幻灯片内对编辑器对象采用绝对定位，以百分�
 
 | OPHTML 保留名称 | 1.0 中的用途 |
 | --- | --- |
-| `data-overpoint` 以及所有以 `data-overpoint-` 开头的属性 | `data-overpoint`、`data-overpoint-id`、`data-overpoint-stub`、`data-overpoint-version` |
+| `data-overpoint` 以及所有以 `data-overpoint-` 开头的属性 | `data-overpoint`、`data-overpoint-id`、`data-overpoint-skip`、`data-overpoint-stub`、`data-overpoint-version` |
 | 全局对象 `window.OverPointDeck` | [自定义幻灯片引擎 API](#6-自定义幻灯片引擎-api) |
 | 以 `__overpoint` 或 `__OVERPOINT` 开头的全局变量，以及名为 `overpoint-…` 的元素 | 展示演示文稿期间注入的运行时对象（绝不会写入文件） |
 
@@ -208,7 +209,7 @@ OverPoint 在所属幻灯片内对编辑器对象采用绝对定位，以百分�
 | 作用域 | 元素 | 1.0 已定义属性 |
 | --- | --- | --- |
 | 整份演示文稿 | `<html>` | `data-overpoint-version` |
-| 幻灯片 | 幻灯片元素（或删除后保留的隐藏占位元素） | `id`、`data-title`、`data-section`、`data-steps`、`data-step`、`data-overpoint-stub` |
+| 幻灯片 | 幻灯片元素（或删除后保留的隐藏占位元素） | `id`、`data-title`、`data-section`、`data-steps`、`data-step`、`data-overpoint-skip`、`data-overpoint-stub` |
 | 对象 / 元素 | 幻灯片内部元素 | `data-at`、`data-overpoint`、`data-overpoint-id` |
 
 未来版本会通过在这三个作用域之一中新增属性，或引入新的[编辑器对象](#编辑器对象)类型来扩展 OPHTML。属性值采用纯文本整数、关键字或简短字符串；布尔开关类属性与 `hidden` 一样，只要属性存在即表示启用。
@@ -272,7 +273,7 @@ OverPoint 也能识别面向其他 HTML 演示工具（如 Reveal.js 或 Swiper�
 | 标题 | `OverPointDeck.title(i)` → 非空的 `data-title` → 按文档顺序出现的第一个 `h1`、`h2` 或 `h3` → `aria-label`。为空时回退为幻灯片页码。 |
 | 章节标签 | `OverPointDeck.section(i)` → `data-sec` → `data-section` |
 | 备注 | `OverPointDeck.notes(i)` → 幻灯片上的 `data-notes`（空值表示没有备注） → 幻灯片内部的备注元素（`.notes`、`.speaker-notes`、`.speakernotes`、`[data-speaker-notes]`、`[role="note"]`）。 |
-| 步骤 | 缺少 `data-step` 时，统计 `.fragment.visible` 的数量作为当前步骤；同时缺少 `data-steps` 时，统计 `.fragment` 的总数作为总步数。 |
+| 步骤 | 缺少 `data-step` 时，统计带有 `visible`、`is-visible`、`shown` 或 `active` 等类名的 `.fragment` 元素数量作为当前步骤；同时缺少 `data-steps` 时，统计 `.fragment` 的总数作为总步数。 |
 | 规范版本 | 读取 `<html>` 上的 `data-overpoint-version`，接受任意值。 |
 | 旧版名称 | 将 `data-webpoint`、`data-webpoint-id`、`data-webpoint-version` 和 `WebPointDeck` 与 `data-overpoint` 及 `OverPointDeck` 等同读取。 |
 

@@ -57,17 +57,21 @@ The top ribbon organizes tools into four groups:
 | --- | --- |
 | File | Open (⌘O), Save (⌘S) |
 | Edit | Undo (⌘Z), Redo (⇧⌘Z), Delete (removes the selected object, or the current slide when nothing is selected) |
-| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Placeholder (⌥⌘P) |
+| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Placeholder (⌥⌘P), Table |
 | Slide Show | Choose display layout (Presenter View · Slide View), Present (⌘↩) |
 
 ### Slides, text, pictures, and notes
 
 - **Arrange, add, copy, and delete slides** — Drag slides in the **Slides** list on the left to reorder them, or `⇧`-click and `⌘`-click to select multiple slides and move or delete them together. Right-click in the list to insert a **New Slide** (`⇧⌘N`) or a **Blank Slide**, **Cut**, **Copy**, **Paste** (within the deck or into another), **Duplicate** (`⇧⌘D`), or **Delete Slide** (at least one slide must remain). On the slide itself, clicking the trash button with no object selected also deletes the current slide.
-- **Paste from other apps (⌘V)** — Paste cells from Excel, Numbers, or Google Sheets to add an editable table (double-click any cell to edit), paste shapes, charts, vector graphics, screenshots, or copied Finder images with transparency preserved, or paste plain text as a text box. You can also **Cut** (`⌘X`), **Copy** (`⌘C`), and **Paste** (`⌘V`) objects placed on the slide.
+- **Skip slides (⇧⌘H)** — Choose **Edit → Skip Slide**, or right-click in the **Slides** list and choose **Skip**, to leave the selected slides out of the talk without deleting them. The list marks them **Skipped**, and the arrow keys and the **Next** preview pass over them during a talk. A skipped slide still appears if you pick it from the slide list or start the talk on it. Choose **Skip Slide** again to bring the slides back. Skipped slides stay in exported PDF and HTML files.
+- **Paste from other apps (⌘V)** — Paste cells from Excel, Numbers, or Google Sheets to add an editable table (double-click any cell to edit), paste shapes, charts, vector graphics, screenshots, copied Finder images, or a PDF page copied in Preview as pictures, with transparency preserved, or paste text and lists as a text box. You can also **Cut** (`⌘X`), **Copy** (`⌘C`), and **Paste** (`⌘V`) objects placed on the slide.
 - **Text (⌥⌘T)** — Click or drag on the slide to place a text box, type, and press `Esc` or click outside when done. Text scales proportionally with the slide when the window resizes.
 - **Picture (⌥⌘I)** — Embeds an image directly inside the file so your deck stays portable as a single file. Large photos are optimized automatically.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.
-- **Move, resize, and edit** — Drag objects to reposition them, drag the lower-right handle to resize, double-click to edit text, and press `⌫` (Delete) or click the trash button to remove. Text that belongs to the slide’s own layout, such as a body the AI has written, is not an object, but it can still be edited in place: double-click it, type, and press `Return` or `Esc` or click outside when done. Press `⇧Return` to start a new line. Where bold words, links, or pictures stand in the text, double-click right on the letters you want to change: only the part between them is edited. To change links, buttons, code blocks, text that a script writes, or the layout and pictures of the body, ask the AI or edit the HTML source.
+- **Table** — Click **Table** in the ribbon to put an empty table on the slide, then double-click a cell to fill it in (`Tab` moves to the next cell). To add or delete rows and columns, click a cell and choose a command from **Format → Table**. Ask the AI to change the rows and columns of a table with merged cells.
+- **Format (format bar and Format menu)** — Select an object to show the format bar above the slide. Change the text size (`⌘>`, `⌘<`), bold (`⌘B`), color, and alignment of the whole text box or table, bring the object to the front or send it to the back, or duplicate it (`⌘D`). The **Format** menu has the same commands.
+- **Move, resize, and edit** — Drag objects to reposition them (they snap into line with the slide and with other objects; hold `⌘` to move freely), drag the lower-right handle to resize, double-click to edit text, and press `⌫` (Delete) or click the trash button to remove. Text that belongs to the slide’s own layout, such as a body the AI has written, is not an object, but it can still be edited in place: double-click it, type, and press `Return` or `Esc` or click outside when done. Press `⇧Return` to start a new line. Where bold words, links, or pictures stand in the text, double-click right on the letters you want to change: only the part between them is edited. To change links, buttons, code blocks, text that a script writes, or the layout and pictures of the body, ask the AI or edit the HTML source.
+- **Find and replace (⌘F)** — Choose **Edit → Find and Replace…** to search the text on every slide and in the speaker notes. Press `Return` in the search box to go to the next match, then click **Replace** for that match or **Replace All** for every match. One `⌘Z` undoes **Replace All**. Text in links, buttons, code blocks, and drawings, and text that a script writes, is not searched.
 - **Speaker notes (⌥⌘N)** — Type in the notes pane below the slide. Notes appear only in Presenter View and remain hidden from the audience screen and web browsers.
 
 If OverPoint cannot match a dynamically generated slide to its HTML source, it leaves the file untouched and explains why—use the AI chat pane to modify those decks instead.
@@ -173,8 +177,12 @@ When the slide has focus, ordinary keys (arrows, `Space`, etc.) go to the slide 
 | ⌘S / ⇧⌘S | Save / Save As… |
 | ⌘Z / ⇧⌘Z | Undo / Redo (covers both manual and AI edits) |
 | ⌘X / ⌘C / ⌘V | Cut / Copy / Paste objects, slides, tables, graphics, or text |
-| ⇧⌘N / ⇧⌘D | Insert a new slide / duplicate the selected slide |
+| ⌘F | Find and replace text on slides and in speaker notes |
+| ⇧⌘N / ⇧⌘D / ⇧⌘H | Insert a new slide / duplicate the selected slide / skip the selected slides |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insert text box / picture / picture placeholder |
+| ⌘> / ⌘< / ⌘B | Bigger text / smaller text / bold for the selected object |
+| ⌘{ / ⌘\| / ⌘} | Align text left / center / right |
+| ⇧⌘F / ⇧⌘B / ⌘D | Bring the selected object to the front / send it to the back / duplicate it |
 | ⌥⌘N / ⌘K | Focus speaker notes / AI chat pane |
 | ⌘R | Reload the deck at the current slide |
 | ⌘, | Open Settings |

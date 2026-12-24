@@ -34,6 +34,7 @@ Standard HTML, CSS, and JavaScript inside the document handle layout, animation,
 | Recommended | Container | Place all slides as direct children of a single `<main>` element. |
 | Recommended | Slide identity (`id`) | Give each slide a document-wide unique `id` starting with a letter, and preserve it when reordering or renaming slides. Internal links (`<a href="#time-plan">`) and source edits rely on `id` to stay attached to the right slide. |
 | Optional | Section label | Set `data-section="Agenda"` on each slide that should display a section label beside its title in the slide list. |
+| Optional | Skipped slide | Add `data-overpoint-skip` to a slide to leave it out of the talk. While presenting, OverPoint passes over it in both directions and shows it only when it is picked from the slide list or the talk starts on it. It stays in the slide count, in exported files, and in the browser view. |
 
 A deck with a [custom slide engine](#6-custom-slide-engine-api) may draw its slides without these elements. `window.OverPointDeck` then supplies the slide count, position, steps, titles, and notes in place of the elements and attributes in Sections 1–3, and the arrow keys still follow Section 2. OverPoint presents such a deck as usual, but its slides cannot be edited by hand.
 
@@ -174,17 +175,17 @@ An editor object is an element inside a slide that OverPoint creates and tracks 
 
 OverPoint positions editor objects absolutely within their slide, storing `left`, `top`, and `width` as percentages in the `style` attribute. An `image` placeholder also stores `height` as a percentage.
 
-- **Slide body and objects** — Write the body of a slide as ordinary HTML (headings, paragraphs, lists, tables) laid out by the deck’s CSS. This text, including its `<br>` line breaks, can be retyped in place in OverPoint with a double-click. Where an element mixes text with other elements, such as `<strong>` or `<img>`, each stretch of text between them is retyped on its own. Use the in-app AI editor or the source for links, buttons, form controls, `<pre>`, and text that a script generates. Only editor objects can be moved, resized, and deleted by hand. Do not turn the whole body into objects for that reason: an object stays at its fixed position, so the layout no longer adapts when the text changes.
+- **Slide body and objects** — Write the body of a slide as ordinary HTML (headings, paragraphs, lists, tables) laid out by the deck’s CSS. This text, including its `<br>` line breaks, can be retyped in place in OverPoint with a double-click. Where an element mixes text with other elements, such as `<strong>` or `<img>`, each stretch of text between them is retyped on its own. Use the in-app AI editor or the source for links, buttons, form controls, `<pre>`, and text that a script generates. Only editor objects can be moved, resized, formatted, and deleted by hand. Do not turn the whole body into objects for that reason: an object stays at its fixed position, so the layout no longer adapts when the text changes.
 - **Type size** — A new text box or placeholder starts at the slide’s body text size, reusing the deck’s `p` or `li` declaration when it produces the same size (for example `2.25em`, `2.1vw`, or `40px` on a stage scaled as a unit). Otherwise OverPoint uses `em` when slide text scales with the window, and `px` only for fixed-size text.
 - **Pictures (`picture`)** — Contains one `<img>` whose `src` is a `data:` URL so the deck remains a single file. Height follows width automatically.
-- **Tables (`table`)** — Contains a `<table>` pasted onto the slide whose cells can be retyped in place with a double-click.
+- **Tables (`table`)** — Contains a `<table>` added in OverPoint or pasted onto the slide. Its cells can be retyped in place with a double-click, and its rows and columns can be added or deleted unless it has merged cells.
 - **Headings** — A text box can be a heading element. The title OverPoint adds to a new slide is an `<h2>` (or the heading level used on other slides) and is also a `data-overpoint="text"` object.
 - **Extra properties and preservation** — Any kind-specific properties belong in `data-overpoint-…` attributes on that element. Reserve these attributes for editor objects: preserve their IDs and positions when editing, assign new unique IDs when duplicating, and strip `data-overpoint*` attributes when replacing an `image` placeholder with finished content. If an OverPoint version does not recognize an object kind, it displays the element as drawn, disables direct editing on it, and leaves its source untouched.
 
 ### Adding and removing slides
 
-- **Adding a slide** — OverPoint inserts the new slide directly after the current one, using the current slide’s tag and the classes shared by every slide in the file (without `is-active`) so the deck’s CSS and script recognize it. It assigns a unique `slide-N` `id` and a title `text` object, then reloads the deck because deck scripts usually count slides at load time. If the deck does not count the new element as a slide, OverPoint leaves the file unchanged and reports why.
-- **Removing a slide** — OverPoint removes the slide element and its preceding line break, refusing to remove the last remaining slide. If a deck script or another slide references DOM hooks or SVG `<defs>` inside the removed slide, OverPoint may leave a hidden `data-overpoint-stub` placeholder stripped of slide text and notes so the remaining slides keep working. If the removed slide carried the file’s only `is-active`, OverPoint moves `is-active` to the next slide (or the previous slide at the end of the deck) so exactly one slide still starts active, then reloads the deck.
+- **Adding a slide** — OverPoint inserts the new slide directly after the current one, using the current slide’s tag and the classes shared by every slide in the file (without `is-active`) so the deck’s CSS and script recognize it. It assigns a unique `slide-N` `id` and a title `text` object, then reloads the deck because deck scripts usually count slides at load time. Where the deck’s script finds its slides by consecutive `data-slide` numbers, OverPoint renumbers the slides that follow. If the deck does not count the new element as a slide, or its script finds slides by consecutive numbers in their `id` and the new slide would break that sequence, OverPoint leaves the file unchanged and reports why.
+- **Removing a slide** — OverPoint removes the slide element and its preceding line break, refusing to remove the last remaining slide. Numbers in `data-slide` and `id` are handled as when adding a slide. If a deck script or another slide references DOM hooks or SVG `<defs>` inside the removed slide, OverPoint may leave a hidden `data-overpoint-stub` placeholder stripped of slide text and notes so the remaining slides keep working. If the removed slide carried the file’s only `is-active`, OverPoint moves `is-active` to the next slide (or the previous slide at the end of the deck) so exactly one slide still starts active, then reloads the deck.
 - **New deck template** — **File → New** creates a minimal OPHTML 1.0 deck containing a cover slide with editable title and subtitle text boxes, a base stylesheet for headings and body text, and the same navigation script and print rules as the starter deck.
 
 ## 5. Extensibility and versioning
@@ -195,7 +196,7 @@ These rules ensure that OPHTML decks authored today remain valid in future versi
 
 | Reserved for OPHTML | Used in 1.0 |
 | --- | --- |
-| `data-overpoint` and every attribute beginning with `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-stub`, `data-overpoint-version` |
+| `data-overpoint` and every attribute beginning with `data-overpoint-` | `data-overpoint`, `data-overpoint-id`, `data-overpoint-skip`, `data-overpoint-stub`, `data-overpoint-version` |
 | Global `window.OverPointDeck` | The [custom slide engine API](#6-custom-slide-engine-api) |
 | Globals beginning with `__overpoint` or `__OVERPOINT`, and elements named `overpoint-…` | Runtime objects injected while displaying a deck (never saved to the file) |
 
@@ -208,7 +209,7 @@ Every OPHTML attribute lives on the element it describes across three scopes:
 | Scope | Element | Defined in 1.0 |
 | --- | --- | --- |
 | Deck | `<html>` | `data-overpoint-version` |
-| Slide | Slide element (or hidden stub) | `id`, `data-title`, `data-section`, `data-steps`, `data-step`, `data-overpoint-stub` |
+| Slide | Slide element (or hidden stub) | `id`, `data-title`, `data-section`, `data-steps`, `data-step`, `data-overpoint-skip`, `data-overpoint-stub` |
 | Object / element | Element inside a slide | `data-at`, `data-overpoint`, `data-overpoint-id` |
 
 Future versions extend OPHTML by adding attributes in one of these scopes or introducing new [editor object](#editor-objects) kinds. Values are plain-text integers, keywords, or short strings; boolean switches are enabled by attribute presence, like `hidden`.
@@ -272,7 +273,7 @@ OverPoint also recognizes decks authored for other HTML presentation tools (such
 | Title | `OverPointDeck.title(i)` → nonempty `data-title` → first `h1`, `h2`, or `h3` in document order → `aria-label`. Falls back to the slide number when empty. |
 | Section label | `OverPointDeck.section(i)` → `data-sec` → `data-section` |
 | Notes | `OverPointDeck.notes(i)` → `data-notes` on the slide (an empty value means no notes) → note elements inside the slide (`.notes`, `.speaker-notes`, `.speakernotes`, `[data-speaker-notes]`, `[role="note"]`). |
-| Steps | When `data-step` is absent, counts `.fragment.visible` as the current step. When `data-steps` is also absent, counts `.fragment` for the total. |
+| Steps | When `data-step` is absent, counts the `.fragment` elements that carry a class such as `visible`, `is-visible`, `shown`, or `active` as the current step. When `data-steps` is also absent, counts `.fragment` for the total. |
 | Format version | Reads `data-overpoint-version` on `<html>`; any value is accepted. |
 | Legacy names | Reads `data-webpoint`, `data-webpoint-id`, `data-webpoint-version`, and `WebPointDeck` identically to `data-overpoint` and `OverPointDeck`. |
 
