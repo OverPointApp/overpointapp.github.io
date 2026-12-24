@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GKBJZQ5QP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GKBJZQ5QP');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OverPoint 0.3.1 — Release notes — OverPoint</title>
+  <meta name="description" content="OverPoint 0.3.1 lets you format text boxes, build tables, find and replace words across the whole deck, and skip slides during a talk. It also fixes many problems in editing, presenting, exporting, and working with AI.">
+  <meta name="keywords" content="OverPoint, AI presentation, AI presentation maker, AI slides, AI slide generator, automatic slide creation, PowerPoint, PowerPoint AI, HTML slides, HTML presentation, slides, presentation, AI">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/releases/0.3.1/">
+  <meta property="og:site_name" content="OverPoint">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="OverPoint 0.3.1 — Release notes — OverPoint">
+  <meta property="og:description" content="OverPoint 0.3.1 lets you format text boxes, build tables, find and replace words across the whole deck, and skip slides during a talk. It also fixes many problems in editing, presenting, exporting, and working with AI.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://overpoint.app/releases/0.3.1/">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="The OverPoint cover with a ring of blue and white blocks and an orange ball">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.3.1/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.3.1/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.3.1/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.3.1/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.3.1/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.3.1/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.3.1/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://overpoint.app/"},{"@type":"ListItem","position":2,"name":"Release notes","item":"https://overpoint.app/releases/"},{"@type":"ListItem","position":3,"name":"v0.3.1","item":"https://overpoint.app/releases/0.3.1/"}]},{"@type":"TechArticle","headline":"OverPoint 0.3.1","description":"OverPoint 0.3.1 lets you format text boxes, build tables, find and replace words across the whole deck, and skip slides during a talk. It also fixes many problems in editing, presenting, exporting, and working with AI.","url":"https://overpoint.app/releases/0.3.1/","inLanguage":"en","image":"https://overpoint.app/assets/sample-en.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
+  <link rel="icon" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/docs.css">
+  <script src="../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../../?lang=en" class="wordmark"><img src="../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="../../?lang=en#features">Create with AI</a>
+        <a href="../../guide/">User guide</a>
+        <a href="./" aria-current="page">Release notes</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Language · English"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#globe"></use></svg>English</summary>
+        <div>
+          <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../../ko/releases/0.3.1/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../ja/releases/0.3.1/" hreflang="ja" lang="ja">日本語</a>
+          <a href="../../zh-Hans/releases/0.3.1/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+          <a href="../../fr/releases/0.3.1/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../de/releases/0.3.1/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../../?lang=en">Home</a><span class="sep" aria-hidden="true">/</span><a href="../">Release notes</a><span class="sep" aria-hidden="true">/</span><span>v0.3.1</span></div>
+        <h1>OverPoint 0.3.1</h1>
+        <p class="doc-lead">OverPoint 0.3.1 lets you format text boxes, build tables, find and replace words across the whole deck, and skip slides during a talk. It also fixes many problems in editing, presenting, exporting, and working with AI.</p>
+        <div class="doc-banner-actions"><a class="button primary" href="../../downloads/OverPoint-0.3.1.dmg"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#apple"></use></svg>Download DMG (0.3.1)</a> <a class="button secondary" href="../../downloads/OverPoint-0.3.1.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="Documentation">
+        <div class="side-group">
+          <p class="side-heading">Documentation</p>
+          <ul class="side-nav">
+            <li><a href="../../guide/">User guide</a></li>
+            <li><a href="../../ophtml/">OPHTML format</a></li>
+            <li><a href="../" aria-current="page">Release notes</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">On this page</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#whats-new">What’s new</a></li>
+          <li class="level-2"><a href="#fixes">Fixes</a></li>
+          <li class="level-2"><a href="#install">Install</a></li>
+          <li class="level-2"><a href="#verify-the-download">Verify the download</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../../guide/">User guide</a>
+            <a href="../../ophtml/">OPHTML format</a>
+            <a href="../" aria-current="page">Release notes</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>On this page<svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#whats-new">What’s new</a></li>
+          <li class="level-2"><a href="#fixes">Fixes</a></li>
+          <li class="level-2"><a href="#install">Install</a></li>
+          <li class="level-2"><a href="#verify-the-download">Verify the download</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<h2 id="whats-new">What’s new<a class="heading-anchor" href="#whats-new" aria-label="Link to section: What’s new">#</a></h2>
+<ul><li><strong>Format and line up objects.</strong> Select a text box or table on a slide to change its text size, bold, color, and alignment with the format bar above the slide or the new <strong>Format</strong> menu. You can also duplicate any object you placed, or move it in front of or behind the others. Objects now snap into line with the slide and with each other as you drag them.</li><li><strong>Add tables and change their rows and columns.</strong> Click <strong>Table</strong> in the ribbon to put an empty table on the slide, then use <strong>Format → Table</strong> to add or delete rows and columns.</li><li><strong>Find and replace.</strong> Choose <strong>Edit → Find and Replace…</strong> (<code>⌘F</code>) to search the text on every slide and in the speaker notes. <strong>Replace All</strong> can be undone in one step.</li><li><strong>Skip slides.</strong> Choose <strong>Edit → Skip Slide</strong> (<code>⇧⌘H</code>) to leave a slide out of the talk without deleting it. See <a href="../../guide/#slides-text-pictures-and-notes">Slides, text, pictures, and notes</a>.</li><li><strong>Better pasting.</strong> Text and lists copied from Word or PowerPoint now arrive as text boxes instead of pictures or tables, a PDF page copied in Preview can be pasted, and pasted shapes look sharp.</li></ul>
+<h2 id="fixes">Fixes<a class="heading-anchor" href="#fixes" aria-label="Link to section: Fixes">#</a></h2>
+<ul><li>Retyping text in a box or table cell keeps its bold words, colors, links, and line breaks.</li><li>Adding, pasting, and duplicating slides works in more decks, and copies are less likely to lose their layout.</li><li>Opening a deck that is already open brings its window to the front and keeps the chat and Undo, and notes typed while a deck reloads are no longer lost.</li><li>Saving a deck keeps its Finder tags and creation date.</li><li>During a talk, the play, pause, and seek controls of a video in the deck also work on the audience display, and sound from a web page embedded in a slide is no longer heard twice.</li><li>Jumping from the slide list no longer stops short of the slide you chose.</li><li><strong>Export as PDF</strong> no longer leaves out slides in decks that build them with a script, and text in decks that scroll can be searched and copied.</li><li><strong>Export as HTML without Notes</strong> is much faster in decks with large scripts, such as chart libraries.</li><li>Shapes and arrows drawn in a PowerPoint file are no longer left out when you import or attach it.</li><li>Attached HEIC and TIFF photos stand upright, files locked in Finder can be attached, and text files saved in older Korean encodings are read correctly.</li><li>A request that you stop before it is sent, or that cannot be sent, returns to the chat box with its attachments.</li><li>VoiceOver reads the names of the toolbar buttons.</li></ul>
+<h2 id="install">Install<a class="heading-anchor" href="#install" aria-label="Link to section: Install">#</a></h2>
+<p><strong>Requires an Apple silicon Mac (M1 or later) running macOS 13 Ventura or later.</strong></p>
+<ol><li>Download <a href="../../downloads/OverPoint-0.3.1.dmg">OverPoint-0.3.1.dmg</a>.</li><li>Open the disk image and drag OverPoint into Applications.</li><li>Eject the disk image and open OverPoint from Applications.</li></ol>
+<p>The app and DMG are signed with Developer ID and notarized by Apple.</p>
+<h2 id="verify-the-download">Verify the download<a class="heading-anchor" href="#verify-the-download" aria-label="Link to section: Verify the download">#</a></h2>
+<p>Download the matching <a href="../../downloads/OverPoint-0.3.1.dmg.sha256">SHA-256 checksum</a> to the same folder as the DMG. In Terminal, run this command from that folder.</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Shell</span><button type="button" class="copy-code" data-done="Copied">Copy</button></div><pre><code>shasum -a 256 -c OverPoint-0.3.1.dmg.sha256</code></pre></div>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../"><span class="pager-label">Previous</span><span class="pager-title">← All releases</span></a>
+          <a class="pager-next" href="../0.3.0/"><span class="pager-label">Next</span><span class="pager-title">OverPoint 0.3.0 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../../?lang=en"><img src="../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../../guide/">User guide</a>
+      <a href="../">Release notes</a>
+      <a href="../../support/">Issues and suggestions</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../license/">License</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../assets/icons.svg#mail"></use></svg><span>Contact</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>

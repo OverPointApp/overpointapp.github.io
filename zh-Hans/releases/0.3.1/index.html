@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GKBJZQ5QP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9GKBJZQ5QP');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OverPoint 0.3.1 — 发行说明 — OverPoint</title>
+  <meta name="description" content="OverPoint 0.3.1 支持设置文本框格式、创建表格、在整份演示文稿中查找与替换文字，并可在演讲时跳过指定的幻灯片。此版本还修复了编辑、放映、导出以及与 AI 协作时的许多问题。">
+  <meta name="keywords" content="OverPoint, AI 演示文稿, AI 幻灯片, AI PPT, 自动制作幻灯片, 自动生成幻灯片, PowerPoint, PPT 自动生成, HTML 幻灯片, HTML 演示文稿, 幻灯片, 演示文稿, AI">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://overpoint.app/zh-Hans/releases/0.3.1/">
+  <meta property="og:site_name" content="OverPoint">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="OverPoint 0.3.1 — 发行说明 — OverPoint">
+  <meta property="og:description" content="OverPoint 0.3.1 支持设置文本框格式、创建表格、在整份演示文稿中查找与替换文字，并可在演讲时跳过指定的幻灯片。此版本还修复了编辑、放映、导出以及与 AI 协作时的许多问题。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://overpoint.app/zh-Hans/releases/0.3.1/">
+  <meta property="og:image" content="https://overpoint.app/assets/sample-zh-Hans.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="带有蓝白方块圆环和橙色小球的 OverPoint 封面">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://overpoint.app/releases/0.3.1/">
+  <link rel="alternate" hreflang="ko" href="https://overpoint.app/ko/releases/0.3.1/">
+  <link rel="alternate" hreflang="ja" href="https://overpoint.app/ja/releases/0.3.1/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://overpoint.app/zh-Hans/releases/0.3.1/">
+  <link rel="alternate" hreflang="fr" href="https://overpoint.app/fr/releases/0.3.1/">
+  <link rel="alternate" hreflang="de" href="https://overpoint.app/de/releases/0.3.1/">
+  <link rel="alternate" hreflang="x-default" href="https://overpoint.app/releases/0.3.1/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://overpoint.app/zh-Hans/"},{"@type":"ListItem","position":2,"name":"发行说明","item":"https://overpoint.app/zh-Hans/releases/"},{"@type":"ListItem","position":3,"name":"v0.3.1","item":"https://overpoint.app/zh-Hans/releases/0.3.1/"}]},{"@type":"TechArticle","headline":"OverPoint 0.3.1","description":"OverPoint 0.3.1 支持设置文本框格式、创建表格、在整份演示文稿中查找与替换文字，并可在演讲时跳过指定的幻灯片。此版本还修复了编辑、放映、导出以及与 AI 协作时的许多问题。","url":"https://overpoint.app/zh-Hans/releases/0.3.1/","inLanguage":"zh-Hans","image":"https://overpoint.app/assets/sample-zh-Hans.jpg","author":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/"},"publisher":{"@type":"Organization","name":"OverPoint","url":"https://overpoint.app/","logo":{"@type":"ImageObject","url":"https://overpoint.app/assets/overpoint.png"}}}]}</script>
+  <link rel="icon" href="../../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../../assets/overpoint.png">
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <link rel="stylesheet" href="../../../assets/docs.css">
+  <script src="../../../assets/docs.js" defer></script>
+</head>
+<body class="doc-page">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="topbar-bar">
+    <header class="topbar wrap" id="top">
+      <a href="../../" class="wordmark"><img src="../../../assets/overpoint.png" width="48" height="48" alt="">OverPoint</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="../../#features">与 AI 共创</a>
+        <a href="../../guide/">使用指南</a>
+        <a href="./" aria-current="page">发行说明</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="语言 · 简体中文"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#globe"></use></svg>简体中文</summary>
+        <div>
+          <a href="../../../releases/0.3.1/" hreflang="en" lang="en">English</a>
+          <a href="../../../ko/releases/0.3.1/" hreflang="ko" lang="ko">한국어</a>
+          <a href="../../../ja/releases/0.3.1/" hreflang="ja" lang="ja">日本語</a>
+          <a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+          <a href="../../../fr/releases/0.3.1/" hreflang="fr" lang="fr">Français</a>
+          <a href="../../../de/releases/0.3.1/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
+      <button class="hamburger" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#menu"></use></svg><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#close"></use></svg></button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="doc-banner">
+      <div class="wrap">
+        <div class="doc-crumbs"><a href="../../">首页</a><span class="sep" aria-hidden="true">/</span><a href="../">发行说明</a><span class="sep" aria-hidden="true">/</span><span>v0.3.1</span></div>
+        <h1>OverPoint 0.3.1</h1>
+        <p class="doc-lead">OverPoint 0.3.1 支持设置文本框格式、创建表格、在整份演示文稿中查找与替换文字，并可在演讲时跳过指定的幻灯片。此版本还修复了编辑、放映、导出以及与 AI 协作时的许多问题。</p>
+        <div class="doc-banner-actions"><a class="button primary" href="../../../downloads/OverPoint-0.3.1.dmg"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#apple"></use></svg>下载 DMG (0.3.1)</a> <a class="button secondary" href="../../../downloads/OverPoint-0.3.1.dmg.sha256"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#down"></use></svg>SHA-256</a></div>
+      </div>
+    </section>
+
+    <div class="doc-shell wrap">
+      <aside class="doc-sidebar" aria-label="文档">
+        <div class="side-group">
+          <p class="side-heading">文档</p>
+          <ul class="side-nav">
+            <li><a href="../../guide/">使用指南</a></li>
+            <li><a href="../../ophtml/">OPHTML 规范</a></li>
+            <li><a href="../" aria-current="page">发行说明</a></li>
+          </ul>
+        </div>
+      <div class="side-group">
+        <p class="side-heading">本页目录</p>
+        <ul class="side-toc">
+          <li class="level-2"><a href="#更新内容">更新内容</a></li>
+          <li class="level-2"><a href="#问题修复">问题修复</a></li>
+          <li class="level-2"><a href="#安装">安装</a></li>
+          <li class="level-2"><a href="#校验下载文件">校验下载文件</a></li>
+        </ul>
+      </div>
+      </aside>
+
+      <article class="doc-article">
+        <div class="doc-mobile-bar">
+          <div class="doc-pills">
+            <a href="../../guide/">使用指南</a>
+            <a href="../../ophtml/">OPHTML 规范</a>
+            <a href="../" aria-current="page">发行说明</a>
+          </div>
+        <div class="doc-toc-mobile">
+          <details>
+            <summary>本页目录<svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#plus"></use></svg></summary>
+            <ul>
+          <li class="level-2"><a href="#更新内容">更新内容</a></li>
+          <li class="level-2"><a href="#问题修复">问题修复</a></li>
+          <li class="level-2"><a href="#安装">安装</a></li>
+          <li class="level-2"><a href="#校验下载文件">校验下载文件</a></li>
+            </ul>
+          </details>
+        </div>
+        </div>
+        <div class="doc-prose">
+<h2 id="更新内容">更新内容<a class="heading-anchor" href="#更新内容" aria-label="本节链接: 更新内容">#</a></h2>
+<ul><li><strong>设置对象格式并对齐。</strong> 选中幻灯片上的文本框或表格，即可通过幻灯片上方的格式栏或新增的<strong>格式</strong>菜单更改文字大小、粗体、颜色和对齐方式。你放置的任何对象都可以复制一份，或移到其他对象的前面或后面。拖动对象时，它现在会自动与幻灯片和其他对象对齐。</li><li><strong>添加表格并增删行列。</strong> 点击工具栏中的<strong>表格</strong>，即可在幻灯片上放入一个空表格，然后通过<strong>格式 → 表格</strong>添加或删除行和列。</li><li><strong>查找与替换。</strong> 选取<strong>编辑 → 查找与替换…</strong>（<code>⌘F</code>），可搜索所有幻灯片上的文字和演讲者备注。<strong>全部替换</strong>可以一步撤销。</li><li><strong>跳过幻灯片。</strong> 选取<strong>编辑 → 跳过幻灯片</strong>（<code>⇧⌘H</code>），无需删除幻灯片，即可让它不出现在演讲中。详见<a href="../../guide/#幻灯片文本图片与备注">幻灯片、文本、图片与备注</a>。</li><li><strong>更完善的粘贴。</strong> 从 Word 或 PowerPoint 拷贝的文字和列表现在会粘贴为文本框，而不再变成图片或表格；在“预览”应用中拷贝的 PDF 页面也可以粘贴；粘贴的形状会清晰显示。</li></ul>
+<h2 id="问题修复">问题修复<a class="heading-anchor" href="#问题修复" aria-label="本节链接: 问题修复">#</a></h2>
+<ul><li>重新输入文本框或表格单元格中的文字时，粗体、颜色、链接和换行都会保留。</li><li>现在可以在更多演示文稿中添加、粘贴和复制幻灯片，副本也更不容易丢失版式。</li><li>再次打开已经打开的演示文稿时，它的窗口会移到最前，对话和撤销记录都会保留；演示文稿重新载入期间输入的备注也不再丢失。</li><li>存储演示文稿时，会保留它的访达标签和创建日期。</li><li>演讲期间，演示文稿中视频的播放、暂停和进度控制也会在观众屏幕上生效；幻灯片中嵌入网页的声音不会再播放两遍。</li><li>从幻灯片列表跳转时，不会再在到达所选幻灯片之前停下。</li><li>对于由脚本生成幻灯片的演示文稿，<strong>导出为 PDF</strong> 不再遗漏幻灯片；滚动式演示文稿中的文字也可以搜索和拷贝。</li><li>对于包含图表库等大型脚本的演示文稿，<strong>导出为不含备注的 HTML</strong> 的速度大幅提升。</li><li>导入或附加 PowerPoint 文件时，不再遗漏其中绘制的形状和箭头。</li><li>附加的 HEIC 和 TIFF 照片会保持正确的方向；在访达中锁定的文件也可以附加；以旧式韩文编码存储的文本文件也能正确读取。</li><li>在发送前停止或无法发送的请求，会连同附件一起回到对话输入框。</li><li>旁白（VoiceOver）会朗读工具栏按钮的名称。</li></ul>
+<h2 id="安装">安装<a class="heading-anchor" href="#安装" aria-label="本节链接: 安装">#</a></h2>
+<p><strong>需要配备 Apple 芯片（M1 或更新机型）并运行 macOS 13 Ventura 或更高版本的 Mac。</strong></p>
+<ol><li>下载 <a href="../../../downloads/OverPoint-0.3.1.dmg">OverPoint-0.3.1.dmg</a>。</li><li>打开磁盘映像，将 OverPoint 拖入“应用程序”文件夹。</li><li>推出磁盘映像，然后从“应用程序”文件夹打开 OverPoint。</li></ol>
+<p>应用和 DMG 均已使用 Developer ID 签名并通过 Apple 公证。</p>
+<h2 id="校验下载文件">校验下载文件<a class="heading-anchor" href="#校验下载文件" aria-label="本节链接: 校验下载文件">#</a></h2>
+<p>将对应的 <a href="../../../downloads/OverPoint-0.3.1.dmg.sha256">SHA-256 校验和文件</a>下载到与 DMG 相同的文件夹中。在“终端”中进入该文件夹并运行以下命令：</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">Shell</span><button type="button" class="copy-code" data-done="已复制">复制</button></div><pre><code>shasum -a 256 -c OverPoint-0.3.1.dmg.sha256</code></pre></div>
+        </div>
+        <div class="doc-pager" role="navigation" aria-label="Document navigation">
+          <a class="pager-prev" href="../"><span class="pager-label">上一页</span><span class="pager-title">← 全部版本</span></a>
+          <a class="pager-next" href="../0.3.0/"><span class="pager-label">下一页</span><span class="pager-title">OverPoint 0.3.0 →</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="doc-footer-bar">
+    <footer class="wrap">
+      <a class="wordmark" href="../../"><img src="../../../assets/overpoint.png" alt="" width="34" height="34">OverPoint</a>
+      <a href="../../guide/">使用指南</a>
+      <a href="../">发行说明</a>
+      <a href="../../support/">问题反馈与建议</a>
+      <a href="../../privacy/">隐私说明</a>
+      <a href="../../license/">许可协议</a>
+      <a class="contact" href="mailto:overpoint@overpoint.app"><svg aria-hidden="true" class="icon"><use href="../../../assets/icons.svg#mail"></use></svg><span>联系</span>overpoint@overpoint.app</a>
+    </footer>
+  </div>
+</body>
+</html>
