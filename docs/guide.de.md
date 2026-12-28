@@ -43,6 +43,8 @@ Das Standarddateiformat von OverPoint ist **`.ophtml`** und enthält gewöhnlich
 - **Sichern (⌘S)** – Schreibt deine Änderungen auf das Laufwerk. Ungesicherte Änderungen zeigen **Bearbeitet** im Fenstertitel, und OverPoint fragt vor dem Schließen oder Beenden nach.
 - **Widerrufen (⌘Z) und Wiederholen (⇧⌘Z)** – Gehe schrittweise zurück und vor – sowohl bei manuellen Bearbeitungen als auch bei KI-Änderungen. Der Verlauf bleibt über das Sichern hinweg erhalten, bis du die Präsentation schließt.
 - **Automatische Sicherungskopien und externe Änderungen** – Vor dem ersten Sichern einer bestehenden Datei sichert OverPoint das Original unter `~/Library/Application Support/OverPoint/Backups/` (die 30 neuesten Kopien bleiben erhalten). Extern geänderte Dateien werden automatisch neu geladen, solange du keine ungesicherten Änderungen hast; andernfalls fragt OverPoint vor dem Überschreiben nach.
+- **Ungesicherte Änderungen wiederherstellen** – Wenn OverPoint unerwartet beendet wird, prüfe beim nächsten Start die angezeigte Uhrzeit und entscheide, ob du deine Arbeit wiederherstellen möchtest. Änderungen der letzten Sekunden und Text, den du gerade eingegeben hast, können fehlen.
+- **Auf eine Sicherungskopie zurücksetzen** – Wähle unter **Ablage → Auf Sicherungskopie zurücksetzen** die gewünschte Version aus. Die Originaldatei bleibt bis zum Sichern unverändert. Mit `⌘Z` kannst du die Wiederherstellung rückgängig machen.
 - **Schließen vs. Beenden** – **⌘W** (oder die rote Schließen-Taste) schließt nur das aktuelle Dokumentfenster. Drücke **⌘Q**, um OverPoint zu beenden.
 
 ## 3. Folien bearbeiten
@@ -57,7 +59,7 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 | --- | --- |
 | Ablage | Öffnen (⌘O), Sichern (⌘S) |
 | Bearbeiten | Widerrufen (⌘Z), Wiederholen (⇧⌘Z), Löschen (entfernt das ausgewählte Objekt oder die aktuelle Folie, wenn nichts ausgewählt ist) |
-| Einfügen | Neue Folie (⇧⌘N), Text (⌥⌘T), Bild (⌥⌘I), Platzhalter (⌥⌘P), Tabelle |
+| Einfügen | Neue Folie (⇧⌘N), Text (⌥⌘T), Bild (⌥⌘I), Video, Platzhalter (⌥⌘P), Tabelle |
 | Präsentation | Bildschirmlayout wählen (Referentenansicht · Folienansicht), Vortragen (⌘↩) |
 
 ### Folien, Text, Bilder und Notizen
@@ -67,6 +69,7 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 - **Aus anderen Apps einsetzen (⌘V)** – Setze Zellen aus Excel, Numbers oder Google Tabellen als bearbeitbare Tabelle ein (Doppelklick auf eine Zelle bearbeitet den Text), füge Formen, Diagramme, Vektorgrafiken, Bildschirmfotos, im Finder kopierte Bilddateien oder eine in der App „Vorschau“ kopierte PDF-Seite unter Erhalt der Transparenz als Bilder ein oder setze Text und Listen als Textfeld ein. Auf der Folie platzierte Objekte lassen sich ebenfalls mit **Ausschneiden** (`⌘X`), **Kopieren** (`⌘C`) und **Einsetzen** (`⌘V`) bearbeiten.
 - **Text (⌥⌘T)** – Klicke oder ziehe auf der Folie, um ein Textfeld zu platzieren, tippe deinen Text ein und drücke zum Abschluss `Esc` oder klicke außerhalb des Felds. Beim Ändern der Fenstergröße skaliert der Text proportional mit der Folie.
 - **Bild (⌥⌘I)** – Bettet ein Bild direkt in die Datei ein, sodass deine Präsentation als einzelne Datei portabel bleibt. Große Fotos werden automatisch optimiert.
+- **Video** – Wähle **Bearbeiten → Video hinzufügen …** oder ziehe eine MP4-, M4V- oder MOV-Datei aus dem Finder auf die Folie. Beim Bearbeiten spielst du das Video per Doppelklick ab. Videos bis 50 MB werden in die Präsentation eingebettet. Schicke bei größeren Videos die verknüpften Dateien mit und behalte die Ordnerstruktur samt einem etwaigen Ordner `media` bei. Im PDF erscheint das erste Bild des Videos.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.
 - **Tabelle** – Klicke in der Werkzeugleiste auf **Tabelle**, um eine leere Tabelle auf die Folie zu setzen, und doppelklicke dann auf eine Zelle, um sie auszufüllen (`Tab` springt zur nächsten Zelle). Um Zeilen und Spalten hinzuzufügen oder zu löschen, klicke auf eine Zelle und wähle einen Befehl unter **Format → Tabelle**. Enthält eine Tabelle verbundene Zellen, bitte die KI, ihre Zeilen und Spalten zu ändern.
 - **Format (Formatleiste und Menü „Format“)** – Wähle ein Objekt aus, um die Formatleiste oberhalb der Folie einzublenden. Ändere Textgröße (`⌘>`, `⌘<`), Fettschrift (`⌘B`), Farbe und Ausrichtung für das ganze Textfeld oder die ganze Tabelle, hole das Objekt ganz nach vorne, lege es ganz nach hinten oder dupliziere es (`⌘D`). Das Menü **Format** enthält dieselben Befehle.

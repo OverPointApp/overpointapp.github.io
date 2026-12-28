@@ -43,6 +43,8 @@ OverPoint’s default file format is **`.ophtml`**, which contains standard UTF-
 - **Save (⌘S)** — Writes your changes to disk. Unsaved changes show **Edited** in the window title, and OverPoint prompts before closing or quitting.
 - **Undo (⌘Z) and Redo (⇧⌘Z)** — Step backward and forward across both manual edits and AI changes. History persists across saves until you close the deck.
 - **Automatic backups and external edits** — Before the first save of an existing file, OverPoint backs up the original to `~/Library/Application Support/OverPoint/Backups/` (keeping the 30 most recent copies). Externally modified files reload automatically when you have no unsaved changes; otherwise OverPoint asks before overwriting.
+- **Recover unsaved changes** — If OverPoint quits unexpectedly, check the time shown at the next launch and choose whether to recover your work. The last few seconds of changes and text you were still typing in a box may be missing.
+- **Revert to a backup** — Choose **File → Revert to Backup** and select a copy. The original file stays unchanged until you save. Press `⌘Z` to undo the restoration.
 - **Close vs. quit** — **⌘W** (or the red close button) closes only the current document window. Press **⌘Q** to quit OverPoint.
 
 ## 3. Edit slides
@@ -57,7 +59,7 @@ The top ribbon organizes tools into four groups:
 | --- | --- |
 | File | Open (⌘O), Save (⌘S) |
 | Edit | Undo (⌘Z), Redo (⇧⌘Z), Delete (removes the selected object, or the current slide when nothing is selected) |
-| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Placeholder (⌥⌘P), Table |
+| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Video, Placeholder (⌥⌘P), Table |
 | Slide Show | Choose display layout (Presenter View · Slide View), Present (⌘↩) |
 
 ### Slides, text, pictures, and notes
@@ -67,6 +69,7 @@ The top ribbon organizes tools into four groups:
 - **Paste from other apps (⌘V)** — Paste cells from Excel, Numbers, or Google Sheets to add an editable table (double-click any cell to edit), paste shapes, charts, vector graphics, screenshots, copied Finder images, or a PDF page copied in Preview as pictures, with transparency preserved, or paste text and lists as a text box. You can also **Cut** (`⌘X`), **Copy** (`⌘C`), and **Paste** (`⌘V`) objects placed on the slide.
 - **Text (⌥⌘T)** — Click or drag on the slide to place a text box, type, and press `Esc` or click outside when done. Text scales proportionally with the slide when the window resizes.
 - **Picture (⌥⌘I)** — Embeds an image directly inside the file so your deck stays portable as a single file. Large photos are optimized automatically.
+- **Video** — Choose **Edit → Add Video…** or drag an MP4, M4V, or MOV file from Finder onto the slide. Double-click to play it while editing. Videos up to 50 MB are embedded in the deck. For larger videos, send the linked files with the deck, keeping the same folder layout, including any `media` folder. PDFs show the first frame.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.
 - **Table** — Click **Table** in the ribbon to put an empty table on the slide, then double-click a cell to fill it in (`Tab` moves to the next cell). To add or delete rows and columns, click a cell and choose a command from **Format → Table**. Ask the AI to change the rows and columns of a table with merged cells.
 - **Format (format bar and Format menu)** — Select an object to show the format bar above the slide. Change the text size (`⌘>`, `⌘<`), bold (`⌘B`), color, and alignment of the whole text box or table, bring the object to the front or send it to the back, or duplicate it (`⌘D`). The **Format** menu has the same commands.

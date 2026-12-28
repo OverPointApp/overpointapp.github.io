@@ -43,6 +43,8 @@ Le format de fichier par défaut d’OverPoint est **`.ophtml`**, qui contient d
 - **Enregistrer (⌘S)** — Écrit vos modifications sur le disque. Les modifications non enregistrées affichent **Modifié** dans le titre de la fenêtre, et OverPoint demande confirmation avant de fermer la fenêtre ou de quitter.
 - **Annuler (⌘Z) et Rétablir (⇧⌘Z)** — Revenez en arrière ou avancez étape par étape, aussi bien sur vos retouches manuelles que sur les modifications effectuées par l’IA. L’historique est conservé après l’enregistrement jusqu’à la fermeture de la présentation.
 - **Sauvegardes automatiques et modifications externes** — Avant le premier enregistrement d’un fichier existant, OverPoint sauvegarde l’original dans `~/Library/Application Support/OverPoint/Backups/` (en conservant les 30 copies les plus récentes). Un fichier modifié hors d’OverPoint est rechargé automatiquement lorsque vous n’avez aucune modification non enregistrée ; sinon, OverPoint demande confirmation avant de le remplacer.
+- **Récupérer les modifications non enregistrées** — Si OverPoint se ferme inopinément, vérifiez l’heure indiquée au prochain lancement avant de choisir de récupérer votre travail. Les dernières secondes de travail et le texte en cours de saisie peuvent manquer.
+- **Revenir à une sauvegarde** — Choisissez **Fichier → Revenir à une sauvegarde**, puis sélectionnez une version. Le fichier d’origine reste intact jusqu’à l’enregistrement. Appuyez sur `⌘Z` pour annuler la restauration.
 - **Fermer ou quitter** — **⌘W** (ou le bouton rouge de fermeture) ferme uniquement la fenêtre du document actif. Appuyez sur **⌘Q** pour quitter OverPoint.
 
 ## 3. Modifier les diapositives
@@ -57,7 +59,7 @@ Le ruban supérieur regroupe les outils en quatre sections :
 | --- | --- |
 | Fichier | Ouvrir (⌘O), Enregistrer (⌘S) |
 | Édition | Annuler (⌘Z), Rétablir (⇧⌘Z), Supprimer (retire l’objet sélectionné, ou la diapositive active lorsque rien n’est sélectionné) |
-| Insérer | Nouvelle diapositive (⇧⌘N), Texte (⌥⌘T), Image (⌥⌘I), Espace réservé (⌥⌘P), Tableau |
+| Insérer | Nouvelle diapositive (⇧⌘N), Texte (⌥⌘T), Image (⌥⌘I), Vidéo, Espace réservé (⌥⌘P), Tableau |
 | Diaporama | Choix de la disposition d’affichage (Vue Présentateur · Vue Diapositives), Présenter (⌘↩) |
 
 ### Diapositives, texte, images et notes
@@ -67,6 +69,7 @@ Le ruban supérieur regroupe les outils en quatre sections :
 - **Coller depuis d’autres applications (⌘V)** — Collez des cellules depuis Excel, Numbers ou Google Sheets pour insérer un tableau modifiable (double-cliquez sur une cellule pour modifier son texte), collez sous forme d’images, en conservant la transparence, des formes, graphiques, dessins vectoriels, captures d’écran, images copiées dans le Finder ou une page PDF copiée dans Aperçu, ou collez du texte et des listes sous forme de zone de texte. Vous pouvez aussi **Couper** (`⌘X`), **Copier** (`⌘C`) et **Coller** (`⌘V`) les objets placés sur la diapositive.
 - **Texte (⌥⌘T)** — Cliquez ou faites glisser sur la diapositive pour placer une zone de texte, saisissez votre texte, puis appuyez sur `Esc` ou cliquez à l’extérieur une fois terminé. Le texte s’adapte proportionnellement à la diapositive lorsque la fenêtre est redimensionnée.
 - **Image (⌥⌘I)** — Intègre une image directement dans le fichier afin que votre présentation reste autonome en un seul fichier. Les photos volumineuses sont optimisées automatiquement.
+- **Vidéo** — Choisissez **Édition → Ajouter une vidéo…** ou faites glisser un fichier MP4, M4V ou MOV du Finder sur la diapositive. En mode édition, double-cliquez sur la vidéo pour la lire. Les vidéos de 50 Mo ou moins sont intégrées à la présentation. Pour les vidéos plus volumineuses, envoyez les fichiers liés avec la présentation en conservant la structure des dossiers, y compris le dossier `media` le cas échéant. Le PDF affiche la première image de la vidéo.
 - **Espace réservé (⌥⌘P)** — Tracez un cadre en pointillés et décrivez la figure ou l’illustration que vous prévoyez d’ajouter. Remplacez-le vous-même plus tard ou demandez à l’IA de le remplir.
 - **Tableau** — Cliquez sur **Tableau** dans le ruban pour placer un tableau vide sur la diapositive, puis double-cliquez sur une cellule pour la remplir (`Tab` passe à la cellule suivante). Pour ajouter ou supprimer des rangs et des colonnes, cliquez sur une cellule et choisissez une commande dans **Format → Tableau**. Pour modifier les rangs et les colonnes d’un tableau contenant des cellules fusionnées, demandez à l’IA.
 - **Format (barre de format et menu Format)** — Sélectionnez un objet pour afficher la barre de format au-dessus de la diapositive. Changez la taille du texte (`⌘>`, `⌘<`), le gras (`⌘B`), la couleur et l’alignement de toute la zone de texte ou de tout le tableau, mettez l’objet au premier plan ou à l’arrière-plan, ou dupliquez-le (`⌘D`). Le menu **Format** propose les mêmes commandes.
