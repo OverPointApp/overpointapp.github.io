@@ -59,7 +59,7 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 | --- | --- |
 | Ablage | Öffnen (⌘O), Sichern (⌘S) |
 | Bearbeiten | Widerrufen (⌘Z), Wiederholen (⇧⌘Z), Löschen (entfernt das ausgewählte Objekt oder die aktuelle Folie, wenn nichts ausgewählt ist) |
-| Einfügen | Neue Folie (⇧⌘N), Text (⌥⌘T), Bild (⌥⌘I), Video, Platzhalter (⌥⌘P), Tabelle |
+| Einfügen | Neue Folie (⇧⌘N), Text (⌥⌘T), Bild (⌥⌘I), Video, Platzhalter (⌥⌘P), Tabelle, Formen |
 | Präsentation | Bildschirmlayout wählen (Referentenansicht · Folienansicht), Vortragen (⌘↩) |
 
 ### Folien, Text, Bilder und Notizen
@@ -72,8 +72,10 @@ Die obere Werkzeugleiste gliedert die Werkzeuge in vier Gruppen:
 - **Video** – Wähle **Bearbeiten → Video hinzufügen …** oder ziehe eine MP4-, M4V- oder MOV-Datei aus dem Finder auf die Folie. Beim Bearbeiten spielst du das Video per Doppelklick ab. Videos bis 50 MB werden in die Präsentation eingebettet. Schicke bei größeren Videos die verknüpften Dateien mit und behalte die Ordnerstruktur samt einem etwaigen Ordner `media` bei. Im PDF erscheint das erste Bild des Videos.
 - **Platzhalter (⌥⌘P)** – Ziehe einen gestrichelten Rahmen auf und beschreibe eine Grafik oder Abbildung, die du einplanen möchtest. Fülle ihn später selbst aus oder bitte die KI, ihn zu ersetzen.
 - **Tabelle** – Klicke in der Werkzeugleiste auf **Tabelle**, um eine leere Tabelle auf die Folie zu setzen, und doppelklicke dann auf eine Zelle, um sie auszufüllen (`Tab` springt zur nächsten Zelle). Um Zeilen und Spalten hinzuzufügen oder zu löschen, klicke auf eine Zelle und wähle einen Befehl unter **Format → Tabelle**. Enthält eine Tabelle verbundene Zellen, bitte die KI, ihre Zeilen und Spalten zu ändern.
+- **Formen, Linien und Pfeile** – Klicke in der Werkzeugleiste auf **Formen**, wähle aus, was du zeichnen möchtest, und ziehe auf der Folie. Ein einfacher Klick fügt die Form in Standardgröße ein. Halte beim Ziehen `⇧` gedrückt, um ein Quadrat, einen Kreis oder eine Linie in 45°-Schritten zu zeichnen. Doppelklicke auf eine Form, um darin zu schreiben, und klicke eine Linie an und ziehe an einem Ende, um nur dieses zu verschieben. Füllfarbe, Linienfarbe, Linienstärke und Pfeilspitzen änderst du in der Formatleiste oder im Menü **Format**.
 - **Format (Formatleiste und Menü „Format“)** – Wähle ein Objekt aus, um die Formatleiste oberhalb der Folie einzublenden. Ändere Textgröße (`⌘>`, `⌘<`), Fettschrift (`⌘B`), Farbe und Ausrichtung für das ganze Textfeld oder die ganze Tabelle, hole das Objekt ganz nach vorne, lege es ganz nach hinten oder dupliziere es (`⌘D`). Das Menü **Format** enthält dieselben Befehle.
 - **Verschieben, Größe ändern und bearbeiten** – Ziehe Objekte an eine neue Position (sie richten sich dabei an der Folie und an anderen Objekten aus; halte `⌘` gedrückt, um sie frei zu bewegen), ziehe am Anfasser unten rechts zum Ändern der Größe, doppelklicke zum Bearbeiten von Text und drücke `⌫` (Rückschritttaste) oder klicke auf das Papierkorb-Symbol zum Entfernen. Text, der zum Layout der Folie selbst gehört, etwa ein von der KI geschriebener Inhalt, ist kein Objekt. Du kannst ihn trotzdem an Ort und Stelle bearbeiten: Doppelklicke darauf, tippe deinen Text ein und drücke zum Abschluss `Return` oder `Esc` oder klicke außerhalb. Mit `⇧Return` beginnst du eine neue Zeile. Stehen fette Wörter, Links oder Bilder im Text, doppelklicke genau auf die Buchstaben, die du ändern möchtest: Bearbeitet wird nur der Teil dazwischen. Wenn du Links, Schaltflächen, Codeblöcke, von einem Skript geschriebenen Text oder das Layout und die Bilder des Inhalts ändern möchtest, bitte die KI darum oder bearbeite den HTML-Quelltext.
+- **Mit mehreren Objekten arbeiten** – Klicke Objekte mit gedrückter `⇧`-Taste an, ziehe von einer leeren Stelle der Folie aus einen Rahmen, der sie vollständig umschließt, oder klicke auf eine leere Stelle der Folie und drücke `⌘A`, um alle auszuwählen. Danach kannst du sie gemeinsam verschieben, formatieren, kopieren, duplizieren oder löschen. Wähle **Format → Objekte ausrichten**, um ihre Kanten auszurichten oder sie gleichmäßig zu verteilen. Die Größe änderst du für jedes Objekt einzeln.
 - **Suchen und Ersetzen (⌘F)** – Wähle **Bearbeiten → Suchen und Ersetzen…**, um den Text auf allen Folien und in den Vortragsnotizen zu durchsuchen. Drücke im Suchfeld `Return`, um zum nächsten Treffer zu springen, und klicke dann auf **Ersetzen** für diesen Treffer oder auf **Alle ersetzen** für alle Treffer. Ein einziges `⌘Z` widerruft **Alle ersetzen**. Text in Links, Schaltflächen, Codeblöcken und Vektorzeichnungen sowie Text, den ein Skript schreibt, wird nicht durchsucht.
 - **Vortragsnotizen (⌥⌘N)** – Schreibe in das Notizfeld unterhalb der Folie. Notizen erscheinen ausschließlich in der Referentenansicht und bleiben auf dem Publikumsbildschirm sowie in Webbrowsern verborgen.
 
@@ -93,8 +95,9 @@ Wenn du die Installation oder Anmeldung außerhalb von OverPoint im Terminal ode
 
 ### Anfragen senden und Dateien anhängen
 
-- **Kontextbezogene Anfragen** – OverPoint übergibt automatisch die aktuelle Foliennummer, den Titel und den Einblendschritt, sodass du direkt fragen kannst: „Kürze den Titel dieser Folie auf eine Zeile“ oder „Blende dieses Diagramm Klick für Klick ein.“ Wähle zuvor ein Textfeld, ein Bild oder einen Platzhalter aus, um gezielt dieses Element anzusprechen („Mach dieses Bild doppelt so breit“).
+- **Kontextbezogene Anfragen** – OverPoint übergibt automatisch die aktuelle Foliennummer, den Titel und den Einblendschritt, sodass du direkt fragen kannst: „Kürze den Titel dieser Folie auf eine Zeile“ oder „Blende dieses Diagramm Klick für Klick ein.“ Wähle zuvor ein oder mehrere Objekte aus, um gezielt diese anzusprechen („Mach dieses Bild doppelt so breit“).
 - **Referenzanhänge** – Klicke auf die Büroklammer, ziehe Dateien in den Chat oder setze Bilder und Bildschirmfotos direkt in das Eingabefeld ein. Du kannst **bis zu 6 Dateien pro Anfrage mit jeweils bis zu 200 MB** anhängen.
+- **KI-Tool wechseln oder neu beginnen** – Wenn du zu einem anderen KI-Tool wechselst, übernimmt es deine letzte Unterhaltung über die geöffnete Präsentation. Um ohne die bisherige Unterhaltung zu beginnen, klicke oben im Chat auf **Neue Unterhaltung** (die Sprechblase mit dem Pluszeichen). Der Chatverlauf wird gelöscht, deine Präsentation und noch nicht gesendeter Text bleiben erhalten.
 
 | Dateityp | Was die KI erhält |
 | --- | --- |
@@ -105,7 +108,7 @@ Wenn du die Installation oder Anmeldung außerhalb von OverPoint im Terminal ode
 
 Exportiere Dateien aus Keynote, Pages und Numbers vor dem Anhängen als PDF oder `.pptx`.
 
-> **Datenschutzprüfung vor dem Senden:** Beim Senden einer Anfrage werden eine Kopie der aktuellen Präsentation (einschließlich ungesicherter Änderungen) sowie alle angehängten Dateien an den gewählten KI-Anbieter hochgeladen. Hänge externe CSS-Dateien oder verknüpfte Bilder an, die der Agent benötigt, und prüfe die Unterlagen vor dem Senden auf vertrauliche Daten.
+> **Datenschutzprüfung vor dem Senden:** Beim Senden einer Anfrage werden eine Kopie der aktuellen Präsentation (einschließlich ungesicherter Änderungen) sowie alle angehängten Dateien an den gewählten KI-Anbieter hochgeladen. Hänge externe CSS-Dateien an, die der Agent benötigt, sowie Bilder, die er sehen muss, auch wenn sie schon auf einer Folie sind, und prüfe die Unterlagen vor dem Senden auf vertrauliche Daten. Wenn du das KI-Tool wechselst, erhält auch der neu gewählte Anbieter mit deiner nächsten Anfrage deine letzte Unterhaltung über die Präsentation und die dabei angehängten Dateien.
 
 ### Live-Vorschau und Änderungen übernehmen
 
@@ -180,6 +183,7 @@ Hat die Folie den Fokus, gehen gewöhnliche Tasten (Pfeiltasten, `Leertaste` usw
 | ⌘S / ⇧⌘S | Sichern / Sichern unter … |
 | ⌘Z / ⇧⌘Z | Widerrufen / Wiederholen (umfasst manuelle und KI-Änderungen) |
 | ⌘X / ⌘C / ⌘V | Objekte, Folien, Tabellen, Grafiken oder Text ausschneiden / kopieren / einsetzen |
+| ⌘A | Alle Objekte auf der Folie auswählen |
 | ⌘F | Text auf Folien und in Vortragsnotizen suchen und ersetzen |
 | ⇧⌘N / ⇧⌘D / ⇧⌘H | Neue Folie einfügen / ausgewählte Folie duplizieren / ausgewählte Folien überspringen |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Textfeld / Bild / Bildplatzhalter einfügen |

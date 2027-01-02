@@ -59,7 +59,7 @@ Le ruban supérieur regroupe les outils en quatre sections :
 | --- | --- |
 | Fichier | Ouvrir (⌘O), Enregistrer (⌘S) |
 | Édition | Annuler (⌘Z), Rétablir (⇧⌘Z), Supprimer (retire l’objet sélectionné, ou la diapositive active lorsque rien n’est sélectionné) |
-| Insérer | Nouvelle diapositive (⇧⌘N), Texte (⌥⌘T), Image (⌥⌘I), Vidéo, Espace réservé (⌥⌘P), Tableau |
+| Insérer | Nouvelle diapositive (⇧⌘N), Texte (⌥⌘T), Image (⌥⌘I), Vidéo, Espace réservé (⌥⌘P), Tableau, Formes |
 | Diaporama | Choix de la disposition d’affichage (Vue Présentateur · Vue Diapositives), Présenter (⌘↩) |
 
 ### Diapositives, texte, images et notes
@@ -72,8 +72,10 @@ Le ruban supérieur regroupe les outils en quatre sections :
 - **Vidéo** — Choisissez **Édition → Ajouter une vidéo…** ou faites glisser un fichier MP4, M4V ou MOV du Finder sur la diapositive. En mode édition, double-cliquez sur la vidéo pour la lire. Les vidéos de 50 Mo ou moins sont intégrées à la présentation. Pour les vidéos plus volumineuses, envoyez les fichiers liés avec la présentation en conservant la structure des dossiers, y compris le dossier `media` le cas échéant. Le PDF affiche la première image de la vidéo.
 - **Espace réservé (⌥⌘P)** — Tracez un cadre en pointillés et décrivez la figure ou l’illustration que vous prévoyez d’ajouter. Remplacez-le vous-même plus tard ou demandez à l’IA de le remplir.
 - **Tableau** — Cliquez sur **Tableau** dans le ruban pour placer un tableau vide sur la diapositive, puis double-cliquez sur une cellule pour la remplir (`Tab` passe à la cellule suivante). Pour ajouter ou supprimer des rangs et des colonnes, cliquez sur une cellule et choisissez une commande dans **Format → Tableau**. Pour modifier les rangs et les colonnes d’un tableau contenant des cellules fusionnées, demandez à l’IA.
+- **Formes, lignes et flèches** — Cliquez sur **Formes** dans le ruban, choisissez ce que vous voulez dessiner et faites glisser le pointeur sur la diapositive, ou cliquez pour insérer la forme à sa taille standard. Maintenez `⇧` pendant le tracé pour obtenir un carré, un cercle ou une ligne orientée par pas de 45°. Double-cliquez sur une forme pour y écrire, et cliquez sur une ligne puis faites glisser l’une de ses extrémités pour déplacer uniquement celle-ci. Modifiez le remplissage, la couleur et l’épaisseur de la ligne ainsi que les pointes de flèche dans la barre de format ou le menu **Format**.
 - **Format (barre de format et menu Format)** — Sélectionnez un objet pour afficher la barre de format au-dessus de la diapositive. Changez la taille du texte (`⌘>`, `⌘<`), le gras (`⌘B`), la couleur et l’alignement de toute la zone de texte ou de tout le tableau, mettez l’objet au premier plan ou à l’arrière-plan, ou dupliquez-le (`⌘D`). Le menu **Format** propose les mêmes commandes.
 - **Déplacer, redimensionner et modifier** — Faites glisser un objet pour le repositionner (il s’aligne automatiquement sur la diapositive et sur les autres objets ; maintenez la touche `⌘` enfoncée pour le déplacer librement), tirez la poignée inférieure droite pour le redimensionner, double-cliquez pour modifier le texte et appuyez sur `⌫` (Supprimer) ou cliquez sur la corbeille pour le retirer. Le texte qui fait partie de la mise en page de la diapositive, comme un contenu rédigé par l’IA, n’est pas un objet, mais il se modifie aussi sur place : double-cliquez dessus, saisissez votre texte, puis appuyez sur `Return` ou `Esc` ou cliquez à l’extérieur une fois terminé. Appuyez sur `⇧Return` pour aller à la ligne. Si le texte contient des mots en gras, des liens ou des images, double-cliquez exactement sur les lettres à changer : seule la partie comprise entre ces éléments est modifiée. Pour modifier les liens, les boutons, les blocs de code, le texte écrit par un script, ou encore la mise en page et les images du contenu, demandez à l’IA ou éditez le code source HTML.
+- **Travailler avec plusieurs objets** — Cliquez sur les objets en maintenant `⇧`, tracez depuis un endroit vide de la diapositive un cadre qui les entoure entièrement, ou cliquez sur un endroit vide de la diapositive et appuyez sur `⌘A` pour tous les sélectionner. Vous pouvez ensuite les déplacer, les mettre en forme, les copier, les dupliquer ou les supprimer ensemble. Choisissez **Format → Aligner les objets** pour aligner leurs bords ou les espacer régulièrement. Le redimensionnement se fait objet par objet.
 - **Rechercher et remplacer (⌘F)** — Choisissez **Édition → Rechercher et remplacer…** pour rechercher du texte dans toutes les diapositives et dans les notes du présentateur. Appuyez sur `Return` dans le champ de recherche pour passer au résultat suivant, puis cliquez sur **Remplacer** pour ce résultat ou sur **Tout remplacer** pour tous les résultats. Un seul `⌘Z` annule **Tout remplacer**. La recherche ne porte pas sur le texte des liens, des boutons, des blocs de code et des dessins, ni sur le texte écrit par un script.
 - **Notes du présentateur (⌥⌘N)** — Écrivez dans le volet de notes sous la diapositive. Les notes n’apparaissent qu’en Vue Présentateur et restent masquées sur l’écran du public comme dans les navigateurs web.
 
@@ -93,8 +95,9 @@ Si vous installez l’outil ou vous connectez depuis Terminal ou une application
 
 ### Envoyer des demandes et joindre des fichiers
 
-- **Demandes contextuelles** — OverPoint inclut automatiquement le numéro, le titre et l’étape de la diapositive active ; vous pouvez ainsi demander « Raccourcis le titre de cette diapositive à une ligne » ou « Dévoile ce schéma étape par étape, à chaque clic ». Sélectionnez d’abord une zone de texte, une image ou un espace réservé pour le cibler directement (« Double la largeur de cette image »).
+- **Demandes contextuelles** — OverPoint inclut automatiquement le numéro, le titre et l’étape de la diapositive active ; vous pouvez ainsi demander « Raccourcis le titre de cette diapositive à une ligne » ou « Dévoile ce schéma étape par étape, à chaque clic ». Sélectionnez d’abord un ou plusieurs objets pour les cibler directement (« Double la largeur de cette image »).
 - **Fichiers joints de référence** — Cliquez sur le trombone, faites glisser des fichiers dans la discussion ou collez des images et captures d’écran dans le champ de saisie. Vous pouvez joindre **jusqu’à 6 fichiers par demande, jusqu’à 200 Mo chacun**.
+- **Changer d’outil d’IA ou repartir de zéro** — Si vous passez à un autre outil d’IA, il reprend votre conversation récente sur la présentation ouverte. Pour commencer sans l’ancienne conversation, cliquez sur le bouton **Nouvelle conversation** (une bulle avec un signe plus) en haut de la discussion. La discussion est effacée, mais votre présentation et le texte non envoyé sont conservés.
 
 | Type de fichier | Ce que reçoit l’IA |
 | --- | --- |
@@ -105,7 +108,7 @@ Si vous installez l’outil ou vous connectez depuis Terminal ou une application
 
 Exportez vos fichiers Keynote, Pages et Numbers au format PDF ou `.pptx` avant de les joindre.
 
-> **Vérification de confidentialité avant l’envoi :** L’envoi d’une demande transmet au fournisseur d’IA sélectionné une copie de la présentation en cours (modifications non enregistrées comprises) ainsi que les fichiers joints. Joignez toute feuille CSS externe ou image liée dont l’agent a besoin, et assurez-vous qu’aucune donnée sensible n’y figure avant l’envoi.
+> **Vérification de confidentialité avant l’envoi :** L’envoi d’une demande transmet au fournisseur d’IA sélectionné une copie de la présentation en cours (modifications non enregistrées comprises) ainsi que les fichiers joints. Joignez toute feuille CSS externe dont l’agent a besoin et toute image qu’il doit voir, même si elle figure déjà sur une diapositive, et assurez-vous qu’aucune donnée sensible n’y figure avant l’envoi. Si vous changez d’outil d’IA puis envoyez une demande, le nouveau fournisseur reçoit aussi votre conversation récente sur la présentation et les fichiers que vous y avez joints.
 
 ### Aperçu en direct et application des modifications
 
@@ -180,6 +183,7 @@ Lorsque la diapositive a le focus, les touches ordinaires (flèches, `Space`, et
 | ⌘S / ⇧⌘S | Enregistrer / Enregistrer sous… |
 | ⌘Z / ⇧⌘Z | Annuler / Rétablir (couvre les retouches manuelles et les modifications de l’IA) |
 | ⌘X / ⌘C / ⌘V | Couper / Copier / Coller des objets, diapositives, tableaux, graphiques ou du texte |
+| ⌘A | Sélectionner tous les objets de la diapositive |
 | ⌘F | Rechercher et remplacer du texte dans les diapositives et les notes du présentateur |
 | ⇧⌘N / ⇧⌘D / ⇧⌘H | Insérer une nouvelle diapositive / dupliquer la diapositive sélectionnée / ignorer les diapositives sélectionnées |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insérer une zone de texte / une image / un espace réservé |

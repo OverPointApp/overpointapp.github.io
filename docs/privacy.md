@@ -6,9 +6,9 @@ Your presentations and speaker notes stay on your Mac. OverPoint collects only m
 
 ## 1. Your presentations and files
 
-Your `.ophtml` and `.html` slide decks, speaker notes, backups, and exported PDFs are stored and processed locally on your Mac. OverPoint never uploads your presentation files or notes to an OverPoint server.
+Your `.ophtml` and `.html` slide decks, speaker notes, backups, recovery copies, and exported PDFs are stored and processed locally on your Mac. OverPoint never uploads your presentation files or notes to an OverPoint server.
 
-AI features are optional. Only when you send a request in the chat pane does OverPoint pass a local copy of the open presentation and any files you attached to the AI tool you chose and signed in to (Claude Code, Codex, or Antigravity CLI). Those requests are governed by the privacy policy and account terms of your chosen AI provider.
+AI features are optional. Only when you send a request in the chat pane does OverPoint pass a local copy of the open presentation and any files you attached to the AI tool you chose and signed in to (Claude Code, Codex, or Antigravity CLI). If you switch to another AI tool and send a request, it also receives your recent conversation about that presentation and the files attached to it. Those requests are governed by the privacy policy and account terms of your chosen AI provider.
 
 ## 2. Updates and anonymous app statistics
 

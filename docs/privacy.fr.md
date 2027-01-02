@@ -6,9 +6,9 @@ Vos présentations et vos notes restent sur votre Mac. OverPoint ne recueille qu
 
 ## 1. Vos présentations et fichiers locaux
 
-Vos fichiers de diapositives `.ophtml` et `.html`, vos notes d’orateur, vos sauvegardes automatiques et vos exports PDF sont stockés et traités localement sur votre Mac. OverPoint n’envoie jamais vos présentations ni vos notes vers un serveur OverPoint.
+Vos fichiers de diapositives `.ophtml` et `.html`, vos notes d’orateur, vos sauvegardes automatiques, vos copies de récupération et vos exports PDF sont stockés et traités localement sur votre Mac. OverPoint n’envoie jamais vos présentations ni vos notes vers un serveur OverPoint.
 
-Les fonctions d’IA sont facultatives. Uniquement lorsque vous envoyez une demande dans le volet de discussion, une copie locale de la présentation ouverte et des fichiers joints est transmise à l’outil d’IA que vous avez choisi et auquel vous êtes connecté (Claude Code, Codex ou Antigravity CLI), selon la politique de confidentialité et les conditions de ce fournisseur.
+Les fonctions d’IA sont facultatives. Uniquement lorsque vous envoyez une demande dans le volet de discussion, une copie locale de la présentation ouverte et des fichiers joints est transmise à l’outil d’IA que vous avez choisi et auquel vous êtes connecté (Claude Code, Codex ou Antigravity CLI), selon la politique de confidentialité et les conditions de ce fournisseur. Si vous passez à un autre outil d’IA et lui envoyez une demande, il reçoit aussi votre conversation récente sur cette présentation et les fichiers que vous y avez joints.
 
 ## 2. Mises à jour et statistiques anonymes de l’application
 

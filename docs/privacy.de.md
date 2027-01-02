@@ -6,9 +6,9 @@ Deine Präsentationen und Vortragsnotizen bleiben auf deinem Mac. OverPoint erhe
 
 ## 1. Deine Präsentationen und lokalen Dateien
 
-Deine `.ophtml`- und `.html`-Foliendateien, Vortragsnotizen, automatischen Sicherungen und exportierten PDFs werden ausschließlich lokal auf deinem Mac gespeichert und verarbeitet. OverPoint lädt deine Präsentationen oder Notizen niemals auf einen OverPoint-Server hoch.
+Deine `.ophtml`- und `.html`-Foliendateien, Vortragsnotizen, automatischen Sicherungen, Wiederherstellungskopien und exportierten PDFs werden ausschließlich lokal auf deinem Mac gespeichert und verarbeitet. OverPoint lädt deine Präsentationen oder Notizen niemals auf einen OverPoint-Server hoch.
 
-Die KI-Funktionen sind optional. Nur wenn du im Chatfenster aktiv eine Anfrage sendest, übergibt OverPoint eine lokale Kopie der geöffneten Präsentation sowie angehängte Dateien an das von dir gewählte und angemeldete KI-Tool (Claude Code, Codex oder Antigravity CLI). Dafür gelten die Datenschutzbestimmungen und Bedingungen des jeweiligen KI-Anbieters.
+Die KI-Funktionen sind optional. Nur wenn du im Chatfenster aktiv eine Anfrage sendest, übergibt OverPoint eine lokale Kopie der geöffneten Präsentation sowie angehängte Dateien an das von dir gewählte und angemeldete KI-Tool (Claude Code, Codex oder Antigravity CLI). Wenn du zu einem anderen KI-Tool wechselst, erhält auch dieses mit deiner nächsten Anfrage deine letzte Unterhaltung über die Präsentation und die dabei angehängten Dateien. Dafür gelten die Datenschutzbestimmungen und Bedingungen des jeweiligen KI-Anbieters.
 
 ## 2. Updates und anonyme App-Statistiken
 

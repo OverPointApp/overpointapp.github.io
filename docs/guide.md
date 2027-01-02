@@ -59,7 +59,7 @@ The top ribbon organizes tools into four groups:
 | --- | --- |
 | File | Open (⌘O), Save (⌘S) |
 | Edit | Undo (⌘Z), Redo (⇧⌘Z), Delete (removes the selected object, or the current slide when nothing is selected) |
-| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Video, Placeholder (⌥⌘P), Table |
+| Insert | New Slide (⇧⌘N), Text (⌥⌘T), Picture (⌥⌘I), Video, Placeholder (⌥⌘P), Table, Shapes |
 | Slide Show | Choose display layout (Presenter View · Slide View), Present (⌘↩) |
 
 ### Slides, text, pictures, and notes
@@ -72,8 +72,10 @@ The top ribbon organizes tools into four groups:
 - **Video** — Choose **Edit → Add Video…** or drag an MP4, M4V, or MOV file from Finder onto the slide. Double-click to play it while editing. Videos up to 50 MB are embedded in the deck. For larger videos, send the linked files with the deck, keeping the same folder layout, including any `media` folder. PDFs show the first frame.
 - **Placeholder (⌥⌘P)** — Drag out a dashed box and describe a figure or illustration you plan to add. Fill it yourself later or ask AI to replace it.
 - **Table** — Click **Table** in the ribbon to put an empty table on the slide, then double-click a cell to fill it in (`Tab` moves to the next cell). To add or delete rows and columns, click a cell and choose a command from **Format → Table**. Ask the AI to change the rows and columns of a table with merged cells.
+- **Shapes, lines, and arrows** — Click **Shapes** in the ribbon, choose what to draw, and drag on the slide, or click for a standard size. Hold `⇧` while dragging to draw a square, a circle, or a line in 45° steps. Double-click a shape to write in it, and click a line and drag either end to move that end. Change the fill, line color, line width, and arrowheads in the format bar or the **Format** menu.
 - **Format (format bar and Format menu)** — Select an object to show the format bar above the slide. Change the text size (`⌘>`, `⌘<`), bold (`⌘B`), color, and alignment of the whole text box or table, bring the object to the front or send it to the back, or duplicate it (`⌘D`). The **Format** menu has the same commands.
 - **Move, resize, and edit** — Drag objects to reposition them (they snap into line with the slide and with other objects; hold `⌘` to move freely), drag the lower-right handle to resize, double-click to edit text, and press `⌫` (Delete) or click the trash button to remove. Text that belongs to the slide’s own layout, such as a body the AI has written, is not an object, but it can still be edited in place: double-click it, type, and press `Return` or `Esc` or click outside when done. Press `⇧Return` to start a new line. Where bold words, links, or pictures stand in the text, double-click right on the letters you want to change: only the part between them is edited. To change links, buttons, code blocks, text that a script writes, or the layout and pictures of the body, ask the AI or edit the HTML source.
+- **Work with several objects** — `⇧`-click objects, drag a frame that completely surrounds them from an empty spot on the slide, or click an empty spot on the slide and press `⌘A` to select them all. You can then move, format, copy, duplicate, or delete them together. Choose **Format → Align Objects** to line up their edges or space them evenly. Resize objects one at a time.
 - **Find and replace (⌘F)** — Choose **Edit → Find and Replace…** to search the text on every slide and in the speaker notes. Press `Return` in the search box to go to the next match, then click **Replace** for that match or **Replace All** for every match. One `⌘Z` undoes **Replace All**. Text in links, buttons, code blocks, and drawings, and text that a script writes, is not searched.
 - **Speaker notes (⌥⌘N)** — Type in the notes pane below the slide. Notes appear only in Presenter View and remain hidden from the audience screen and web browsers.
 
@@ -93,8 +95,9 @@ If you install or sign in from Terminal or a desktop app outside OverPoint, clic
 
 ### Send requests and attach files
 
-- **Context-aware prompts** — OverPoint automatically includes the current slide number, title, and step, so you can ask “Shorten this slide’s title to one line” or “Reveal this diagram one click at a time.” Select a text box, picture, or placeholder first to target it directly (“Make this image twice as wide”).
+- **Context-aware prompts** — OverPoint automatically includes the current slide number, title, and step, so you can ask “Shorten this slide’s title to one line” or “Reveal this diagram one click at a time.” Select one or more objects first to target them directly (“Make this image twice as wide”).
 - **Reference attachments** — Click the paperclip, drag files into chat, or paste images and screenshots into the input box. Attach **up to 6 files per request, up to 200 MB each**.
+- **Switch AI tools or start over** — If you switch to another AI tool, it picks up your recent conversation about the open deck. To start without the earlier conversation, click the **New Conversation** button (a speech bubble with a plus sign) at the top of the chat. This clears the chat but keeps your deck and any unsent text.
 
 | File type | What the AI receives |
 | --- | --- |
@@ -105,7 +108,7 @@ If you install or sign in from Terminal or a desktop app outside OverPoint, clic
 
 Export Keynote, Pages, and Numbers files to PDF or `.pptx` before attaching.
 
-> **Privacy check before sending:** Sending a request uploads a copy of the current presentation (including unsaved edits) and attached files to the selected AI provider. Attach any external CSS or linked images the agent needs, and check for sensitive data before sending.
+> **Privacy check before sending:** Sending a request uploads a copy of the current presentation (including unsaved edits) and attached files to the selected AI provider. Attach any external CSS the agent needs and any pictures it has to see, including those already on a slide, and check for sensitive data before sending. If you switch AI tools and send a request, the newly selected provider also receives your recent conversation about the deck and the files you attached to it.
 
 ### Live preview and applying changes
 
@@ -180,6 +183,7 @@ When the slide has focus, ordinary keys (arrows, `Space`, etc.) go to the slide 
 | ⌘S / ⇧⌘S | Save / Save As… |
 | ⌘Z / ⇧⌘Z | Undo / Redo (covers both manual and AI edits) |
 | ⌘X / ⌘C / ⌘V | Cut / Copy / Paste objects, slides, tables, graphics, or text |
+| ⌘A | Select every object on the slide |
 | ⌘F | Find and replace text on slides and in speaker notes |
 | ⇧⌘N / ⇧⌘D / ⇧⌘H | Insert a new slide / duplicate the selected slide / skip the selected slides |
 | ⌥⌘T / ⌥⌘I / ⌥⌘P | Insert text box / picture / picture placeholder |
